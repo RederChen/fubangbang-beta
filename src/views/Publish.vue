@@ -7,13 +7,18 @@
           <path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <h1 class="header-title">{{ isEdit ? '编辑闲置' : '发布闲置' }}</h1>
+      <h1 class="header-title">{{ isEdit ? (isWanted ? '编辑求购' : '编辑闲置') : (isWanted ? '发布求购' : '发布闲置') }}</h1>
       <button v-if="!isEdit" type="button" class="draft-btn" :disabled="uploading || isSubmitting" @click="saveDraft">存草稿</button>
     </header>
 
     <!-- 滚动表单区域 -->
     <RequestState v-if="initialLoading || loadError" :loading="initialLoading" :error="loadError" @retry="loadExisting" />
     <div v-else class="publish-body">
+      <div v-if="!isEdit" class="publish-type-choice" aria-label="发布类型">
+        <button type="button" :disabled="uploading || isSubmitting" :aria-pressed="postType === 'SELLING'" @click="selectPostType('SELLING')">出售闲置</button>
+        <button type="button" :disabled="uploading || isSubmitting" :aria-pressed="postType === 'WANTED'" @click="selectPostType('WANTED')">发布求购</button>
+      </div>
+      <p v-if="isWanted" class="wanted-help">写下你需要的物品，预算可留空。其他同学可通过你的邮箱或个人资料中的联系方式联系你。<router-link to="/settings">完善联系方式</router-link></p>
       <!-- 审核时效提示 -->
       <div class="audit-notice-card">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="sparkle-icon">
@@ -40,7 +45,7 @@
       <section class="form-section" id="secPhotos">
         <div class="section-head">
           <div class="head-left">
-            <h2 class="section-title">商品图片</h2>
+            <h2 class="section-title">{{ isWanted ? '参考图片（选填）' : '商品图片' }}</h2>
             <span class="tag-pill">建议实拍</span>
           </div>
           <span class="photo-counter">
@@ -157,7 +162,7 @@
         <!-- 商品描述 -->
         <div class="field-item">
           <div class="field-label-row">
-            <span class="field-label">商品描述</span>
+            <span class="field-label">{{ isWanted ? '求购需求说明' : '商品描述' }}</span>
             <span class="char-count">{{ description.length }}/200</span>
           </div>
           <textarea
@@ -165,13 +170,13 @@
             rows="4"
             maxlength="200"
             class="textarea-input"
-            placeholder="说明成色、购买时间、有无笔记划线、交易地点等，写清楚更容易成交～"
+            :placeholder="isWanted ? '说明版本、数量、期望成色或可接受的面交地点' : '说明成色、购买时间、有无笔记划线、交易地点等，写清楚更容易成交～'"
           ></textarea>
         </div>
 
         <!-- 售价 -->
         <div class="field-item">
-          <span class="field-label">售价</span>
+          <span class="field-label">{{ isWanted ? '预算（选填）' : '售价' }}</span>
           <div class="price-input-wrapper" :class="{ 'has-focus': focusedField === 'price' }">
             <span class="currency-symbol">¥</span>
             <input
@@ -180,6 +185,7 @@
               inputmode="decimal"
               maxlength="11"
               class="price-input"
+              :aria-label="isWanted ? '求购预算' : '出售价格'"
               placeholder="0.00"
               @focus="focusedField = 'price'"
               @blur="focusedField = ''"
@@ -187,7 +193,7 @@
             />
             <span class="currency-unit">元</span>
           </div>
-          <p class="field-hint">参考同款定价，合理价格更容易被秒下</p>
+          <p class="field-hint">{{ isWanted ? '留空或填写 0 表示预算面议；填写金额时最多两位小数' : '参考同款定价，合理价格更容易被秒下' }}</p>
           <p v-if="errors.price" class="error-text">{{ errors.price }}</p>
         </div>
       </section>
@@ -243,7 +249,7 @@
           <input v-model.trim="locationDetail" class="text-input" placeholder="如图书馆一楼" maxlength="80" aria-label="具体面交地点" />
         </label>
         <!-- 议价小刀开关 -->
-        <div class="switch-row">
+        <div v-if="!isWanted" class="switch-row">
           <div class="switch-label-area">
             <p class="switch-title">接受小刀</p>
             <p class="switch-desc">将在商品描述中注明是否接受议价</p>
@@ -304,10 +310,14 @@ import { errorMessage } from '../api/request';
 import { useUserStore } from '../stores/user';
 import RequestState from '../components/common/RequestState.vue';
 import { useProductCover } from '../composables/useProductCover';
+import type { ProductType } from '../types';
 const router = useRouter();
 const route = useRoute();
 const session = useUserStore();
 const isEdit = computed(() => Boolean(route.params.id));
+const postType = ref<ProductType>(route.query.post_type === 'WANTED' ? 'WANTED' : 'SELLING');
+const isWanted = computed(() => postType.value === 'WANTED');
+function selectPostType(value: ProductType) { postType.value = value; errors.photos = ''; errors.price = ''; }
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const title = ref('');
 const normalizedTitle = computed(() => title.value.trim());
@@ -336,11 +346,11 @@ function showToastMsg(message: string) { toastMessage.value = message; clearTime
 function onPriceInput() { errors.price = ''; }
 function selectCategory(category: string) { selectedCategory.value = category; errors.category = ''; }
 function handleBack() { void router.push('/idle'); }
-const draftKey = computed(() => `campuslink:draft:${session.user?.id}`);
+const draftKey = computed(() => `campuslink:draft:${session.user?.id}${isWanted.value ? ':wanted' : ''}`);
 function saveDraft() {
   if (uploading.value || isSubmitting.value) return;
   try {
-    localStorage.setItem(draftKey.value, JSON.stringify({ title: title.value, description: description.value, price: price.value,
+    localStorage.setItem(draftKey.value, JSON.stringify({ post_type: postType.value, title: title.value, description: description.value, price: price.value,
       category: selectedCategory.value, campus: selectedCampus.value, location: locationDetail.value,
       acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '' }));
     showToastMsg('草稿已保存到本机，下次发布时可继续编辑');
@@ -353,10 +363,11 @@ async function loadExisting() {
   try {
     const item = await getProductDetail(Number(route.params.id));
     if (item.seller.id !== session.user?.id) throw new Error('只能编辑自己发布的商品');
+    postType.value = item.post_type || 'SELLING';
     title.value = item.title;
     errors.title = normalizedTitle.value ? titleLengthError.value : '请填写商品名称';
     description.value = item.description || '';
-    price.value = String(item.price);
+    price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
     selectedCategory.value = item.category;
     setCover(item.image_url);
     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
@@ -367,9 +378,10 @@ async function loadExisting() {
 }
 async function handleSubmit() {
   if (isSubmitting.value || uploading.value || publishedSuccess.value) return;
-  errors.photos = photoList.value.length ? '' : '请先上传 1 张封面图';
+  errors.photos = isWanted.value || photoList.value.length ? '' : '请先上传 1 张封面图';
   errors.title = normalizedTitle.value ? titleLengthError.value : '请填写商品名称';
-  errors.price = /^\d{1,8}(\.\d{1,2})?$/.test(price.value) && Number(price.value) > 0 ? '' : '请输入大于 0、最多两位小数的价格';
+  const validAmount = /^\d{1,8}(\.\d{1,2})?$/.test(price.value) && (isWanted.value ? Number(price.value) >= 0 : Number(price.value) > 0);
+  errors.price = validAmount || (isWanted.value && !price.value.trim()) ? '' : (isWanted.value ? '预算请留空或填写非负金额，最多两位小数' : '请输入大于 0、最多两位小数的价格');
   errors.category = productCategories.includes(selectedCategory.value) ? '' : '请选择商品分类';
   if (Object.values(errors).some(Boolean)) { showToastMsg('请完善商品信息后再保存'); return; }
   isSubmitting.value = true;
@@ -377,11 +389,11 @@ async function handleSubmit() {
   try {
     const cleanDescription = description.value.replace(/\n?是否议价：[接受不]+议价/g, '').trim();
     const payload = {
-      title: normalizedTitle.value, description: `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
-      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0].url,
+      title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
+      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '/assets/images/logo_brand_transparent.png',
       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
     };
-    const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct(payload);
+    const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
     if (!isEdit.value) localStorage.removeItem(draftKey.value);
     publishedSuccess.value = true;
     await router.replace(`/product/${saved.id}`);
@@ -408,6 +420,11 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 
 <style scoped>
+.publish-type-choice { display: flex; gap: var(--space-sm); }
+.publish-type-choice button { flex: 1; min-height: 44px; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); color: var(--color-text-main); }
+.publish-type-choice button[aria-pressed="true"] { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); }
+.wanted-help { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.6; }
+.wanted-help a { color: var(--color-primary-dark); text-decoration: underline; }
 .publish-page {
   width: 100%;
   height: 100%;

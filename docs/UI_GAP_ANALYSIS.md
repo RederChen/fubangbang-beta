@@ -1,5 +1,7 @@
 # 福帮帮 UI 缺口分析 · 距离「成熟可交付软件」还差什么
 
+> 2026-12-03 Beta update: wanted-item publishing, type filtering, budget display, contact and owner close/reopen controls are implemented. See BETA_SPRINT1_WANTED.md. Shared resources, guide requirements and reporting remain backlog work.
+
 > 2026-10-29 最新更新（优先于下方历史记录）：论坛已接真实帖子和评论接口，支持搜索分类、发帖、封面、本人内容管理和本机草稿。14 个视图、17 条业务路由。老 PostgreSQL 库用 `npm run upgrade:postgres` 先备份再新增表；不在正式启动时自动改表。功能对照与演示见 `ACCEPTANCE_AND_DEMO.md`，本轮验证见 AUDIT_LOG 第 17 节。旧文中的论坛示例及早期测试数量不代表当前状态。
 
 > 本轮更新：PostgreSQL 验收及本地部署构建验收已经完成，备份恢复已实测。历史“PostgreSQL 未验证”结论不再适用；论坛示例、多图、孤立上传清理等扩展仍未完成，公网部署需要另外安排服务器。当前证据以 AUDIT_LOG 第 16 节为准。

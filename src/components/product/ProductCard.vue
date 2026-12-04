@@ -14,11 +14,11 @@
       />
       <!-- 预留状态标签（如已预订/已售出） -->
       <span
-        v-if="product.status && product.status !== 'AVAILABLE'"
+        v-if="product.post_type === 'WANTED' || (product.status && product.status !== 'AVAILABLE')"
         class="status-badge"
         :class="[`status-${product.status.toLowerCase()}`]"
       >
-        {{ formatStatus(product.status) }}
+        {{ productStatusLabel(product) }}
       </span>
     </div>
 
@@ -31,8 +31,8 @@
 
       <!-- 价格 -->
       <div class="price-row">
-        <span class="currency-symbol">¥</span>
-        <span class="price-value">{{ formatPrice(product.price) }}</span>
+        <span v-if="product.post_type !== 'WANTED'" class="currency-symbol">¥</span>
+        <span class="price-value">{{ product.post_type === 'WANTED' ? productPriceLabel(product) : formatPrice(product.price) }}</span>
       </div>
 
       <!-- 卖家头像与发布时间 -->
@@ -52,7 +52,8 @@
 </template>
 
 <script setup lang="ts">
-import type { Product, ProductStatus } from '../../types';
+import type { Product } from '../../types';
+import { productPriceLabel, productStatusLabel } from '../../api/product';
 
 interface Props {
   product: Product;
@@ -75,14 +76,6 @@ const formatPrice = (price: number) => {
   return price % 1 === 0 ? price : price.toFixed(2);
 };
 
-const formatStatus = (status: ProductStatus) => {
-  switch (status) {
-    case 'RESERVED': return '已预约';
-    case 'SOLD': return '已售出';
-    case 'OFFLINE': return '已下架';
-    default: return '';
-  }
-};
 </script>
 
 <style scoped>
@@ -152,6 +145,11 @@ const formatStatus = (status: ProductStatus) => {
 .status-reserved {
   background: rgba(245, 158, 11, 0.9);
   color: #FFFFFF;
+}
+
+.status-available {
+  background: var(--color-primary);
+  color: var(--color-bg-card);
 }
 
 .status-sold {

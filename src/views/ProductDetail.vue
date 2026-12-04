@@ -32,17 +32,17 @@
       <!-- 商品大图 -->
       <div class="hero-image-box">
         <img :src="product.image_url" :alt="product.title" class="hero-image" />
-        <span class="category-chip">{{ product.category }}</span>
+        <span class="category-chip">{{ isWanted ? '求购 · ' : '' }}{{ product.category }}</span>
       </div>
 
       <!-- 核心信息卡片 -->
       <div class="product-main-card">
         <div class="price-section">
           <div class="price-left">
-            <span class="currency">¥</span>
-            <span class="price-val">{{ product.price }}</span>
+            <span v-if="!isWanted" class="currency">¥</span>
+            <span class="price-val">{{ isWanted ? productPriceLabel(product) : product.price }}</span>
           </div>
-          <span class="status-pill">{{ statusLabels[product.status] }}</span>
+          <span class="status-pill">{{ productStatusLabel(product) }}</span>
         </div>
 
         <h1 class="item-title">{{ product.title }}</h1>
@@ -115,22 +115,23 @@
 
     <!-- 底部操作栏（固定在 App 容器底部） -->
     <footer v-if="product" class="action-footer-bar">
-      <template v-if="isOwner"><router-link class="sub-btn" to="/my-products">我的发布</router-link><router-link class="primary-buy-btn" :to="`/product/${product.id}/edit`">编辑商品</router-link></template>
+      <template v-if="isOwner"><router-link class="sub-btn" to="/my-products">我的发布</router-link><router-link class="primary-buy-btn" :to="`/product/${product.id}/edit`">{{ isWanted ? '编辑求购' : '编辑商品' }}</router-link></template>
       <template v-else>
       <button class="sub-btn" :disabled="busy" @click="handleChatTip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="btn-icon">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-width="2"/>
         </svg>
-        <span>联系卖家</span>
+        <span>{{ isWanted ? '联系求购者' : '联系卖家' }}</span>
       </button>
-      <button class="primary-buy-btn" :disabled="busy || product.status !== 'AVAILABLE'" @click="handleBuyTip">
+      <button v-if="!isWanted" class="primary-buy-btn" :disabled="busy || product.status !== 'AVAILABLE'" @click="handleBuyTip">
         <span>{{ product.status === 'AVAILABLE' ? '申请预订' : statusLabels[product.status] }}</span>
       </button>
+      <span v-else class="sub-btn">{{ productStatusLabel(product) }}</span>
       </template>
     </footer>
 
-    <AppDialog :open="contactOpen" title="联系卖家" @close="contactOpen = false">
-      <p>{{ contact?.name }}</p><p>邮箱：{{ contact?.email }}</p><p>其他联系方式：{{ contact?.contact || '卖家尚未填写，可通过邮箱联系' }}</p>
+    <AppDialog :open="contactOpen" :title="isWanted ? '联系求购者' : '联系卖家'" @close="contactOpen = false">
+      <p>{{ contact?.name }}</p><p>邮箱：{{ contact?.email }}</p><p>其他联系方式：{{ contact?.contact || '发布者尚未填写，可通过邮箱联系' }}</p>
     </AppDialog>
     <AppDialog :open="bookingOpen" title="申请预订" @close="bookingOpen = false">
       <label class="account-field">给卖家留言<textarea v-model="bookingNote" maxlength="500" placeholder="如面交时间和地点" /></label>
@@ -151,7 +152,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { getProductDetail, getSellerContact, statusLabels } from '../api/product';
+import { getProductDetail, getSellerContact, statusLabels, productPriceLabel, productStatusLabel } from '../api/product';
 import { getFavoriteState, setFavorite, requestTransaction } from '../api/trade';
 import { errorMessage } from '../api/request';
 import { useUserStore } from '../stores/user';
@@ -163,6 +164,7 @@ const route = useRoute();
 const router = useRouter();
 const session = useUserStore();
 const product = ref<Product | null>(null);
+const isWanted = computed(() => product.value?.post_type === 'WANTED');
 const loading = ref(false), loadError = ref(''), busy = ref(false);
 const isOwner = computed(() => product.value?.seller.id === session.user?.id);
 const isFavorited = ref(false), toastMessage = ref('');

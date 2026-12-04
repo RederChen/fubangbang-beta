@@ -1,12 +1,22 @@
 import { request } from './request';
-import type { Product, ProductPayload, ProductStatus } from '../types';
+import type { Product, ProductPayload, ProductStatus, ProductType } from '../types';
 
 export const productCategories = ['教材', '数码', '生活用品', '毕业季物品', '代步出行', '服饰鞋包', '文体乐器', '其他'];
 export const statusLabels: Record<ProductStatus, string> = {
   AVAILABLE: '在售', RESERVED: '已预约', SOLD: '已售出', OFFLINE: '已下架'
 };
+export const wantedStatusLabels: Partial<Record<ProductStatus, string>> = { AVAILABLE: '求购中', OFFLINE: '已关闭' };
+export function productStatusLabel(product: Product): string {
+  return product.post_type === 'WANTED' ? wantedStatusLabels[product.status] || '已关闭' : statusLabels[product.status];
+}
+export function productPriceLabel(product: Product): string {
+  return product.post_type === 'WANTED'
+    ? (product.price > 0 ? `预算 ¥${product.price}` : '预算面议')
+    : `¥${product.price}`;
+}
 
 export interface ProductQueryParams {
+  post_type?: ProductType;
   keyword?: string;
   category?: string;
   status?: ProductStatus;

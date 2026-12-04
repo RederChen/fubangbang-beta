@@ -2,9 +2,9 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Annotated
 
-from pydantic import BaseModel, BeforeValidator, Field, field_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator, model_validator
 
-from src.models.product import ProductStatus
+from src.models.product import ProductStatus, ProductType
 from src.schemas.user import SellerInfo
 
 
@@ -29,16 +29,27 @@ def normalize_product_title(value: object) -> str:
 
 
 class ProductCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    post_type: ProductType = ProductType.SELLING
     title: Annotated[str, BeforeValidator(normalize_product_title)] = Field(
         description="Trim surrounding JavaScript whitespace; 1–30 UTF-16 code units."
     )
     description: str | None = Field(default=None, max_length=5000)
-    price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
+    # Zero denotes an unspecified wanted budget; a selling price remains positive.
+    price: Decimal = Field(default=Decimal("0"), ge=0, max_digits=10, decimal_places=2)
     category: str = Field(min_length=1, max_length=50)
     image_url: str = Field(
         default="/assets/images/goods_math_book.png", max_length=500
     )
     location: str | None = Field(default=None, max_length=120)
+
+    @model_validator(mode="after")
+    def require_selling_price(self):
+        if self.post_type == ProductType.SELLING and self.price <= 0:
+            raise ValueError("出售商品的价格必须大于 0")
+        if self.post_type == ProductType.WANTED and 'image_url' not in self.model_fields_set:
+            self.image_url = "/assets/images/logo_brand_transparent.png"
+        return self
 
     @field_validator("category")
     @classmethod
@@ -50,6 +61,8 @@ class ProductCreate(BaseModel):
 
 
 class ProductUpdate(BaseModel):
+    # Type is immutable after creation; unknown or misspelled fields are rejected.
+    model_config = ConfigDict(extra="forbid")
     # The default represents omission only. A supplied null runs the validator
     # and is rejected before the service can persist any field in the request.
     title: Annotated[str | None, BeforeValidator(normalize_product_title)] = Field(
@@ -58,12 +71,23 @@ class ProductUpdate(BaseModel):
     )
     description: str | None = Field(default=None, max_length=5000)
     price: Decimal | None = Field(
-        default=None, gt=0, max_digits=10, decimal_places=2
+        default=None, ge=0, max_digits=10, decimal_places=2
     )
     category: str | None = Field(default=None, min_length=1, max_length=50)
     image_url: str | None = Field(default=None, max_length=500)
     location: str | None = Field(default=None, max_length=120)
     status: ProductStatus | None = None
+
+    @model_validator(mode="after")
+    def reject_null_required_fields(self):
+        for field in ("price", "category", "image_url", "status"):
+            if field in self.model_fields_set and getattr(self, field) is None:
+                raise ValueError(f"{field} 不能为 null")
+        if self.category is not None:
+            self.category = self.category.strip()
+            if not self.category:
+                raise ValueError("分类不能为空")
+        return self
 
 
 class ProductStatusUpdate(BaseModel):
@@ -72,6 +96,7 @@ class ProductStatusUpdate(BaseModel):
 
 class ProductRead(BaseModel):
     id: int
+    post_type: ProductType = ProductType.SELLING
     title: str
     description: str | None = None
     price: float
@@ -85,6 +110,7 @@ class ProductRead(BaseModel):
 
 
 class ProductListQuery(BaseModel):
+    post_type: ProductType | None = None
     keyword: str | None = None
     category: str | None = None
     status: ProductStatus | None = None

@@ -3,7 +3,7 @@ from uuid import uuid4
 from sqlalchemy.orm import Session, selectinload
 
 from src.core.exceptions import AppError
-from src.models.product import Product, ProductStatus
+from src.models.product import Product, ProductStatus, ProductType
 from src.models.transaction import TransactionRequest, TransactionStatus
 from src.models.user import User
 from src.schemas.transaction import TransactionCreate, TransactionRead
@@ -49,6 +49,8 @@ def create_transaction(
     payload: TransactionCreate,
 ) -> TransactionRequest:
     product = get_product(db, product_id)
+    if product.post_type == ProductType.WANTED:
+        raise AppError(400, "求购信息请联系发布者，不支持商品预订")
     if product.seller_id == buyer.id:
         raise AppError(400, "不能购买自己发布的商品")
     if product.status != ProductStatus.AVAILABLE:

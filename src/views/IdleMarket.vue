@@ -3,7 +3,7 @@
     <!-- 顶部状态栏及导航 -->
     <header class="page-top-bar">
       <div class="top-title-row">
-        <h2 class="page-main-title">二手闲置</h2>
+        <h2 class="page-main-title">闲置与求购</h2>
         <span class="sub-location">福州大学 · 旗山校区</span>
       </div>
 
@@ -11,6 +11,9 @@
         <input v-model="keyword" aria-label="搜索闲置" placeholder="搜索商品名称或描述" maxlength="120" />
         <button type="submit">搜索</button>
       </form>
+      <div class="post-type-tabs" aria-label="信息类型筛选">
+        <button v-for="choice in typeChoices" :key="choice.value" type="button" :aria-pressed="activeType === choice.value" @click="changeType(choice.value)">{{ choice.label }}</button>
+      </div>
       <!-- 分类筛选横向滑动栏 -->
       <div class="category-tabs-wrapper">
         <button
@@ -27,7 +30,7 @@
 
       <!-- 排序过滤条 -->
       <div class="filter-bar">
-        <span class="result-count">已加载 {{ filteredList.length }} 件闲置宝贝</span>
+        <span class="result-count">已加载 {{ filteredList.length }} 条{{ activeType === 'WANTED' ? '求购' : '闲置与求购' }}信息</span>
         <div class="sort-options">
           <button
             class="sort-btn"
@@ -62,7 +65,7 @@
       </div>
       <div v-else class="empty-state">
         <div class="empty-icon">📦</div>
-        <p>暂无该分类下的闲置商品</p>
+        <p>暂无该分类下的{{ activeType === 'WANTED' ? '求购信息' : '闲置商品或求购信息' }}</p>
         <button class="reset-btn" @click="activeCategory = '全部'">查看全部闲置</button>
       </div>
       <button v-if="hasMore && !loadError" type="button" class="load-more" :disabled="loading" @click="load(true)">加载更多</button>
@@ -97,9 +100,12 @@ import ProductCard from '../components/product/ProductCard.vue';
 import RequestState from '../components/common/RequestState.vue';
 import { getProductList, productCategories } from '../api/product';
 import { errorMessage } from '../api/request';
-import type { Product } from '../types';
+import type { Product, ProductType } from '../types';
 const router = useRouter();
 const route = useRoute();
+const typeChoices = [{ value: '', label: '全部信息' }, { value: 'SELLING', label: '出售' }, { value: 'WANTED', label: '求购' }] as const;
+const activeType = computed<ProductType | ''>(() => route.query.post_type === 'WANTED' ? 'WANTED' : route.query.post_type === 'SELLING' ? 'SELLING' : '');
+function changeType(value: ProductType | '') { void router.replace({ path: '/idle', query: { ...route.query, post_type: value || undefined } }); }
 const categories = ['全部', ...productCategories];
 const activeCategory = ref('全部');
 const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
@@ -123,7 +129,7 @@ async function load(append = false) {
   if (!append) allProducts.value = [];
   const requestedPage = append ? page + 1 : 1;
   try {
-    const items = await getProductList({ keyword: keyword.value.trim(), category: activeCategory.value, page: requestedPage, page_size: 20 }, controller.signal);
+    const items = await getProductList({ post_type: activeType.value || undefined, keyword: keyword.value.trim(), category: activeCategory.value, page: requestedPage, page_size: 20 }, controller.signal);
     if (sequence !== current) return;
     allProducts.value = append ? [...allProducts.value, ...items] : items;
     page = requestedPage;
@@ -131,15 +137,19 @@ async function load(append = false) {
   } catch (error) { if (sequence === current) loadError.value = errorMessage(error); }
   finally { if (sequence === current) loading.value = false; }
 }
-function search() { void router.replace({ path: '/idle', query: keyword.value.trim() ? { keyword: keyword.value.trim() } : {} }); void load(); }
+function search() { void router.replace({ path: '/idle', query: { ...route.query, keyword: keyword.value.trim() || undefined } }); void load(); }
 watch(activeCategory, () => void load());
+watch(activeType, () => void load());
 onMounted(() => void load());
 onUnmounted(() => { sequence++; controller?.abort(); });
 function handleProductClick(product: Product) { void router.push(`/product/${product.id}`); }
-function handlePublish() { void router.push('/publish'); }
+function handlePublish() { void router.push({ path: '/publish', query: activeType.value === 'WANTED' ? { post_type: 'WANTED' } : {} }); }
 </script>
 
 <style scoped>
+.post-type-tabs { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-base); }
+.post-type-tabs button { min-height: 44px; flex: 1; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); color: var(--color-text-regular); background: var(--color-bg-card); }
+.post-type-tabs button[aria-pressed="true"] { color: var(--color-primary-dark); border-color: var(--color-primary); background: var(--color-primary-light); }
 .market-search { display: flex; gap: var(--space-sm); margin: var(--space-md) 0; }
 .market-search input { min-width: 0; flex: 1; padding: var(--space-md); border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); }
 .market-search button, .load-more { min-height: 44px; padding: var(--space-sm) var(--space-base); color: var(--color-primary-dark); }

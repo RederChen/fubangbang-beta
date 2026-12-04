@@ -21,12 +21,21 @@ class ProductStatus(str, Enum):
     OFFLINE = "OFFLINE"
 
 
+class ProductType(str, Enum):
+    SELLING = "SELLING"
+    WANTED = "WANTED"
+
+
 class Product(Base):
     __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     seller_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
+    post_type: Mapped[ProductType] = mapped_column(
+        SqlEnum(ProductType, native_enum=False, length=7),
+        default=ProductType.SELLING, server_default="SELLING", index=True,
     )
     title: Mapped[str] = mapped_column(String(120), index=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)

@@ -4,7 +4,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from src.core.exceptions import AppError
-from src.models.product import Product, ProductStatus
+from src.models.product import Product, ProductStatus, ProductType
 from src.models.transaction import TransactionRequest, TransactionStatus
 from src.models.user import User
 from src.schemas.product import ProductCreate, ProductRead, ProductUpdate
@@ -29,6 +29,7 @@ def _relative_time(created_at: datetime) -> str:
 def serialize_product(product: Product) -> ProductRead:
     return ProductRead(
         id=product.id,
+        post_type=product.post_type,
         title=product.title,
         description=product.description,
         price=float(product.price),
@@ -50,6 +51,7 @@ def list_products(
     db: Session,
     *,
     seller_id: int | None = None,
+    post_type: ProductType | None = None,
     keyword: str | None = None,
     category: str | None = None,
     status: ProductStatus | None = None,
@@ -60,6 +62,8 @@ def list_products(
 
     if seller_id is not None:
         statement = statement.where(Product.seller_id == seller_id)
+    if post_type is not None:
+        statement = statement.where(Product.post_type == post_type)
     if keyword:
         pattern = f"%{keyword.strip()}%"
         statement = statement.where(
@@ -109,6 +113,8 @@ def update_product(
 ) -> Product:
     product = get_product(db, product_id)
     _ensure_owner(product, user)
+    if payload.price is not None and product.post_type == ProductType.SELLING and payload.price <= 0:
+        raise AppError(422, "出售商品的价格必须大于 0")
     if payload.status is not None:
         _ensure_status_editable(db, product, payload.status)
     for field, value in payload.model_dump(exclude_unset=True).items():
@@ -132,6 +138,10 @@ def set_product_status(
 
 
 def _ensure_status_editable(db: Session, product: Product, status: ProductStatus) -> None:
+    if product.post_type == ProductType.WANTED:
+        if status not in {ProductStatus.AVAILABLE, ProductStatus.OFFLINE}:
+            raise AppError(422, "求购信息只能开放或关闭")
+        return
     active = db.scalar(select(TransactionRequest.id).where(
         TransactionRequest.product_id == product.id,
         TransactionRequest.status == TransactionStatus.ACCEPTED,

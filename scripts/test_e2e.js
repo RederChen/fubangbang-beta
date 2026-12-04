@@ -4,6 +4,7 @@ import path from 'node:path';
 import { mkdir } from 'node:fs/promises';
 import { testForum } from './test_forum_e2e.js';
 import { testActivity } from './test_activity_e2e.js';
+import { testWanted } from './test_wanted_e2e.js';
 
 // Run against a disposable backend database, never against a shared deployment.
 const base = process.env.E2E_BASE_URL || 'http://127.0.0.1:5173';
@@ -196,6 +197,7 @@ try {
 
   await testForum({ seller, buyer, pageIn, browser, go, at, fill, clickText, bodyContains, intercept, base, api, run, output });
   await testActivity({ seller, buyer, productId, go, at, clickText, fill, bodyContains, intercept, output, run });
+  await testWanted({ seller, buyer, go, at, fill, clickText, bodyContains, api, run, output });
 
   await go(buyer, '/favorites');
   await bodyContains(buyer, productTitle);

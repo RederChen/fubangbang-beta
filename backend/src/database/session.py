@@ -2,6 +2,7 @@ from collections.abc import Generator
 from pathlib import Path
 
 from sqlalchemy import create_engine, event
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session, sessionmaker
 
 from src.config.settings import settings
@@ -9,9 +10,9 @@ from src.config.settings import settings
 
 def _sqlite_connect_args(database_url: str) -> dict[str, object]:
     if database_url.startswith("sqlite"):
-        if database_url.startswith("sqlite:///./"):
-            relative_path = database_url.removeprefix("sqlite:///./")
-            Path(relative_path).parent.mkdir(parents=True, exist_ok=True)
+        filename = make_url(database_url).database
+        if filename and filename != ":memory:":
+            Path(filename).parent.mkdir(parents=True, exist_ok=True)
         return {"check_same_thread": False}
     return {}
 

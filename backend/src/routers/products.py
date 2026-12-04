@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query, status as http_status
 
 from src.dependencies.auth import CurrentUser, DatabaseSession
-from src.models.product import ProductStatus
+from src.models.product import ProductStatus, ProductType
 from src.schemas.common import ApiResponse, success
 from src.schemas.product import (
     ProductCreate,
@@ -28,6 +28,7 @@ router = APIRouter(prefix="/products", tags=["Products"])
 @router.get("", response_model=ApiResponse[list[ProductRead]])
 def get_products(
     db: DatabaseSession,
+    post_type: ProductType | None = None,
     keyword: str | None = Query(default=None, max_length=120),
     category: str | None = Query(default=None, max_length=50),
     status: ProductStatus | None = None,
@@ -36,6 +37,7 @@ def get_products(
 ) -> ApiResponse[list[ProductRead]]:
     products = list_products(
         db,
+        post_type=post_type,
         keyword=keyword,
         category=category,
         status=status,

@@ -21,6 +21,7 @@ from sqlalchemy.engine import URL, make_url
 from src.config.settings import settings
 from src.database.base import Base
 import src.models  # register every model with Base
+from src.database.wanted_migration import needs_wanted_upgrade, upgrade_wanted_schema
 
 
 def engine():
@@ -40,13 +41,21 @@ def normalized(value):
     return value
 
 
-def snapshot(connection, *, missing_as_empty=False):
+def table_rows(connection, table, *, include_post_type=None):
+    available = {c['name'] for c in inspect(connection).get_columns(table.name)}
+    columns = [c for c in table.columns if not (
+        table.name == 'products' and c.name == 'post_type' and
+        (include_post_type is False or c.name not in available))]
+    return connection.execute(select(*columns).order_by(table.c.id)).mappings().all()
+
+
+def snapshot(connection, *, missing_as_empty=False, include_post_type=None):
     result = {}
     existing = set(inspect(connection).get_table_names())
     for table in Base.metadata.sorted_tables:
         if table.name not in existing and not missing_as_empty:
             continue
-        rows = connection.execute(select(table).order_by(table.c.id)).mappings().all() if table.name in existing else []
+        rows = table_rows(connection, table, include_post_type=include_post_type) if table.name in existing else []
         payload = [{k: normalized(v) for k, v in row.items()} for row in rows]
         encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode('utf-8')
         result[table.name] = {'rows': len(rows), 'sha256': hashlib.sha256(encoded).hexdigest()}
@@ -78,7 +87,9 @@ def sqlite_migrate(source, backup_root):
             original.backup(backup)
     copied = create_engine(URL.create('sqlite', database=str(saved)), hide_parameters=True)
     with copied.connect() as source_connection, target.begin() as destination:
-        before = snapshot(source_connection, missing_as_empty=True)
+        source_info = inspect(source_connection)
+        include_type = source_info.has_table('products') and 'post_type' in {c['name'] for c in source_info.get_columns('products')}
+        before = snapshot(source_connection, missing_as_empty=True, include_post_type=include_type)
         source_tables = set(inspect(source_connection).get_table_names())
         Base.metadata.create_all(bind=destination)
         for table in Base.metadata.sorted_tables:
@@ -86,14 +97,14 @@ def sqlite_migrate(source, backup_root):
             # not interpret these values in the server's local timezone.
             rows = [{key: value.replace(tzinfo=timezone.utc) if isinstance(value, datetime) and value.tzinfo is None else value
                      for key, value in row.items()}
-                    for row in source_connection.execute(select(table)).mappings()] if table.name in source_tables else []
+                    for row in table_rows(source_connection, table)] if table.name in source_tables else []
             if rows: destination.execute(table.insert(), rows)
             quoted = destination.dialect.identifier_preparer.quote(table.name)
             destination.execute(text(
                 f"SELECT setval(pg_get_serial_sequence(:table, 'id'), "
                 f"COALESCE((SELECT MAX(id) FROM {quoted}), 1), EXISTS(SELECT 1 FROM {quoted}))"
             ), {'table': table.name})
-        if snapshot(destination) != before:
+        if snapshot(destination, include_post_type=include_type) != before:
             raise RuntimeError('Migrated data verification failed; destination transaction rolled back')
     copied.dispose(); target.dispose()
     manifest = {'source_file_sha256_before': source_hash, 'source_file_sha256_after': digest(source),
@@ -141,12 +152,14 @@ def backup(output):
         with connection.begin():
             exported = connection.execute(text('SELECT pg_export_snapshot()')).scalar_one()
             data = snapshot(connection)
+            includes_type = 'post_type' in {c['name'] for c in inspect(connection).get_columns('products')}
             pg_command('pg_dump', '--format=custom', '--no-owner', '--no-acl', f'--snapshot={exported}', '--file', output / 'database.dump')
             source_uploads = Path(settings.upload_dir).resolve()
             file_manifest(source_uploads)  # reject links before copying
             if source_uploads.exists(): shutil.copytree(source_uploads, output / 'uploads')
             else: (output / 'uploads').mkdir()
     manifest = {'format': 1, 'created_at_utc': datetime.now(timezone.utc).isoformat(), 'tables': data,
+                'product_post_type_included': includes_type,
                 'database_sha256': digest(output / 'database.dump'), 'uploads': file_manifest(output / 'uploads')}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     target.dispose()
@@ -182,7 +195,7 @@ def verify(folder):
     _, manifest = checked_manifest(folder)
     destination = engine()
     with destination.connect() as connection:
-        if snapshot(connection) != manifest['tables']: raise RuntimeError('Restored database differs from the backup')
+        if snapshot(connection, include_post_type=manifest.get('product_post_type_included', False)) != manifest['tables']: raise RuntimeError('Restored database differs from the backup')
     if file_manifest(Path(settings.upload_dir).resolve()) != manifest['uploads']:
         raise RuntimeError('Restored covers differ from the backup')
     destination.dispose()
@@ -191,7 +204,7 @@ def verify(folder):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['init', 'migrate-sqlite', 'backup', 'restore', 'verify'])
+    parser.add_argument('action', choices=['init', 'upgrade-wanted', 'migrate-sqlite', 'backup', 'restore', 'verify'])
     parser.add_argument('--source')
     parser.add_argument('--backup-root', default='./.backups')
     parser.add_argument('--output')
@@ -199,8 +212,18 @@ def main():
     args = parser.parse_args()
     if args.action == 'init':
         target = engine()
+        if needs_wanted_upgrade(target):
+            raise RuntimeError('Existing products need upgrade-wanted before schema initialization; back up before upgrading.')
         with target.begin() as connection: Base.metadata.create_all(bind=connection)
         target.dispose(); print('Database schema initialized; existing rows were not changed.')
+    elif args.action == 'upgrade-wanted':
+        target = engine()
+        if target.dialect.name == 'postgresql':
+            if not args.output: parser.error('--output private backup directory is required for PostgreSQL')
+            backup(args.output)
+        saved = upgrade_wanted_schema(target, postgres_backup_confirmed=target.dialect.name == 'postgresql')
+        target.dispose()
+        print('Wanted post schema ready; existing products remain SELLING.' + (f' SQLite backup: {saved}' if saved else ''))
     elif args.action == 'migrate-sqlite':
         if not args.source: parser.error('--source is required')
         sqlite_migrate(args.source, args.backup_root)

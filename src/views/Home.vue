@@ -128,8 +128,8 @@
                 >
                   <img :src="p.image_url" :alt="p.title" class="result-thumb" />
                   <div class="result-details">
-                    <span class="result-title">{{ p.title }}</span>
-                    <span class="result-price">¥{{ p.price }}</span>
+                    <span class="result-title">{{ p.post_type === 'WANTED' ? '求购 · ' : '' }}{{ p.title }}</span>
+                    <span class="result-price">{{ p.post_type === 'WANTED' ? (p.price ? `预算 ¥${p.price}` : '预算面议') : `¥${p.price}` }}</span>
                   </div>
                 </div>
               </div>

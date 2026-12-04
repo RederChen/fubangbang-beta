@@ -5,10 +5,10 @@
     <p v-if="actionError" role="alert" class="account-error">{{ actionError }}</p>
     <article v-for="item in items" :key="item.id" class="account-card">
       <h2><router-link :to="`/product/${item.id}`">{{ item.title }}</router-link></h2>
-      <p>¥{{ item.price }} · {{ statusLabels[item.status] }}</p>
+      <p>{{ item.post_type === 'WANTED' ? '求购' : '出售' }} · {{ productPriceLabel(item) }} · {{ productStatusLabel(item) }}</p>
       <div class="account-actions">
         <router-link :to="`/product/${item.id}/edit`">编辑</router-link>
-        <button v-for="(label, status) in statusLabels" :key="status" type="button" :disabled="busy || status === item.status" @click="setStatus(item, status)">{{ label }}</button>
+        <button v-for="(label, status) in (item.post_type === 'WANTED' ? wantedStatusLabels : statusLabels)" :key="status" type="button" :disabled="busy || status === item.status" @click="setStatus(item, status)">{{ label }}</button>
         <button type="button" class="danger" :disabled="busy" @click="deleting = item">删除</button>
       </div>
     </article>
@@ -23,7 +23,7 @@
 import { ref, onMounted } from 'vue';
 import RequestState from '../components/common/RequestState.vue';
 import AppDialog from '../components/common/AppDialog.vue';
-import { getMyProducts, updateProductStatus, deleteProduct, statusLabels } from '../api/product';
+import { getMyProducts, updateProductStatus, deleteProduct, statusLabels, wantedStatusLabels, productPriceLabel, productStatusLabel } from '../api/product';
 import { errorMessage } from '../api/request';
 import type { Product, ProductStatus } from '../types';
 const items = ref<Product[]>([]);

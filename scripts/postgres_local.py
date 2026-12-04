@@ -260,10 +260,12 @@ def main():
             if record['database'] != args.restore: raise RuntimeError('Restore metadata mismatch')
             database = args.restore
             extra = {'CAMPUSLINK_UPLOAD_DIR': str(inside(record['uploads']))}
-        backend_tool('backup', '--output', target, database=database, env_extra=extra)
         if args.action == 'upgrade':
+            backend_tool('upgrade-wanted', '--output', target, database=database, env_extra=extra)
             backend_tool('init', database=database, env_extra=extra)
-            print('Missing tables added after a verified backup. Existing table columns and rows were not rewritten.')
+            print('Wanted discriminator and missing tables added after backup; existing products remain SELLING.')
+        else:
+            backend_tool('backup', '--output', target, database=database, env_extra=extra)
     elif args.action == 'restore':
         start()
         if not args.backup: parser.error('restore requires --backup')

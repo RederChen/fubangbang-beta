@@ -1,5 +1,7 @@
 # 福帮帮（CampusLink）项目总说明 · Single Source of Truth
 
+> 2026-12-03 Beta Sprint 1: wanted-item posts now have publish/filter/detail/contact/owner-management flows. Legacy selling data is retained through a backed-up schema upgrade. See BETA_SPRINT1_WANTED.md for scope and reproduction; full SRS completion and public deployment are not claimed.
+
 > 2026-10-30 新版交接：请优先阅读 HANDOFF_20261030.md、ACCEPTANCE_20261030.md、PROJECT_PROGRESS_REPORT.md 和 AUDIT_LOG 第 20 节。固定公网已上线，新增消息中心与商品和帖子点赞；专业工具原型及“我参与的讨论”仍待完成。下方早期统计及未完成项属于历史记录。
 
 > 2026-10-29 最新更新（优先于下方历史记录）：论坛已接真实帖子和评论接口，支持搜索分类、发帖、封面、本人内容管理和本机草稿。14 个视图、17 条业务路由。老 PostgreSQL 库用 `npm run upgrade:postgres` 先备份再新增表；不在正式启动时自动改表。功能对照与演示见 `ACCEPTANCE_AND_DEMO.md`，本轮验证见 AUDIT_LOG 第 17 节。旧文中的论坛示例及早期测试数量不代表当前状态。

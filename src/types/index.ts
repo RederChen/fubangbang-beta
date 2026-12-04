@@ -1,4 +1,5 @@
 export type ProductStatus = 'AVAILABLE' | 'RESERVED' | 'SOLD' | 'OFFLINE';
+export type ProductType = 'SELLING' | 'WANTED';
 
 export interface SellerInfo {
   id: number;
@@ -8,6 +9,7 @@ export interface SellerInfo {
 
 export interface Product {
   id: number;
+  post_type?: ProductType;
   title: string;
   description?: string | null;
   price: number;
@@ -88,6 +90,7 @@ export interface UserProfile {
 }
 
 export interface ProductPayload {
+  post_type?: ProductType;
   title: string;
   description?: string;
   price: number;
