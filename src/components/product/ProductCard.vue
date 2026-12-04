@@ -5,7 +5,7 @@
     @click="handleClick"
   >
     <!-- 商品封面图 -->
-    <div class="image-box">
+    <div v-if="hasProductImage(product)" class="image-box">
       <img
         :src="product.image_url"
         :alt="product.title"
@@ -24,10 +24,15 @@
 
     <!-- 商品信息区 -->
     <div class="product-info">
+      <div v-if="!hasProductImage(product)" class="text-post-meta">
+        <span>{{ product.post_type === 'WANTED' ? '求购' : '出售' }} · {{ product.category }}</span>
+        <span>{{ productStatusLabel(product) }}</span>
+      </div>
       <!-- 标题 -->
       <h4 class="product-title truncate-1" :title="product.title">
         {{ product.title }}
       </h4>
+      <p v-if="!hasProductImage(product) && product.description" class="wanted-summary">{{ product.description }}</p>
 
       <!-- 价格 -->
       <div class="price-row">
@@ -53,7 +58,7 @@
 
 <script setup lang="ts">
 import type { Product } from '../../types';
-import { productPriceLabel, productStatusLabel } from '../../api/product';
+import { hasProductImage, productPriceLabel, productStatusLabel } from '../../api/product';
 
 interface Props {
   product: Product;
@@ -79,6 +84,8 @@ const formatPrice = (price: number) => {
 </script>
 
 <style scoped>
+.text-post-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; color: var(--color-primary-dark); font-size: 11px; margin-bottom: var(--space-sm); }
+.wanted-summary { color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 var(--space-sm); }
 .product-card {
   background-color: var(--color-bg-card);
   border-radius: 14px;

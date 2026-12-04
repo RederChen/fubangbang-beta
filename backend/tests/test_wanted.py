@@ -25,7 +25,7 @@ def other_user(client):
 def test_wanted_optional_budget_image_and_contact_privacy(client, auth_header):
     item = publish(client, auth_header)
     assert item["post_type"] == "WANTED" and item["price"] == 0
-    assert item["image_url"] == "/assets/images/logo_brand_transparent.png"
+    assert item["image_url"] == ""
     detail = client.get(f"/api/products/{item['id']}").json()["data"]
     assert detail == item
     assert "email" not in detail["seller"]
@@ -49,6 +49,20 @@ def test_default_selling_and_combined_wanted_filter(client, auth_header):
     assert sale["id"] in [p["id"] for p in selling]
     assert all(p["post_type"] == "SELLING" for p in selling)
     assert client.get("/api/products?post_type=UNKNOWN").status_code == 422
+
+
+def test_wanted_reference_cover_can_be_saved_and_cleared(client, auth_header):
+    item = publish(client, auth_header, image_url="/api/uploads/reference.png")
+    route = f"/api/products/{item['id']}"
+    assert client.get(route).json()["data"]["image_url"] == "/api/uploads/reference.png"
+    cleared = client.put(route, headers=auth_header, json={"image_url": ""})
+    assert cleared.status_code == 200 and cleared.json()["data"]["image_url"] == ""
+    assert client.get(route).json()["data"]["image_url"] == ""
+
+
+def test_legacy_wanted_brand_url_is_not_rewritten_on_read(client, auth_header):
+    legacy = publish(client, auth_header, image_url="/assets/images/logo_brand_transparent.png")
+    assert client.get(f"/api/products/{legacy['id']}").json()["data"]["image_url"] == legacy["image_url"]
 
 
 @pytest.mark.parametrize("price", [0, -1, None, "1.001", "NaN"])

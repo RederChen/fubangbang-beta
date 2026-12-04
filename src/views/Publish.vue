@@ -305,7 +305,7 @@
 <script setup lang="ts">
 import { ref, reactive, toRef, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
-import { createProduct, updateProduct, getProductDetail, productCategories } from '../api/product';
+import { createProduct, updateProduct, getProductDetail, hasProductImage, productCategories } from '../api/product';
 import { errorMessage } from '../api/request';
 import { useUserStore } from '../stores/user';
 import RequestState from '../components/common/RequestState.vue';
@@ -369,7 +369,7 @@ async function loadExisting() {
     description.value = item.description || '';
     price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
     selectedCategory.value = item.category;
-    setCover(item.image_url);
+    setCover(hasProductImage(item) ? item.image_url : null);
     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
     locationDetail.value = (item.location || '').replace(`福州大学${selectedCampus.value}`, '').trim();
     acceptBargain.value = !description.value.includes('不接受议价');
@@ -390,7 +390,7 @@ async function handleSubmit() {
     const cleanDescription = description.value.replace(/\n?是否议价：[接受不]+议价/g, '').trim();
     const payload = {
       title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
-      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '/assets/images/logo_brand_transparent.png',
+      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '',
       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
     };
     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });

@@ -126,7 +126,7 @@
                   class="search-result-item"
                   @click="navigateToProduct(p.id)"
                 >
-                  <img :src="p.image_url" :alt="p.title" class="result-thumb" />
+                  <img v-if="hasProductImage(p)" :src="p.image_url" :alt="p.title" class="result-thumb" />
                   <div class="result-details">
                     <span class="result-title">{{ p.post_type === 'WANTED' ? '求购 · ' : '' }}{{ p.title }}</span>
                     <span class="result-price">{{ p.post_type === 'WANTED' ? (p.price ? `预算 ¥${p.price}` : '预算面议') : `¥${p.price}` }}</span>
@@ -179,7 +179,7 @@ import FeatureEntryCard from '../components/home/FeatureEntryCard.vue';
 import ProductSection from '../components/home/ProductSection.vue';
 import ForumSection from '../components/home/ForumSection.vue';
 import { getForumPosts } from '../api/forum';
-import { getProductList } from '../api/product';
+import { getProductList, hasProductImage } from '../api/product';
 import { errorMessage } from '../api/request';
 import RequestState from '../components/common/RequestState.vue';
 import type { Product, ForumPost } from '../types';

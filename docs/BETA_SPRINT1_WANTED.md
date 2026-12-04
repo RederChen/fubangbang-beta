@@ -22,7 +22,7 @@ The product UI remains Chinese, consistent with Alpha; this document is the Engl
 - POST /api/products accepts post_type SELLING or WANTED. Omission remains SELLING for old clients. Type cannot be changed after creation.
 - GET /api/products accepts an optional post_type filter, combined with existing keyword/category/status/pagination.
 - Wanted price is an optional budget: omitted or 0 means negotiable; positive amounts have at most two decimal places. Negative, null and non-finite amounts are invalid. Selling prices remain strictly positive.
-- A wanted post without a cover uses the bundled brand image, rather than a fabricated item photo.
+- A wanted post without a cover stores an empty image URL and uses a compact text layout. The old automatic brand fallback is hidden on legacy wanted posts, without rewriting existing data. Real reference images remain visible and can be added or removed through editing.
 - Wanted states: AVAILABLE (open) and OFFLINE (closed). RESERVED and SOLD are rejected. Existing selling status behavior is preserved.
 - PUT /api/products/{id}, PATCH /api/products/{id}/status and DELETE remain owner-only. Unknown create/update fields return 422.
 - Contact remains available only after login. Public listing/detail does not expose email or contact.

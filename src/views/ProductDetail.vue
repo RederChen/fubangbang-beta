@@ -7,7 +7,7 @@
           <path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <span class="header-title">商品详情</span>
+      <span class="header-title">{{ isWanted ? '求购详情' : '商品详情' }}</span>
       <div class="header-right-actions">
         <button class="header-action-btn" :disabled="!product || busy" @click="toggleFavorite" aria-label="收藏商品">
           <svg viewBox="0 0 24 24" :fill="isFavorited ? 'var(--color-price)' : 'none'" :stroke="isFavorited ? 'var(--color-price)' : 'currentColor'" class="action-icon">
@@ -30,13 +30,14 @@
     <RequestState v-if="loading || loadError" :loading="loading" :error="loadError" @retry="load" />
     <div v-else-if="product" class="detail-scroll-body">
       <!-- 商品大图 -->
-      <div class="hero-image-box">
+      <div v-if="hasProductImage(product)" class="hero-image-box">
         <img :src="product.image_url" :alt="product.title" class="hero-image" />
         <span class="category-chip">{{ isWanted ? '求购 · ' : '' }}{{ product.category }}</span>
       </div>
 
       <!-- 核心信息卡片 -->
       <div class="product-main-card">
+        <p v-if="!hasProductImage(product)" class="text-post-category">{{ isWanted ? '求购' : '出售' }} · {{ product.category }}</p>
         <div class="price-section">
           <div class="price-left">
             <span v-if="!isWanted" class="currency">¥</span>
@@ -152,7 +153,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { getProductDetail, getSellerContact, statusLabels, productPriceLabel, productStatusLabel } from '../api/product';
+import { getProductDetail, getSellerContact, statusLabels, hasProductImage, productPriceLabel, productStatusLabel } from '../api/product';
 import { getFavoriteState, setFavorite, requestTransaction } from '../api/trade';
 import { errorMessage } from '../api/request';
 import { useUserStore } from '../stores/user';
@@ -221,6 +222,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 </script>
 
 <style scoped>
+.text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: 12px; font-weight: 600; }
 .product-detail-page {
   width: 100%;
   height: 100%;

@@ -16,8 +16,10 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
   const saved = (await (await fetch(`${api}/products/${id}`)).json()).data;
   assert.equal(saved.post_type, 'WANTED');
   assert.equal(saved.price, 0);
+  assert.equal(saved.image_url, '');
   await bodyContains(seller, '预算面议');
   await bodyContains(seller, '编辑求购');
+  assert.equal(await seller.$('.hero-image-box'), null);
   console.log('PASS wanted UI publish without image/budget persists a distinct WANTED post');
 
   await go(buyer, '/idle');
@@ -27,11 +29,12 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
   await buyer.click('.market-search button');
   await buyer.waitForFunction(t => document.querySelectorAll('.products-grid .product-card').length === 1 &&
     document.querySelector('.products-grid').textContent.includes(t), {}, title);
+  assert.equal(await buyer.$('.products-grid .product-image'), null);
   await buyer.screenshot({ path: path.join(output, 'wanted-market.png'), fullPage: true });
   await buyer.click('.products-grid .product-card');
   await at(buyer, `/product/${id}`);
   await bodyContains(buyer, '联系求购者');
-  await buyer.waitForSelector('.hero-image');
+  assert.equal(await buyer.$('.hero-image-box'), null);
   assert.equal(await buyer.$('button.primary-buy-btn'), null);
   await buyer.screenshot({ path: path.join(output, 'wanted-detail.png'), fullPage: true });
   await clickText(buyer, 'button.sub-btn', '联系求购者');
@@ -42,6 +45,7 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
   console.log('PASS wanted type filter, keyword search, detail and authenticated contact without reservation button');
 
   await go(seller, `/product/${id}/edit`);
+  assert.equal(await seller.$('.photo-img'), null);
   await fill(seller, '.price-input', '35.50');
   await seller.click('.footer-submit-btn');
   await at(seller, `/product/${id}`);

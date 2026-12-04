@@ -15,6 +15,12 @@ export function productPriceLabel(product: Product): string {
     : `¥${product.price}`;
 }
 
+export function hasProductImage(product: Pick<Product, 'post_type' | 'image_url'>): boolean {
+  const image = product.image_url?.trim();
+  // Older wanted posts saved the brand asset as an automatic fallback.
+  return Boolean(image) && !(product.post_type === 'WANTED' && image === '/assets/images/logo_brand_transparent.png');
+}
+
 export interface ProductQueryParams {
   post_type?: ProductType;
   keyword?: string;

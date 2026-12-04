@@ -48,7 +48,7 @@ class ProductCreate(BaseModel):
         if self.post_type == ProductType.SELLING and self.price <= 0:
             raise ValueError("出售商品的价格必须大于 0")
         if self.post_type == ProductType.WANTED and 'image_url' not in self.model_fields_set:
-            self.image_url = "/assets/images/logo_brand_transparent.png"
+            self.image_url = ""
         return self
 
     @field_validator("category")
