@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beta Sprint 1 — Three Issue Code Changes</title><style>body{font:15px/1.65 "Segoe UI",Arial,sans-serif;background:#f1f5f9;color:#183246;margin:0}main{max-width:1100px;margin:32px auto;padding:0 24px}header,section{background:white;border:1px solid #d7e1eb;border-radius:12px;padding:28px;margin-bottom:22px}h1{font-size:30px}h2{font-size:24px}h3{font-size:18px}.prose{white-space:pre-wrap;overflow-wrap:anywhere}.language{font-size:12px;color:#436578;margin-top:12px}pre{background:#102938;color:#eff8f8;padding:20px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}a{color:#087970}nav{display:flex;gap:24px;margin-top:18px}table{border-collapse:collapse;width:100%}td{border:1px solid #d7e1eb;padding:10px}@media(max-width:650px){main{padding:0 10px}header,section{padding:16px}pre{font-size:12px}}</style></head><body><main><header><h1>Three Issue Code Changes</h1><p>Actual commit excerpts and complete patches · 4 December 2026</p><table><tr><td>Main wanted feature (Issue #1)</td><td>Chen Jiayuan</td></tr><tr><td>Issue remediation and follow-up (#1–#3)</td><td>Chen Haoyang</td></tr><tr><td>Testing / test documentation</td><td>Chen Junjie</td></tr></table><p>Team responsibility mapping supplied by Chen Jiayuan. Issue #1 is a feature increment; #2 and #3 are follow-up corrections. Actual Git integration identities and dates are preserved.</p><nav><a href="#issue-1">Issue #1</a><a href="#issue-2">Issue #2</a><a href="#issue-3">Issue #3</a></nav></header><section id="issue-1"><div class="prose"><h2>Issue #1 — Wanted-item feature</h2>
+
+<a href="https://github.com/RederChen/fubangbang-beta/issues/1">Issue</a> · <a href="https://github.com/RederChen/fubangbang-beta/commit/af1a01939290080a215eb3d5a0729bd702b000f7">Commit af1a019</a> · <a href="code-patches/01-wanted-feature.patch">Complete patch</a>
+
+<h3>Persist a distinct wanted type while keeping old selling clients compatible</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/af1a01939290080a215eb3d5a0729bd702b000f7/backend/src/models/product.py">backend/src/models/product.py</a>
+
+</div><div class="language">python</div><pre><code>class ProductType(str, Enum):
+    SELLING = &quot;SELLING&quot;
+    WANTED = &quot;WANTED&quot;
+
+
+class Product(Base):
+    __tablename__ = &quot;products&quot;
+
+    id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    seller_id: Mapped[int] = mapped_column(
+        ForeignKey(&quot;users.id&quot;, ondelete=&quot;CASCADE&quot;), index=True
+    )
+    post_type: Mapped[ProductType] = mapped_column(
+        SqlEnum(ProductType, native_enum=False, length=7),
+        default=ProductType.SELLING, server_default=&quot;SELLING&quot;, index=True,
+    )</code></pre><div class="prose">
+
+<h3>Combine type, keyword, category and status filters</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/af1a01939290080a215eb3d5a0729bd702b000f7/backend/src/services/product_service.py">backend/src/services/product_service.py</a>
+
+</div><div class="language">python</div><pre><code>def list_products(
+    db: Session,
+    *,
+    seller_id: int | None = None,
+    post_type: ProductType | None = None,
+    keyword: str | None = None,
+    category: str | None = None,
+    status: ProductStatus | None = None,
+    page: int = 1,
+    page_size: int = 20,
+) -&gt; list[Product]:
+    statement = select(Product).options(selectinload(Product.seller))
+
+    if seller_id is not None:
+        statement = statement.where(Product.seller_id == seller_id)
+    if post_type is not None:
+        statement = statement.where(Product.post_type == post_type)
+    if keyword:
+        pattern = f&quot;%{keyword.strip()}%&quot;
+        statement = statement.where(
+            or_(Product.title.ilike(pattern), Product.description.ilike(pattern))
+        )
+    if category and category != &quot;全部&quot;:
+        statement = statement.where(Product.category == category)
+    if status:
+        statement = statement.where(Product.status == status)
+
+    statement = (
+        statement.order_by(Product.created_at.desc(), Product.id.desc())
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    )
+    return list(db.scalars(statement).all())</code></pre><div class="prose">
+
+<h3>Restrict wanted lifecycle states</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/af1a01939290080a215eb3d5a0729bd702b000f7/backend/src/services/product_service.py">backend/src/services/product_service.py</a>
+
+</div><div class="language">python</div><pre><code>def _ensure_status_editable(db: Session, product: Product, status: ProductStatus) -&gt; None:
+    if product.post_type == ProductType.WANTED:
+        if status not in {ProductStatus.AVAILABLE, ProductStatus.OFFLINE}:
+            raise AppError(422, &quot;求购信息只能开放或关闭&quot;)
+        return
+    active = db.scalar(select(TransactionRequest.id).where(
+        TransactionRequest.product_id == product.id,
+        TransactionRequest.status == TransactionStatus.ACCEPTED,
+    ))
+    if active is not None and status != ProductStatus.RESERVED:
+        raise AppError(409, &quot;商品有已接受的交易，请先在我的交易中完成或取消&quot;)</code></pre><div class="prose">
+
+</div></section><section id="issue-2"><div class="prose"><h2>Issue #2 — No-image correction</h2>
+
+<a href="https://github.com/RederChen/fubangbang-beta/issues/2">Issue</a> · <a href="https://github.com/RederChen/fubangbang-beta/commit/9fa2207dfd9d90261f7d7cdd399d4332da9582bb">Commit 9fa2207</a> · <a href="code-patches/02-no-image-fix.patch">Complete patch</a>
+
+<h3>Recognize the legacy automatic wanted image as absent</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/9fa2207dfd9d90261f7d7cdd399d4332da9582bb/src/api/product.ts">src/api/product.ts</a>
+
+</div><div class="language">typescript</div><pre><code>export function hasProductImage(product: Pick&lt;Product, &#x27;post_type&#x27; | &#x27;image_url&#x27;&gt;): boolean {
+  const image = product.image_url?.trim();
+  // Older wanted posts saved the brand asset as an automatic fallback.
+  return Boolean(image) &amp;&amp; !(product.post_type === &#x27;WANTED&#x27; &amp;&amp; image === &#x27;/assets/images/logo_brand_transparent.png&#x27;);
+}</code></pre><div class="prose">
+
+<h3>Save new unpictured wanted posts with an empty URL</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/9fa2207dfd9d90261f7d7cdd399d4332da9582bb/backend/src/schemas/product.py">backend/src/schemas/product.py</a>
+
+</div><div class="language">python</div><pre><code>@model_validator(mode=&quot;after&quot;)
+def require_selling_price(self):
+    if self.post_type == ProductType.SELLING and self.price &lt;= 0:
+        raise ValueError(&quot;出售商品的价格必须大于 0&quot;)
+    if self.post_type == ProductType.WANTED and &#x27;image_url&#x27; not in self.model_fields_set:
+        self.image_url = &quot;&quot;
+    return self</code></pre><div class="prose">
+
+<h3>Render a hero only when a real product image exists</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/9fa2207dfd9d90261f7d7cdd399d4332da9582bb/src/views/ProductDetail.vue">src/views/ProductDetail.vue</a>
+
+</div><div class="language">vue</div><pre><code>&lt;div v-if=&quot;hasProductImage(product)&quot; class=&quot;hero-image-box&quot;&gt;
+  &lt;img :src=&quot;product.image_url&quot; :alt=&quot;product.title&quot; class=&quot;hero-image&quot; /&gt;
+  &lt;span class=&quot;category-chip&quot;&gt;{{ isWanted ? &#x27;求购 · &#x27; : &#x27;&#x27; }}{{ product.category }}&lt;/span&gt;
+&lt;/div&gt;</code></pre><div class="prose">
+
+</div></section><section id="issue-3"><div class="prose"><h2>Issue #3 — My Posts navigation correction</h2>
+
+<a href="https://github.com/RederChen/fubangbang-beta/issues/3">Issue</a> · <a href="https://github.com/RederChen/fubangbang-beta/commit/61b457ae16011b6b19e0fb853bde70cc120f7dfe">Commit 61b457a</a> · <a href="code-patches/03-my-posts-navigation.patch">Complete patch</a>
+
+<h3>Visible return link and explicit Forum entry context</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/61b457ae16011b6b19e0fb853bde70cc120f7dfe/src/views/ForumList.vue">src/views/ForumList.vue</a>
+
+</div><div class="language">vue</div><pre><code>&lt;RouterLink v-if=&quot;mine&quot; class=&quot;forum-back forum-link&quot; :to=&quot;returnTo&quot;&gt;‹ {{ returnTo === &#x27;/profile&#x27; ? &#x27;返回我的&#x27; : &#x27;返回论坛&#x27; }}&lt;/RouterLink&gt;
+&lt;header class=&quot;forum-heading&quot;&gt;&lt;h1&gt;{{ mine ? &#x27;我的帖子&#x27; : &#x27;校园论坛&#x27; }}&lt;/h1&gt;&lt;RouterLink to=&quot;/forum/new&quot;&gt;写帖子&lt;/RouterLink&gt;&lt;/header&gt;
+&lt;p class=&quot;forum-subtitle&quot;&gt;分享学习经验与校园生活，交流真实有用的信息。&lt;/p&gt;
+&lt;div class=&quot;forum-actions&quot;&gt;&lt;RouterLink class=&quot;forum-button&quot; :to=&quot;mine ? &#x27;/forum&#x27; : { path: &#x27;/my-posts&#x27;, query: { from: route.fullPath } }&quot;&gt;{{ mine ? &#x27;浏览全部帖子&#x27; : &#x27;我的帖子&#x27; }}&lt;/RouterLink&gt;&lt;/div&gt;
+&lt;form v-if=&quot;!mine&quot; class=&quot;forum-search&quot; @submit.prevent=&quot;search&quot;&gt;&lt;input v-model=&quot;keyword&quot; aria-label=&quot;搜索帖子&quot; maxlength=&quot;120&quot; placeholder=&quot;搜索标题或正文&quot; /&gt;&lt;button class=&quot;forum-button&quot; type=&quot;submit&quot;&gt;搜索&lt;/button&gt;&lt;/form&gt;</code></pre><div class="prose">
+
+<h3>Allow known return destinations and provide a direct-entry fallback</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/61b457ae16011b6b19e0fb853bde70cc120f7dfe/src/views/ForumList.vue">src/views/ForumList.vue</a>
+
+</div><div class="language">typescript</div><pre><code>// Only known entry pages may be used as a return destination. Direct entries
+// and unrelated history fall back to the forum instead of leaving the app.
+const returnTo = computed(() =&gt; {
+  const from = route.query.from;
+  return typeof from === &#x27;string&#x27; &amp;&amp; (from === &#x27;/profile&#x27; || from === &#x27;/forum&#x27; || from.startsWith(&#x27;/forum?&#x27;)) ? from : &#x27;/forum&#x27;;
+});</code></pre><div class="prose">
+
+<h3>Keep the origin when paginating owned posts</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/61b457ae16011b6b19e0fb853bde70cc120f7dfe/src/views/ForumList.vue">src/views/ForumList.vue</a>
+
+</div><div class="language">typescript</div><pre><code>function navigate(nextPage: number, nextCategory = category.value) {
+  void router.push({ path: props.mine ? &#x27;/my-posts&#x27; : &#x27;/forum&#x27;, query: { from: props.mine ? returnTo.value : undefined, keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === &#x27;全部&#x27; || props.mine ? undefined : nextCategory, page: nextPage &gt; 1 ? String(nextPage) : undefined } });
+}</code></pre><div class="prose">
+
+<h3>Select Forum for /my-posts</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/61b457ae16011b6b19e0fb853bde70cc120f7dfe/src/components/common/BottomNavigation.vue">src/components/common/BottomNavigation.vue</a>
+
+</div><div class="language">typescript</div><pre><code>const currentPath = computed(() =&gt; {
+  if (route.path === &#x27;/notifications&#x27;) return &#x27;/profile&#x27;;
+  if (route.path.startsWith(&#x27;/idle&#x27;)) return &#x27;/idle&#x27;;
+  if (route.path === &#x27;/my-posts&#x27; || route.path.startsWith(&#x27;/forum&#x27;)) return &#x27;/forum&#x27;;
+  if (route.path.startsWith(&#x27;/profile&#x27;)) return &#x27;/profile&#x27;;
+  return &#x27;/&#x27;;
+});</code></pre><div class="prose">
+
+<h3>Record Profile as the return origin</h3>
+
+Source: <a href="https://github.com/RederChen/fubangbang-beta/blob/61b457ae16011b6b19e0fb853bde70cc120f7dfe/src/views/Profile.vue">src/views/Profile.vue</a>
+
+</div><div class="language">vue</div><pre><code>&lt;div class=&quot;stat-item&quot; @click=&quot;router.push({ path: &#x27;/my-posts&#x27;, query: { from: &#x27;/profile&#x27; } })&quot;&gt;</code></pre><div class="prose">
+</div></section></main></body></html>
