@@ -1,0 +1,42 @@
+{
+  "prepared_at_utc": "2026-12-04T09:16:24.038163+00:00",
+  "execution_date_local": "2026-12-04 (Asia/Shanghai)",
+  "current_application_commit": "61b457ae16011b6b19e0fb853bde70cc120f7dfe",
+  "compiled_release": "release-20261204T090812786Z",
+  "source_snapshot_sha256": "9ab45d79fbea30503cfbb2ccb31a5a2e7c5185ed7c3a9e122b7d50a72622f361",
+  "tested_source_dirty": false,
+  "backend": {
+    "tests": 186,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3,
+    "passed": 183
+  },
+  "delivery": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 16
+  },
+  "navigation_cases_passed": 12,
+  "browser_runtime_errors": 0,
+  "earlier_no_image_cases_passed": 9,
+  "earlier_no_image_snapshot": "37b1cb39779de4cc042a02a727fc9a61764398292a1771d7872c5e233b07333c",
+  "team_reported_responsibility": {
+    "testing_and_test_documentation": "Chen Junjie",
+    "issue_remediation_and_follow_up": "Chen Haoyang",
+    "main_wanted_feature_implementation": "Chen Jiayuan"
+  },
+  "execution_method": "Codex-assisted automated backend/delivery runs and real Edge UI execution, plus earlier agent-operated browser evidence. No student usability-trial claim.",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.16",
+    "node": "24.22.3",
+    "edge": "158.0.4370.45",
+    "navigation_viewport": "440 x 956",
+    "database": "isolated local SQLite"
+  },
+  "postgresql_executed": false,
+  "public_deployment_tested_in_this_run": false
+}

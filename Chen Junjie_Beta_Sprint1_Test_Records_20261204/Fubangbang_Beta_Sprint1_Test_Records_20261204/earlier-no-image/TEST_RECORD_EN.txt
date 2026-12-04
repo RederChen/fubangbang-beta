@@ -1,0 +1,49 @@
+FUBANGBANG BETA — NO-IMAGE WANTED PRESENTATION FIX
+Execution date: 4 December 2026 (Asia/Shanghai)
+
+Unpictured wanted posts now use a text layout. There is no substitute picture or empty hero-sized block.
+The old automatic brand asset is hidden for legacy wanted rows without rewriting their data. New unpictured wanted posts store an empty image URL.
+The detail, market/home cards, unified search and edit form share the same cover-presence rule. Real reference images and selling covers remain visible.
+
+Validation: type check and release build passed; backend 183 passed / 3 PostgreSQL-only skipped / one existing TestClient deprecation warning; delivery/source-entry suite 16 passed.
+Nine targeted checks were performed step by step in the browser against the compiled local delivery, using a separate copy of prior fixture data and one actual backend restart. This is agent-operated testing, not a student usability trial.
+The earlier 20-group browser regression and fresh dependency installation were not repeated for this visual revision; their old results are not counted as new passes.
+
+Source snapshot: 37b1cb39779de4cc042a02a727fc9a61764398292a1771d7872c5e233b07333c
+Release: release-20261204T081237443Z
+
+NI-01 — PASS
+Legacy WANTED post 1 retained its stored brand URL but detail rendered zero hero images and zero brand images.
+Screenshots: images/01-legacy-no-image-detail.jpg
+
+NI-02 — PASS
+Wanted list displayed two compact text cards, without cover areas.
+Screenshots: images/02-text-only-market.jpg
+
+NI-03 — PASS
+Editing the legacy no-image post showed 0/1 reference images and no photo preview.
+Screenshots: images/03-empty-editor.jpg
+
+NI-04 — PASS
+A real PNG was uploaded, saved as a persistent upload URL, and displayed as the wanted reference image.
+Screenshots: images/04-real-reference-image.jpg
+
+NI-05 — PASS
+Removing the reference image and saving returned the detail to a text-only layout with no hero area.
+Screenshots: images/05-after-remove-reference.jpg
+
+NI-06 — PASS
+A new wanted post was published through the UI without an image; its detail opened directly with title, category and budget ¥28, without a hero area.
+Screenshots: images/06-new-no-image-detail.jpg
+
+NI-07 — PASS
+Homepage unified search found the new wanted post and displayed its title and budget without a thumbnail.
+Screenshots: images/07-search-without-thumbnail.jpg
+
+NI-08 — PASS
+The SELLING control retained its original textbook cover and ordinary product layout.
+Screenshots: images/08-selling-cover-preserved.jpg
+
+NI-09 — PASS
+After a full backend stop/start, the new wanted post retained its title and ¥28 budget and still showed no hero area or fallback image.
+Screenshots: images/09-text-only-after-restart.jpg
