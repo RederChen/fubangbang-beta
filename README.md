@@ -32,19 +32,21 @@ Open http://127.0.0.1:8080/ after startup. Register a local account. Backend dat
 
 ## Evidence and remaining work
 
-- [Current UI revision and technical validation](docs/beta/no-image-fix/REPORT_EN.html)
-- [Copyable current validation record](docs/beta/no-image-fix/TEST_RECORD_EN.txt)
+- [Consolidated test proof, steps, results and screenshots](docs/beta/sprint1-proof/TEST_REPORT_EN.md)
+- [Standalone visual evidence report](docs/beta/sprint1-proof/REPORT_EN.html)
+- [Issue code excerpts and full patches](docs/beta/sprint1-proof/CODE_CHANGES_EN.md)
+- [Earlier no-image validation record](docs/beta/no-image-fix/TEST_RECORD_EN.txt)
 - [Earlier step-by-step acceptance record](docs/beta/manual-acceptance/TEST_RECORD_EN.txt)
 - [GitHub Issue and Commit index](docs/beta/ISSUES.md)
 - [Remaining work](docs/beta/REMAINING_WORK.md)
-- [Contribution attribution to complete from actual handoffs](docs/beta/TEAM_CONTRIBUTIONS.md)
+- [Team responsibility mapping](docs/beta/TEAM_CONTRIBUTIONS.md)
 - [Imported source provenance](docs/beta/IMPORT_PROVENANCE.json)
 - [Wanted API and upgrade notes](docs/BETA_SPRINT1_WANTED.md)
 
-Current revision validation: **183 backend tests passed, 3 PostgreSQL-only cases skipped; 16 delivery checks passed; 9 targeted agent-operated browser checks passed**. Earlier acceptance and screenshots refer to their explicitly recorded prior source snapshots. These are technical acceptance records, not a four-person student trial or team discussion evidence.
+After the My Posts navigation correction: **183 backend tests passed, 3 PostgreSQL-only cases skipped; 16 delivery checks passed; 12 new navigation browser cases passed, with zero browser runtime errors**. Type checking and the compiled build passed. The **9 earlier no-image browser checks** remain preserved under their original source identity; they are separate from the navigation run. These are technical acceptance records, not a four-person student trial or team discussion evidence.
 
 ## Commit history and contributors
 
-The first three commits import preserved Alpha, wanted-feature and no-placeholder source snapshots in order so their code differences can be reviewed. Their dates are the actual repository import dates. They do not reconstruct earlier Git activity. RederChen performs repository integration; individual code contributions must be attributed using actual team handoff records before making member-specific coursework claims. No contributor names or work hours have been invented.
+The first three commits import preserved Alpha, wanted-feature and no-placeholder source snapshots in order so their code differences can be reviewed. Their dates are the actual repository import dates. They do not reconstruct earlier Git activity. The later navigation correction is committed separately. Responsibility mapping supplied by Chen Jiayuan: **Chen Jiayuan** — main wanted feature and repository integration; **Chen Haoyang** — issue remediation/follow-up; **Chen Junjie** — testing and test documentation. Git integration uses RederChen; automated execution and evidence assembly were assisted by Codex. See the linked contribution record for scope.
 
 The application now lives at the repository root; the Alpha repository placed it under `source/CampusLink`.

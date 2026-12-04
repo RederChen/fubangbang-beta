@@ -1,0 +1,281 @@
+From 9fa2207dfd9d90261f7d7cdd399d4332da9582bb Mon Sep 17 00:00:00 2001
+From: RederChen <317539748+RederChen@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 16:51:49 +0800
+Subject: [PATCH] fix: remove automatic images from wanted posts
+
+Import the verified text-only layout for unpictured wanted posts across details, cards, search and editing. Preserve real reference covers and hide the old automatic brand fallback without rewriting old rows.
+---
+ backend/src/schemas/product.py         |  2 +-
+ backend/tests/test_wanted.py           | 16 +++++++++++++++-
+ docs/BETA_SPRINT1_WANTED.md            |  2 +-
+ scripts/test_wanted_e2e.js             |  6 +++++-
+ src/api/product.ts                     |  6 ++++++
+ src/components/product/ProductCard.vue | 11 +++++++++--
+ src/views/Home.vue                     |  4 ++--
+ src/views/ProductDetail.vue            |  8 +++++---
+ src/views/Publish.vue                  |  6 +++---
+ 9 files changed, 47 insertions(+), 14 deletions(-)
+
+diff --git a/backend/src/schemas/product.py b/backend/src/schemas/product.py
+index fad057d..58148c1 100644
+--- a/backend/src/schemas/product.py
++++ b/backend/src/schemas/product.py
+@@ -48,7 +48,7 @@ class ProductCreate(BaseModel):
+         if self.post_type == ProductType.SELLING and self.price <= 0:
+             raise ValueError("出售商品的价格必须大于 0")
+         if self.post_type == ProductType.WANTED and 'image_url' not in self.model_fields_set:
+-            self.image_url = "/assets/images/logo_brand_transparent.png"
++            self.image_url = ""
+         return self
+ 
+     @field_validator("category")
+diff --git a/backend/tests/test_wanted.py b/backend/tests/test_wanted.py
+index f4df099..d77d2d0 100644
+--- a/backend/tests/test_wanted.py
++++ b/backend/tests/test_wanted.py
+@@ -25,7 +25,7 @@ def other_user(client):
+ def test_wanted_optional_budget_image_and_contact_privacy(client, auth_header):
+     item = publish(client, auth_header)
+     assert item["post_type"] == "WANTED" and item["price"] == 0
+-    assert item["image_url"] == "/assets/images/logo_brand_transparent.png"
++    assert item["image_url"] == ""
+     detail = client.get(f"/api/products/{item['id']}").json()["data"]
+     assert detail == item
+     assert "email" not in detail["seller"]
+@@ -51,6 +51,20 @@ def test_default_selling_and_combined_wanted_filter(client, auth_header):
+     assert client.get("/api/products?post_type=UNKNOWN").status_code == 422
+ 
+ 
++def test_wanted_reference_cover_can_be_saved_and_cleared(client, auth_header):
++    item = publish(client, auth_header, image_url="/api/uploads/reference.png")
++    route = f"/api/products/{item['id']}"
++    assert client.get(route).json()["data"]["image_url"] == "/api/uploads/reference.png"
++    cleared = client.put(route, headers=auth_header, json={"image_url": ""})
++    assert cleared.status_code == 200 and cleared.json()["data"]["image_url"] == ""
++    assert client.get(route).json()["data"]["image_url"] == ""
++
++
++def test_legacy_wanted_brand_url_is_not_rewritten_on_read(client, auth_header):
++    legacy = publish(client, auth_header, image_url="/assets/images/logo_brand_transparent.png")
++    assert client.get(f"/api/products/{legacy['id']}").json()["data"]["image_url"] == legacy["image_url"]
++
++
+ @pytest.mark.parametrize("price", [0, -1, None, "1.001", "NaN"])
+ def test_selling_invalid_price_rejected(client, auth_header, price):
+     assert client.post("/api/products", headers=auth_header, json=dict(
+diff --git a/docs/BETA_SPRINT1_WANTED.md b/docs/BETA_SPRINT1_WANTED.md
+index a88198d..a94bf4b 100644
+--- a/docs/BETA_SPRINT1_WANTED.md
++++ b/docs/BETA_SPRINT1_WANTED.md
+@@ -22,7 +22,7 @@ The product UI remains Chinese, consistent with Alpha; this document is the Engl
+ - POST /api/products accepts post_type SELLING or WANTED. Omission remains SELLING for old clients. Type cannot be changed after creation.
+ - GET /api/products accepts an optional post_type filter, combined with existing keyword/category/status/pagination.
+ - Wanted price is an optional budget: omitted or 0 means negotiable; positive amounts have at most two decimal places. Negative, null and non-finite amounts are invalid. Selling prices remain strictly positive.
+-- A wanted post without a cover uses the bundled brand image, rather than a fabricated item photo.
++- A wanted post without a cover stores an empty image URL and uses a compact text layout. The old automatic brand fallback is hidden on legacy wanted posts, without rewriting existing data. Real reference images remain visible and can be added or removed through editing.
+ - Wanted states: AVAILABLE (open) and OFFLINE (closed). RESERVED and SOLD are rejected. Existing selling status behavior is preserved.
+ - PUT /api/products/{id}, PATCH /api/products/{id}/status and DELETE remain owner-only. Unknown create/update fields return 422.
+ - Contact remains available only after login. Public listing/detail does not expose email or contact.
+diff --git a/scripts/test_wanted_e2e.js b/scripts/test_wanted_e2e.js
+index 08654b4..4d9d412 100644
+--- a/scripts/test_wanted_e2e.js
++++ b/scripts/test_wanted_e2e.js
+@@ -16,8 +16,10 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
+   const saved = (await (await fetch(`${api}/products/${id}`)).json()).data;
+   assert.equal(saved.post_type, 'WANTED');
+   assert.equal(saved.price, 0);
++  assert.equal(saved.image_url, '');
+   await bodyContains(seller, '预算面议');
+   await bodyContains(seller, '编辑求购');
++  assert.equal(await seller.$('.hero-image-box'), null);
+   console.log('PASS wanted UI publish without image/budget persists a distinct WANTED post');
+ 
+   await go(buyer, '/idle');
+@@ -27,11 +29,12 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
+   await buyer.click('.market-search button');
+   await buyer.waitForFunction(t => document.querySelectorAll('.products-grid .product-card').length === 1 &&
+     document.querySelector('.products-grid').textContent.includes(t), {}, title);
++  assert.equal(await buyer.$('.products-grid .product-image'), null);
+   await buyer.screenshot({ path: path.join(output, 'wanted-market.png'), fullPage: true });
+   await buyer.click('.products-grid .product-card');
+   await at(buyer, `/product/${id}`);
+   await bodyContains(buyer, '联系求购者');
+-  await buyer.waitForSelector('.hero-image');
++  assert.equal(await buyer.$('.hero-image-box'), null);
+   assert.equal(await buyer.$('button.primary-buy-btn'), null);
+   await buyer.screenshot({ path: path.join(output, 'wanted-detail.png'), fullPage: true });
+   await clickText(buyer, 'button.sub-btn', '联系求购者');
+@@ -42,6 +45,7 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
+   console.log('PASS wanted type filter, keyword search, detail and authenticated contact without reservation button');
+ 
+   await go(seller, `/product/${id}/edit`);
++  assert.equal(await seller.$('.photo-img'), null);
+   await fill(seller, '.price-input', '35.50');
+   await seller.click('.footer-submit-btn');
+   await at(seller, `/product/${id}`);
+diff --git a/src/api/product.ts b/src/api/product.ts
+index a2e2788..7e2742d 100644
+--- a/src/api/product.ts
++++ b/src/api/product.ts
+@@ -15,6 +15,12 @@ export function productPriceLabel(product: Product): string {
+     : `¥${product.price}`;
+ }
+ 
++export function hasProductImage(product: Pick<Product, 'post_type' | 'image_url'>): boolean {
++  const image = product.image_url?.trim();
++  // Older wanted posts saved the brand asset as an automatic fallback.
++  return Boolean(image) && !(product.post_type === 'WANTED' && image === '/assets/images/logo_brand_transparent.png');
++}
++
+ export interface ProductQueryParams {
+   post_type?: ProductType;
+   keyword?: string;
+diff --git a/src/components/product/ProductCard.vue b/src/components/product/ProductCard.vue
+index dd00af2..422f37f 100644
+--- a/src/components/product/ProductCard.vue
++++ b/src/components/product/ProductCard.vue
+@@ -5,7 +5,7 @@
+     @click="handleClick"
+   >
+     <!-- 商品封面图 -->
+-    <div class="image-box">
++    <div v-if="hasProductImage(product)" class="image-box">
+       <img
+         :src="product.image_url"
+         :alt="product.title"
+@@ -24,10 +24,15 @@
+ 
+     <!-- 商品信息区 -->
+     <div class="product-info">
++      <div v-if="!hasProductImage(product)" class="text-post-meta">
++        <span>{{ product.post_type === 'WANTED' ? '求购' : '出售' }} · {{ product.category }}</span>
++        <span>{{ productStatusLabel(product) }}</span>
++      </div>
+       <!-- 标题 -->
+       <h4 class="product-title truncate-1" :title="product.title">
+         {{ product.title }}
+       </h4>
++      <p v-if="!hasProductImage(product) && product.description" class="wanted-summary">{{ product.description }}</p>
+ 
+       <!-- 价格 -->
+       <div class="price-row">
+@@ -53,7 +58,7 @@
+ 
+ <script setup lang="ts">
+ import type { Product } from '../../types';
+-import { productPriceLabel, productStatusLabel } from '../../api/product';
++import { hasProductImage, productPriceLabel, productStatusLabel } from '../../api/product';
+ 
+ interface Props {
+   product: Product;
+@@ -79,6 +84,8 @@ const formatPrice = (price: number) => {
+ </script>
+ 
+ <style scoped>
++.text-post-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; color: var(--color-primary-dark); font-size: 11px; margin-bottom: var(--space-sm); }
++.wanted-summary { color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 var(--space-sm); }
+ .product-card {
+   background-color: var(--color-bg-card);
+   border-radius: 14px;
+diff --git a/src/views/Home.vue b/src/views/Home.vue
+index b753311..cfb6503 100644
+--- a/src/views/Home.vue
++++ b/src/views/Home.vue
+@@ -126,7 +126,7 @@
+                   class="search-result-item"
+                   @click="navigateToProduct(p.id)"
+                 >
+-                  <img :src="p.image_url" :alt="p.title" class="result-thumb" />
++                  <img v-if="hasProductImage(p)" :src="p.image_url" :alt="p.title" class="result-thumb" />
+                   <div class="result-details">
+                     <span class="result-title">{{ p.post_type === 'WANTED' ? '求购 · ' : '' }}{{ p.title }}</span>
+                     <span class="result-price">{{ p.post_type === 'WANTED' ? (p.price ? `预算 ¥${p.price}` : '预算面议') : `¥${p.price}` }}</span>
+@@ -179,7 +179,7 @@ import FeatureEntryCard from '../components/home/FeatureEntryCard.vue';
+ import ProductSection from '../components/home/ProductSection.vue';
+ import ForumSection from '../components/home/ForumSection.vue';
+ import { getForumPosts } from '../api/forum';
+-import { getProductList } from '../api/product';
++import { getProductList, hasProductImage } from '../api/product';
+ import { errorMessage } from '../api/request';
+ import RequestState from '../components/common/RequestState.vue';
+ import type { Product, ForumPost } from '../types';
+diff --git a/src/views/ProductDetail.vue b/src/views/ProductDetail.vue
+index a1c252d..c62907d 100644
+--- a/src/views/ProductDetail.vue
++++ b/src/views/ProductDetail.vue
+@@ -7,7 +7,7 @@
+           <path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+         </svg>
+       </button>
+-      <span class="header-title">商品详情</span>
++      <span class="header-title">{{ isWanted ? '求购详情' : '商品详情' }}</span>
+       <div class="header-right-actions">
+         <button class="header-action-btn" :disabled="!product || busy" @click="toggleFavorite" aria-label="收藏商品">
+           <svg viewBox="0 0 24 24" :fill="isFavorited ? 'var(--color-price)' : 'none'" :stroke="isFavorited ? 'var(--color-price)' : 'currentColor'" class="action-icon">
+@@ -30,13 +30,14 @@
+     <RequestState v-if="loading || loadError" :loading="loading" :error="loadError" @retry="load" />
+     <div v-else-if="product" class="detail-scroll-body">
+       <!-- 商品大图 -->
+-      <div class="hero-image-box">
++      <div v-if="hasProductImage(product)" class="hero-image-box">
+         <img :src="product.image_url" :alt="product.title" class="hero-image" />
+         <span class="category-chip">{{ isWanted ? '求购 · ' : '' }}{{ product.category }}</span>
+       </div>
+ 
+       <!-- 核心信息卡片 -->
+       <div class="product-main-card">
++        <p v-if="!hasProductImage(product)" class="text-post-category">{{ isWanted ? '求购' : '出售' }} · {{ product.category }}</p>
+         <div class="price-section">
+           <div class="price-left">
+             <span v-if="!isWanted" class="currency">¥</span>
+@@ -152,7 +153,7 @@
+ <script setup lang="ts">
+ import { ref, computed, watch, onUnmounted } from 'vue';
+ import { useRoute, useRouter } from 'vue-router';
+-import { getProductDetail, getSellerContact, statusLabels, productPriceLabel, productStatusLabel } from '../api/product';
++import { getProductDetail, getSellerContact, statusLabels, hasProductImage, productPriceLabel, productStatusLabel } from '../api/product';
+ import { getFavoriteState, setFavorite, requestTransaction } from '../api/trade';
+ import { errorMessage } from '../api/request';
+ import { useUserStore } from '../stores/user';
+@@ -221,6 +222,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
+ </script>
+ 
+ <style scoped>
++.text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: 12px; font-weight: 600; }
+ .product-detail-page {
+   width: 100%;
+   height: 100%;
+diff --git a/src/views/Publish.vue b/src/views/Publish.vue
+index 02be81c..b4f2c95 100644
+--- a/src/views/Publish.vue
++++ b/src/views/Publish.vue
+@@ -305,7 +305,7 @@
+ <script setup lang="ts">
+ import { ref, reactive, toRef, computed, onMounted, onUnmounted } from 'vue';
+ import { useRouter, useRoute } from 'vue-router';
+-import { createProduct, updateProduct, getProductDetail, productCategories } from '../api/product';
++import { createProduct, updateProduct, getProductDetail, hasProductImage, productCategories } from '../api/product';
+ import { errorMessage } from '../api/request';
+ import { useUserStore } from '../stores/user';
+ import RequestState from '../components/common/RequestState.vue';
+@@ -369,7 +369,7 @@ async function loadExisting() {
+     description.value = item.description || '';
+     price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
+     selectedCategory.value = item.category;
+-    setCover(item.image_url);
++    setCover(hasProductImage(item) ? item.image_url : null);
+     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
+     locationDetail.value = (item.location || '').replace(`福州大学${selectedCampus.value}`, '').trim();
+     acceptBargain.value = !description.value.includes('不接受议价');
+@@ -390,7 +390,7 @@ async function handleSubmit() {
+     const cleanDescription = description.value.replace(/\n?是否议价：[接受不]+议价/g, '').trim();
+     const payload = {
+       title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
+-      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '/assets/images/logo_brand_transparent.png',
++      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '',
+       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
+     };
+     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
+-- 
+2.55.0.windows.4
+

@@ -1,0 +1,274 @@
+{
+  "earlier_no_image": [
+    {
+      "id": "NI-01",
+      "result": "PASS",
+      "actual": "Legacy WANTED post 1 retained its stored brand URL but detail rendered zero hero images and zero brand images.",
+      "screenshots": [
+        "earlier-no-image/images/01-legacy-no-image-detail.jpg"
+      ],
+      "steps": "Open a legacy wanted post whose stored cover is the old automatic brand URL.",
+      "expected": "No hero image or empty hero-sized block is rendered."
+    },
+    {
+      "id": "NI-02",
+      "result": "PASS",
+      "actual": "Wanted list displayed two compact text cards, without cover areas.",
+      "screenshots": [
+        "earlier-no-image/images/02-text-only-market.jpg"
+      ],
+      "steps": "Open Market and select the wanted filter with unpictured fixture posts.",
+      "expected": "Text cards display title and budget without cover areas."
+    },
+    {
+      "id": "NI-03",
+      "result": "PASS",
+      "actual": "Editing the legacy no-image post showed 0/1 reference images and no photo preview.",
+      "screenshots": [
+        "earlier-no-image/images/03-empty-editor.jpg"
+      ],
+      "steps": "As the owner, edit a legacy unpictured wanted post.",
+      "expected": "The editor shows 0/1 selected images and no brand preview."
+    },
+    {
+      "id": "NI-04",
+      "result": "PASS",
+      "actual": "A real PNG was uploaded, saved as a persistent upload URL, and displayed as the wanted reference image.",
+      "screenshots": [
+        "earlier-no-image/images/04-real-reference-image.jpg"
+      ],
+      "steps": "Upload a real PNG to the wanted editor, save and reopen the detail.",
+      "expected": "The real reference image is saved and displayed."
+    },
+    {
+      "id": "NI-05",
+      "result": "PASS",
+      "actual": "Removing the reference image and saving returned the detail to a text-only layout with no hero area.",
+      "screenshots": [
+        "earlier-no-image/images/05-after-remove-reference.jpg"
+      ],
+      "steps": "Remove that reference image in the editor and save.",
+      "expected": "Detail returns to the compact text layout without a hero block."
+    },
+    {
+      "id": "NI-06",
+      "result": "PASS",
+      "actual": "A new wanted post was published through the UI without an image; its detail opened directly with title, category and budget 楼28, without a hero area.",
+      "screenshots": [
+        "earlier-no-image/images/06-new-no-image-detail.jpg"
+      ],
+      "steps": "Publish a new wanted post through the UI without selecting an image; use budget 28.",
+      "expected": "Creation succeeds; title/category/budget appear without an automatic image."
+    },
+    {
+      "id": "NI-07",
+      "result": "PASS",
+      "actual": "Homepage unified search found the new wanted post and displayed its title and budget without a thumbnail.",
+      "screenshots": [
+        "earlier-no-image/images/07-search-without-thumbnail.jpg"
+      ],
+      "steps": "Search for the new wanted title from homepage unified search.",
+      "expected": "The result includes the wanted title/budget and has no product thumbnail."
+    },
+    {
+      "id": "NI-08",
+      "result": "PASS",
+      "actual": "The SELLING control retained its original textbook cover and ordinary product layout.",
+      "screenshots": [
+        "earlier-no-image/images/08-selling-cover-preserved.jpg"
+      ],
+      "steps": "Open the selling control fixture that has a textbook cover.",
+      "expected": "The ordinary selling cover and selling layout remain visible."
+    },
+    {
+      "id": "NI-09",
+      "result": "PASS",
+      "actual": "After a full backend stop/start, the new wanted post retained its title and 楼28 budget and still showed no hero area or fallback image.",
+      "screenshots": [
+        "earlier-no-image/images/09-text-only-after-restart.jpg"
+      ],
+      "steps": "Stop and restart the backend service, then reopen the new unpictured wanted detail.",
+      "expected": "The saved title and budget survive and no fallback image reappears."
+    }
+  ],
+  "new_navigation": [
+    {
+      "id": "NAV-01",
+      "result": "PASS",
+      "steps": "Open /my-posts signed out; sign in through the UI.",
+      "expected": "Authentication returns to My Posts, with a forum fallback and Forum active.",
+      "actual": "Login returned to /my-posts; return link and active Forum tab passed.",
+      "observed": {
+        "url": "/my-posts",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/01-login-return-empty.png"
+      ]
+    },
+    {
+      "id": "NAV-02",
+      "result": "PASS",
+      "steps": "Refresh the direct-entry empty My Posts page.",
+      "expected": "The empty state and return control survive refresh.",
+      "actual": "Empty list remained on My Posts after refresh; fallback was /forum.",
+      "observed": {
+        "url": "/my-posts",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/02-direct-empty-refresh.png"
+      ]
+    },
+    {
+      "id": "NAV-03",
+      "result": "PASS",
+      "steps": "Open a filtered Forum page; select My Posts, then return.",
+      "expected": "Preserve the originating keyword, category and page.",
+      "actual": "The return link preserved all three query values; the return click restored the exact Forum URL.",
+      "observed": {
+        "url": "/my-posts?from=/forum?keyword=Navigation%26category=%25E5%25AD%25A6%25E4%25B9%25A0%26page=2",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/03-forum-origin.png"
+      ]
+    },
+    {
+      "id": "NAV-04",
+      "result": "PASS",
+      "steps": "Open Profile; select My Posts while the account has no posts.",
+      "expected": "Provide Return to My and keep the semantic Forum tab active.",
+      "actual": "Profile entry retained /profile as the return destination and Forum was active.",
+      "observed": {
+        "url": "/my-posts?from=/profile",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/04-profile-empty.png"
+      ]
+    },
+    {
+      "id": "NAV-05",
+      "result": "PASS",
+      "steps": "Try external, protocol-relative and repeated return parameters.",
+      "expected": "All invalid origins use the internal /forum fallback.",
+      "actual": "All three invalid-origin cases returned safely to /forum.",
+      "observed": {
+        "url": "/my-posts?from=https%3A%2F%2Fexample.com",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/05-safe-fallback.png"
+      ]
+    },
+    {
+      "id": "NAV-06",
+      "result": "PASS",
+      "steps": "Select Write Post from My Posts; publish through the UI.",
+      "expected": "A real post is saved and its detail opens.",
+      "actual": "The UI-created post was saved by the API and displayed on its detail page.",
+      "observed": {
+        "url": "/forum/1",
+        "heading": "Navigation acceptance 1796375347344"
+      },
+      "screenshots": [
+        "navigation/images/06-create-preserved.png"
+      ]
+    },
+    {
+      "id": "NAV-07",
+      "result": "PASS",
+      "steps": "Directly open and refresh populated My Posts.",
+      "expected": "Keep saved posts, owner edit controls, return fallback and Forum selection.",
+      "actual": "The saved post and owner edit link remained visible after refresh.",
+      "observed": {
+        "url": "/my-posts",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/07-populated-refresh.png"
+      ]
+    },
+    {
+      "id": "NAV-08",
+      "result": "PASS",
+      "steps": "Enter from filtered Forum; use browser Back and Forward.",
+      "expected": "History restores the correct pages and return destination.",
+      "actual": "Back restored the exact Forum URL; Forward restored My Posts with Forum active.",
+      "observed": {
+        "url": "/my-posts?from=/forum?keyword=Navigation%26category=%25E5%25AD%25A6%25E4%25B9%25A0%26page=2",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/08-browser-history.png"
+      ]
+    },
+    {
+      "id": "NAV-09",
+      "result": "PASS",
+      "steps": "Enter populated My Posts from Profile; refresh and return.",
+      "expected": "Keep /profile as the destination across refresh.",
+      "actual": "The populated page retained Return to My after refresh and returned to Profile.",
+      "observed": {
+        "url": "/my-posts?from=/profile",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/09-profile-populated-refresh.png"
+      ]
+    },
+    {
+      "id": "NAV-10",
+      "result": "PASS",
+      "steps": "Use the My Posts owner edit link; save a changed title.",
+      "expected": "Owner editing continues to save successfully.",
+      "actual": "The edited title was saved by the backend and displayed in My Posts.",
+      "observed": {
+        "url": "/my-posts",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/10-owner-edit-preserved.png"
+      ]
+    },
+    {
+      "id": "NAV-11",
+      "result": "PASS",
+      "steps": "Create 21 owned fixtures; paginate from Profile-origin My Posts.",
+      "expected": "Page 2 retains the origin and returns to Profile.",
+      "actual": "Page 2 retained from=/profile, the owner card and Forum tab; Return to My restored Profile.",
+      "observed": {
+        "url": "/my-posts?from=/profile&page=2",
+        "heading": "我的帖子",
+        "activeTab": "论坛"
+      },
+      "screenshots": [
+        "navigation/images/11-pagination-origin.png"
+      ]
+    },
+    {
+      "id": "NAV-12",
+      "result": "PASS",
+      "steps": "Explicitly select Home, Market, Forum and Profile in the bottom bar.",
+      "expected": "Each click opens its own route and selects exactly that tab.",
+      "actual": "All four explicit tab destinations and their active states passed.",
+      "observed": {
+        "url": "/profile",
+        "activeTab": "我的"
+      },
+      "screenshots": [
+        "navigation/images/12-bottom-tabs.png"
+      ]
+    }
+  ]
+}

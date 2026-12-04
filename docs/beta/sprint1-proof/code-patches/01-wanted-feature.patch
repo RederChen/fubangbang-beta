@@ -1,0 +1,1373 @@
+From af1a01939290080a215eb3d5a0729bd702b000f7 Mon Sep 17 00:00:00 2001
+From: RederChen <317539748+RederChen@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 16:51:49 +0800
+Subject: [PATCH] feat: import tested Beta wanted-item workflow
+
+Import the verified wanted publish/filter/contact/owner-management increment and backed-up SQLite upgrade. This is an integration record of completed work; no historical timestamps or individual team contributions are reconstructed.
+---
+ backend/src/database/init_db.py             |   2 +
+ backend/src/database/session.py             |   7 +-
+ backend/src/database/wanted_migration.py    |  42 +++++
+ backend/src/models/product.py               |   9 +
+ backend/src/routers/products.py             |   4 +-
+ backend/src/schemas/product.py              |  34 +++-
+ backend/src/services/product_service.py     |  12 +-
+ backend/src/services/transaction_service.py |   4 +-
+ backend/tests/test_wanted.py                | 185 ++++++++++++++++++++
+ backend/tools/db_admin.py                   |  37 +++-
+ docs/BETA_SPRINT1_WANTED.md                 |  59 +++++++
+ docs/PROJECT_CHARTER.md                     |   2 +
+ docs/UI_GAP_ANALYSIS.md                     |   2 +
+ scripts/postgres_local.py                   |   6 +-
+ scripts/test_e2e.js                         |   2 +
+ scripts/test_wanted_e2e.js                  |  84 +++++++++
+ src/api/product.ts                          |  12 +-
+ src/components/product/ProductCard.vue      |  24 ++-
+ src/types/index.ts                          |   3 +
+ src/views/Home.vue                          |   4 +-
+ src/views/IdleMarket.vue                    |  24 ++-
+ src/views/MyProducts.vue                    |   6 +-
+ src/views/ProductDetail.vue                 |  22 +--
+ src/views/Publish.vue                       |  47 +++--
+ 24 files changed, 563 insertions(+), 70 deletions(-)
+ create mode 100644 backend/src/database/wanted_migration.py
+ create mode 100644 backend/tests/test_wanted.py
+ create mode 100644 docs/BETA_SPRINT1_WANTED.md
+ create mode 100644 scripts/test_wanted_e2e.js
+
+diff --git a/backend/src/database/init_db.py b/backend/src/database/init_db.py
+index 0cf0610..f7409c4 100644
+--- a/backend/src/database/init_db.py
++++ b/backend/src/database/init_db.py
+@@ -6,10 +6,12 @@ from sqlalchemy.orm import Session
+ from src.core.security import hash_password
+ from src.database.base import Base
+ from src.database.session import engine
++from src.database.wanted_migration import upgrade_wanted_schema
+ from src.models import Product, User
+ 
+ 
+ def create_tables() -> None:
++    upgrade_wanted_schema(engine)
+     Base.metadata.create_all(bind=engine)
+ 
+ 
+diff --git a/backend/src/database/session.py b/backend/src/database/session.py
+index 6109579..8bee2c3 100644
+--- a/backend/src/database/session.py
++++ b/backend/src/database/session.py
+@@ -2,6 +2,7 @@ from collections.abc import Generator
+ from pathlib import Path
+ 
+ from sqlalchemy import create_engine, event
++from sqlalchemy.engine import make_url
+ from sqlalchemy.orm import Session, sessionmaker
+ 
+ from src.config.settings import settings
+@@ -9,9 +10,9 @@ from src.config.settings import settings
+ 
+ def _sqlite_connect_args(database_url: str) -> dict[str, object]:
+     if database_url.startswith("sqlite"):
+-        if database_url.startswith("sqlite:///./"):
+-            relative_path = database_url.removeprefix("sqlite:///./")
+-            Path(relative_path).parent.mkdir(parents=True, exist_ok=True)
++        filename = make_url(database_url).database
++        if filename and filename != ":memory:":
++            Path(filename).parent.mkdir(parents=True, exist_ok=True)
+         return {"check_same_thread": False}
+     return {}
+ 
+diff --git a/backend/src/database/wanted_migration.py b/backend/src/database/wanted_migration.py
+new file mode 100644
+index 0000000..dc73a81
+--- /dev/null
++++ b/backend/src/database/wanted_migration.py
+@@ -0,0 +1,42 @@
++"""Add the wanted discriminator without rewriting existing products."""
++from datetime import datetime, timezone
++from pathlib import Path
++import sqlite3
++from uuid import uuid4
++
++from sqlalchemy import inspect, text
++
++
++def needs_wanted_upgrade(engine) -> bool:
++    info = inspect(engine)
++    return info.has_table("products") and "post_type" not in {c["name"] for c in info.get_columns("products")}
++
++
++def upgrade_wanted_schema(engine, *, postgres_backup_confirmed=False):
++    if not needs_wanted_upgrade(engine):
++        return None
++    backup = None
++    if engine.dialect.name == "sqlite":
++        filename = engine.url.database
++        if filename and filename != ":memory:":
++            original = Path(filename).resolve()
++            folder = original.parent / ".backups"
++            folder.mkdir(parents=True, exist_ok=True)
++            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
++            backup = folder / f"before-wanted-{stamp}-{uuid4().hex[:8]}.sqlite3"
++            # A consistent SQLite backup must succeed before any DDL is issued.
++            with sqlite3.connect(original.as_uri() + "?mode=ro", uri=True) as source:
++                with sqlite3.connect(backup) as destination:
++                    source.backup(destination)
++    elif engine.dialect.name == "postgresql":
++        if not postgres_backup_confirmed:
++            raise RuntimeError("Existing PostgreSQL schema needs an explicit backed-up upgrade: python -m tools.db_admin upgrade-wanted --output <private-backup-directory>")
++    else:
++        raise RuntimeError("Wanted migration supports SQLite and PostgreSQL only")
++    with engine.begin() as connection:
++        if engine.dialect.name == "postgresql":
++            connection.execute(text("ALTER TABLE products ADD COLUMN IF NOT EXISTS post_type VARCHAR(7) NOT NULL DEFAULT 'SELLING'"))
++        else:
++            connection.execute(text("ALTER TABLE products ADD COLUMN post_type VARCHAR(7) NOT NULL DEFAULT 'SELLING'"))
++        connection.execute(text("CREATE INDEX IF NOT EXISTS ix_products_post_type ON products (post_type)"))
++    return backup
+diff --git a/backend/src/models/product.py b/backend/src/models/product.py
+index 26003df..9f5f7fe 100644
+--- a/backend/src/models/product.py
++++ b/backend/src/models/product.py
+@@ -21,6 +21,11 @@ class ProductStatus(str, Enum):
+     OFFLINE = "OFFLINE"
+ 
+ 
++class ProductType(str, Enum):
++    SELLING = "SELLING"
++    WANTED = "WANTED"
++
++
+ class Product(Base):
+     __tablename__ = "products"
+ 
+@@ -28,6 +33,10 @@ class Product(Base):
+     seller_id: Mapped[int] = mapped_column(
+         ForeignKey("users.id", ondelete="CASCADE"), index=True
+     )
++    post_type: Mapped[ProductType] = mapped_column(
++        SqlEnum(ProductType, native_enum=False, length=7),
++        default=ProductType.SELLING, server_default="SELLING", index=True,
++    )
+     title: Mapped[str] = mapped_column(String(120), index=True)
+     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+     price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
+diff --git a/backend/src/routers/products.py b/backend/src/routers/products.py
+index 25f589f..af10c36 100644
+--- a/backend/src/routers/products.py
++++ b/backend/src/routers/products.py
+@@ -1,7 +1,7 @@
+ from fastapi import APIRouter, Query, status as http_status
+ 
+ from src.dependencies.auth import CurrentUser, DatabaseSession
+-from src.models.product import ProductStatus
++from src.models.product import ProductStatus, ProductType
+ from src.schemas.common import ApiResponse, success
+ from src.schemas.product import (
+     ProductCreate,
+@@ -28,6 +28,7 @@ router = APIRouter(prefix="/products", tags=["Products"])
+ @router.get("", response_model=ApiResponse[list[ProductRead]])
+ def get_products(
+     db: DatabaseSession,
++    post_type: ProductType | None = None,
+     keyword: str | None = Query(default=None, max_length=120),
+     category: str | None = Query(default=None, max_length=50),
+     status: ProductStatus | None = None,
+@@ -36,6 +37,7 @@ def get_products(
+ ) -> ApiResponse[list[ProductRead]]:
+     products = list_products(
+         db,
++        post_type=post_type,
+         keyword=keyword,
+         category=category,
+         status=status,
+diff --git a/backend/src/schemas/product.py b/backend/src/schemas/product.py
+index f4cde94..fad057d 100644
+--- a/backend/src/schemas/product.py
++++ b/backend/src/schemas/product.py
+@@ -2,9 +2,9 @@ from datetime import datetime
+ from decimal import Decimal
+ from typing import Annotated
+ 
+-from pydantic import BaseModel, BeforeValidator, Field, field_validator
++from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator, model_validator
+ 
+-from src.models.product import ProductStatus
++from src.models.product import ProductStatus, ProductType
+ from src.schemas.user import SellerInfo
+ 
+ 
+@@ -29,17 +29,28 @@ def normalize_product_title(value: object) -> str:
+ 
+ 
+ class ProductCreate(BaseModel):
++    model_config = ConfigDict(extra="forbid")
++    post_type: ProductType = ProductType.SELLING
+     title: Annotated[str, BeforeValidator(normalize_product_title)] = Field(
+         description="Trim surrounding JavaScript whitespace; 1–30 UTF-16 code units."
+     )
+     description: str | None = Field(default=None, max_length=5000)
+-    price: Decimal = Field(gt=0, max_digits=10, decimal_places=2)
++    # Zero denotes an unspecified wanted budget; a selling price remains positive.
++    price: Decimal = Field(default=Decimal("0"), ge=0, max_digits=10, decimal_places=2)
+     category: str = Field(min_length=1, max_length=50)
+     image_url: str = Field(
+         default="/assets/images/goods_math_book.png", max_length=500
+     )
+     location: str | None = Field(default=None, max_length=120)
+ 
++    @model_validator(mode="after")
++    def require_selling_price(self):
++        if self.post_type == ProductType.SELLING and self.price <= 0:
++            raise ValueError("出售商品的价格必须大于 0")
++        if self.post_type == ProductType.WANTED and 'image_url' not in self.model_fields_set:
++            self.image_url = "/assets/images/logo_brand_transparent.png"
++        return self
++
+     @field_validator("category")
+     @classmethod
+     def strip_required_text(cls, value: str) -> str:
+@@ -50,6 +61,8 @@ class ProductCreate(BaseModel):
+ 
+ 
+ class ProductUpdate(BaseModel):
++    # Type is immutable after creation; unknown or misspelled fields are rejected.
++    model_config = ConfigDict(extra="forbid")
+     # The default represents omission only. A supplied null runs the validator
+     # and is rejected before the service can persist any field in the request.
+     title: Annotated[str | None, BeforeValidator(normalize_product_title)] = Field(
+@@ -58,13 +71,24 @@ class ProductUpdate(BaseModel):
+     )
+     description: str | None = Field(default=None, max_length=5000)
+     price: Decimal | None = Field(
+-        default=None, gt=0, max_digits=10, decimal_places=2
++        default=None, ge=0, max_digits=10, decimal_places=2
+     )
+     category: str | None = Field(default=None, min_length=1, max_length=50)
+     image_url: str | None = Field(default=None, max_length=500)
+     location: str | None = Field(default=None, max_length=120)
+     status: ProductStatus | None = None
+ 
++    @model_validator(mode="after")
++    def reject_null_required_fields(self):
++        for field in ("price", "category", "image_url", "status"):
++            if field in self.model_fields_set and getattr(self, field) is None:
++                raise ValueError(f"{field} 不能为 null")
++        if self.category is not None:
++            self.category = self.category.strip()
++            if not self.category:
++                raise ValueError("分类不能为空")
++        return self
++
+ 
+ class ProductStatusUpdate(BaseModel):
+     status: ProductStatus
+@@ -72,6 +96,7 @@ class ProductStatusUpdate(BaseModel):
+ 
+ class ProductRead(BaseModel):
+     id: int
++    post_type: ProductType = ProductType.SELLING
+     title: str
+     description: str | None = None
+     price: float
+@@ -85,6 +110,7 @@ class ProductRead(BaseModel):
+ 
+ 
+ class ProductListQuery(BaseModel):
++    post_type: ProductType | None = None
+     keyword: str | None = None
+     category: str | None = None
+     status: ProductStatus | None = None
+diff --git a/backend/src/services/product_service.py b/backend/src/services/product_service.py
+index 6173c9e..e8293a5 100644
+--- a/backend/src/services/product_service.py
++++ b/backend/src/services/product_service.py
+@@ -4,7 +4,7 @@ from sqlalchemy import or_, select
+ from sqlalchemy.orm import Session, selectinload
+ 
+ from src.core.exceptions import AppError
+-from src.models.product import Product, ProductStatus
++from src.models.product import Product, ProductStatus, ProductType
+ from src.models.transaction import TransactionRequest, TransactionStatus
+ from src.models.user import User
+ from src.schemas.product import ProductCreate, ProductRead, ProductUpdate
+@@ -29,6 +29,7 @@ def _relative_time(created_at: datetime) -> str:
+ def serialize_product(product: Product) -> ProductRead:
+     return ProductRead(
+         id=product.id,
++        post_type=product.post_type,
+         title=product.title,
+         description=product.description,
+         price=float(product.price),
+@@ -50,6 +51,7 @@ def list_products(
+     db: Session,
+     *,
+     seller_id: int | None = None,
++    post_type: ProductType | None = None,
+     keyword: str | None = None,
+     category: str | None = None,
+     status: ProductStatus | None = None,
+@@ -60,6 +62,8 @@ def list_products(
+ 
+     if seller_id is not None:
+         statement = statement.where(Product.seller_id == seller_id)
++    if post_type is not None:
++        statement = statement.where(Product.post_type == post_type)
+     if keyword:
+         pattern = f"%{keyword.strip()}%"
+         statement = statement.where(
+@@ -109,6 +113,8 @@ def update_product(
+ ) -> Product:
+     product = get_product(db, product_id)
+     _ensure_owner(product, user)
++    if payload.price is not None and product.post_type == ProductType.SELLING and payload.price <= 0:
++        raise AppError(422, "出售商品的价格必须大于 0")
+     if payload.status is not None:
+         _ensure_status_editable(db, product, payload.status)
+     for field, value in payload.model_dump(exclude_unset=True).items():
+@@ -132,6 +138,10 @@ def set_product_status(
+ 
+ 
+ def _ensure_status_editable(db: Session, product: Product, status: ProductStatus) -> None:
++    if product.post_type == ProductType.WANTED:
++        if status not in {ProductStatus.AVAILABLE, ProductStatus.OFFLINE}:
++            raise AppError(422, "求购信息只能开放或关闭")
++        return
+     active = db.scalar(select(TransactionRequest.id).where(
+         TransactionRequest.product_id == product.id,
+         TransactionRequest.status == TransactionStatus.ACCEPTED,
+diff --git a/backend/src/services/transaction_service.py b/backend/src/services/transaction_service.py
+index d708552..ad49511 100644
+--- a/backend/src/services/transaction_service.py
++++ b/backend/src/services/transaction_service.py
+@@ -3,7 +3,7 @@ from uuid import uuid4
+ from sqlalchemy.orm import Session, selectinload
+ 
+ from src.core.exceptions import AppError
+-from src.models.product import Product, ProductStatus
++from src.models.product import Product, ProductStatus, ProductType
+ from src.models.transaction import TransactionRequest, TransactionStatus
+ from src.models.user import User
+ from src.schemas.transaction import TransactionCreate, TransactionRead
+@@ -49,6 +49,8 @@ def create_transaction(
+     payload: TransactionCreate,
+ ) -> TransactionRequest:
+     product = get_product(db, product_id)
++    if product.post_type == ProductType.WANTED:
++        raise AppError(400, "求购信息请联系发布者，不支持商品预订")
+     if product.seller_id == buyer.id:
+         raise AppError(400, "不能购买自己发布的商品")
+     if product.status != ProductStatus.AVAILABLE:
+diff --git a/backend/tests/test_wanted.py b/backend/tests/test_wanted.py
+new file mode 100644
+index 0000000..f4df099
+--- /dev/null
++++ b/backend/tests/test_wanted.py
+@@ -0,0 +1,185 @@
++"""Wanted lifecycle and backwards-compatible SQLite upgrade acceptance tests."""
++import sqlite3
++
++import pytest
++from sqlalchemy import create_engine, inspect, text
++
++from src.database.wanted_migration import needs_wanted_upgrade, upgrade_wanted_schema
++from src.database.session import _sqlite_connect_args
++from tests.conftest import register_and_login
++
++
++def publish(client, headers, **fields):
++    payload = dict(title="Wanted textbook", category="教材", post_type="WANTED")
++    payload.update(fields)
++    response = client.post("/api/products", headers=headers, json=payload)
++    assert response.status_code == 201, response.text
++    return response.json()["data"]
++
++
++def other_user(client):
++    token = register_and_login(client, "another", "another@example.com")
++    return {"Authorization": f"Bearer {token}"}
++
++
++def test_wanted_optional_budget_image_and_contact_privacy(client, auth_header):
++    item = publish(client, auth_header)
++    assert item["post_type"] == "WANTED" and item["price"] == 0
++    assert item["image_url"] == "/assets/images/logo_brand_transparent.png"
++    detail = client.get(f"/api/products/{item['id']}").json()["data"]
++    assert detail == item
++    assert "email" not in detail["seller"]
++    assert client.get(f"/api/products/{item['id']}/contact").status_code == 401
++    contact = client.get(f"/api/products/{item['id']}/contact", headers=other_user(client))
++    assert contact.status_code == 200
++    assert contact.json()["data"]["email"] == "seller@example.com"
++
++
++def test_default_selling_and_combined_wanted_filter(client, auth_header):
++    sale = publish(client, auth_header, post_type="SELLING", price=20)
++    legacy_payload = dict(title="Legacy client", category="教材", price=12)
++    legacy = client.post("/api/products", headers=auth_header, json=legacy_payload)
++    assert legacy.status_code == 201 and legacy.json()["data"]["post_type"] == "SELLING"
++    wanted = publish(client, auth_header, price=25.50)
++    publish(client, auth_header, category="数码")
++    response = client.get("/api/products", params=dict(post_type="WANTED", category="教材",
++        keyword="textbook", status="AVAILABLE", page=1, page_size=1))
++    assert [p["id"] for p in response.json()["data"]] == [wanted["id"]]
++    selling = client.get("/api/products?post_type=SELLING").json()["data"]
++    assert sale["id"] in [p["id"] for p in selling]
++    assert all(p["post_type"] == "SELLING" for p in selling)
++    assert client.get("/api/products?post_type=UNKNOWN").status_code == 422
++
++
++@pytest.mark.parametrize("price", [0, -1, None, "1.001", "NaN"])
++def test_selling_invalid_price_rejected(client, auth_header, price):
++    assert client.post("/api/products", headers=auth_header, json=dict(
++        title="Selling", category="教材", price=price)).status_code == 422
++
++
++def test_selling_omitted_price_rejected(client, auth_header):
++    assert client.post("/api/products", headers=auth_header,
++        json=dict(title="Selling", category="教材")).status_code == 422
++
++
++@pytest.mark.parametrize("status", ["RESERVED", "SOLD"])
++def test_wanted_disallows_sale_status_in_both_endpoints(client, auth_header, status):
++    item = publish(client, auth_header)
++    route = f"/api/products/{item['id']}"
++    assert client.patch(route + "/status", headers=auth_header, json={"status": status}).status_code == 422
++    assert client.put(route, headers=auth_header, json={"status": status, "title": "Must not save"}).status_code == 422
++    saved = client.get(route).json()["data"]
++    assert saved["status"] == "AVAILABLE" and saved["title"] == item["title"]
++
++
++def test_wanted_owner_edit_close_reopen_delete(client, auth_header):
++    item = publish(client, auth_header)
++    route = f"/api/products/{item['id']}"
++    for price in [25.50, 0]:
++        saved = client.put(route, headers=auth_header, json={"price": price, "description": "Updated"})
++        assert saved.status_code == 200 and saved.json()["data"]["price"] == price
++    for status in ["OFFLINE", "AVAILABLE"]:
++        saved = client.patch(route + "/status", headers=auth_header, json={"status": status})
++        assert saved.status_code == 200 and saved.json()["data"]["status"] == status
++    assert client.put(route, headers=auth_header, json={"post_type": "SELLING"}).status_code == 422
++    assert client.delete(route, headers=auth_header).status_code == 200
++    assert client.get(route).status_code == 404
++
++
++def test_wanted_nonowner_cannot_mutate(client, auth_header):
++    item = publish(client, auth_header)
++    route = f"/api/products/{item['id']}"
++    other = other_user(client)
++    assert client.put(route, headers=other, json={"price": 1}).status_code == 403
++    assert client.patch(route + "/status", headers=other, json={"status": "OFFLINE"}).status_code == 403
++    assert client.delete(route, headers=other).status_code == 403
++
++
++def test_wanted_cannot_enter_reservation_flow(client, auth_header):
++    item = publish(client, auth_header)
++    other = other_user(client)
++    response = client.post(f"/api/products/{item['id']}/transactions", headers=other, json={})
++    assert response.status_code == 400, response.text
++    assert client.get("/api/transactions", headers=other).json()["data"] == []
++
++
++@pytest.mark.parametrize("payload", [{"price": None}, {"category": None}, {"category": " "},
++    {"image_url": None}, {"status": None}, {"post_typ": "WANTED"}])
++def test_wanted_invalid_update_is_atomic(client, auth_header, payload):
++    item = publish(client, auth_header, price=20)
++    route = f"/api/products/{item['id']}"
++    response = client.put(route, headers=auth_header, json={**payload, "description": "Do not persist"})
++    assert response.status_code == 422
++    assert client.get(route).json()["data"]["description"] is None
++
++
++def legacy_database(tmp_path):
++    database = tmp_path / "legacy.sqlite3"
++    engine = create_engine(f"sqlite:///{database}")
++    with engine.begin() as connection:
++        connection.execute(text("CREATE TABLE products (id INTEGER PRIMARY KEY, title TEXT, price NUMERIC, status TEXT)"))
++        connection.execute(text("INSERT INTO products VALUES (7, 'Old textbook', 20.50, 'SOLD'), (9, 'Old lamp', 12, 'AVAILABLE')"))
++        connection.execute(text("CREATE TABLE users (id INTEGER PRIMARY KEY, password_hash TEXT)"))
++        connection.execute(text("INSERT INTO users VALUES (2, 'unchanged-hash')"))
++    return engine, database
++
++
++def test_legacy_upgrade_backs_up_and_preserves_rows_idempotently(tmp_path):
++    engine, database = legacy_database(tmp_path)
++    assert needs_wanted_upgrade(engine)
++    saved = upgrade_wanted_schema(engine)
++    assert saved.is_file()
++    with sqlite3.connect(saved) as backup:
++        assert "post_type" not in {c[1] for c in backup.execute("PRAGMA table_info(products)")}
++        assert backup.execute("SELECT * FROM products ORDER BY id").fetchall() == [
++            (7, "Old textbook", 20.5, "SOLD"), (9, "Old lamp", 12, "AVAILABLE")]
++    with engine.connect() as connection:
++        assert connection.execute(text("SELECT id, post_type, status FROM products ORDER BY id")).all() == [
++            (7, "SELLING", "SOLD"), (9, "SELLING", "AVAILABLE")]
++        assert connection.execute(text("SELECT password_hash FROM users")).scalar_one() == "unchanged-hash"
++    assert "ix_products_post_type" in {index["name"] for index in inspect(engine).get_indexes("products")}
++    assert upgrade_wanted_schema(engine) is None
++    assert len(list(database.parent.glob(".backups/*.sqlite3"))) == 1
++    engine.dispose()
++
++
++def test_backup_failure_prevents_schema_change(tmp_path, monkeypatch):
++    engine, _ = legacy_database(tmp_path)
++    def fail(*args, **kwargs):
++        raise OSError("Simulated backup failure")
++    monkeypatch.setattr(sqlite3, "connect", fail)
++    with pytest.raises(OSError):
++        upgrade_wanted_schema(engine)
++    assert needs_wanted_upgrade(engine)
++    engine.dispose()
++
++
++def test_absolute_sqlite_parent_created_for_fresh_package(tmp_path):
++    database = tmp_path / "missing" / "data" / "app.db"
++    assert _sqlite_connect_args(f"sqlite:///{database}") == {"check_same_thread": False}
++    assert database.parent.is_dir() and not database.exists()
++
++
++def test_backup_fingerprints_support_legacy_and_new_type(tmp_path):
++    from sqlalchemy.orm import Session
++    from src.database.base import Base
++    from src.models import Product, User
++    from tools.db_admin import snapshot
++    engine = create_engine(f"sqlite:///{tmp_path / 'full-legacy.db'}")
++    Base.metadata.create_all(engine)
++    with Session(engine) as db:
++        user = User(username="legacy", email="legacy@example.com", password_hash="unchanged")
++        db.add(user)
++        db.flush()
++        db.add(Product(seller_id=user.id, title="Legacy book", price=20.5, category="教材"))
++        db.commit()
++    with engine.begin() as connection:
++        connection.execute(text("DROP INDEX ix_products_post_type"))
++        connection.execute(text("ALTER TABLE products DROP COLUMN post_type"))
++    with engine.connect() as connection:
++        original = snapshot(connection)
++    upgrade_wanted_schema(engine)
++    with engine.connect() as connection:
++        assert snapshot(connection, include_post_type=False) == original
++        assert snapshot(connection)["products"] != original["products"]
++    engine.dispose()
+diff --git a/backend/tools/db_admin.py b/backend/tools/db_admin.py
+index 66c482e..e346e82 100644
+--- a/backend/tools/db_admin.py
++++ b/backend/tools/db_admin.py
+@@ -21,6 +21,7 @@ from sqlalchemy.engine import URL, make_url
+ from src.config.settings import settings
+ from src.database.base import Base
+ import src.models  # register every model with Base
++from src.database.wanted_migration import needs_wanted_upgrade, upgrade_wanted_schema
+ 
+ 
+ def engine():
+@@ -40,13 +41,21 @@ def normalized(value):
+     return value
+ 
+ 
+-def snapshot(connection, *, missing_as_empty=False):
++def table_rows(connection, table, *, include_post_type=None):
++    available = {c['name'] for c in inspect(connection).get_columns(table.name)}
++    columns = [c for c in table.columns if not (
++        table.name == 'products' and c.name == 'post_type' and
++        (include_post_type is False or c.name not in available))]
++    return connection.execute(select(*columns).order_by(table.c.id)).mappings().all()
++
++
++def snapshot(connection, *, missing_as_empty=False, include_post_type=None):
+     result = {}
+     existing = set(inspect(connection).get_table_names())
+     for table in Base.metadata.sorted_tables:
+         if table.name not in existing and not missing_as_empty:
+             continue
+-        rows = connection.execute(select(table).order_by(table.c.id)).mappings().all() if table.name in existing else []
++        rows = table_rows(connection, table, include_post_type=include_post_type) if table.name in existing else []
+         payload = [{k: normalized(v) for k, v in row.items()} for row in rows]
+         encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False).encode('utf-8')
+         result[table.name] = {'rows': len(rows), 'sha256': hashlib.sha256(encoded).hexdigest()}
+@@ -78,7 +87,9 @@ def sqlite_migrate(source, backup_root):
+             original.backup(backup)
+     copied = create_engine(URL.create('sqlite', database=str(saved)), hide_parameters=True)
+     with copied.connect() as source_connection, target.begin() as destination:
+-        before = snapshot(source_connection, missing_as_empty=True)
++        source_info = inspect(source_connection)
++        include_type = source_info.has_table('products') and 'post_type' in {c['name'] for c in source_info.get_columns('products')}
++        before = snapshot(source_connection, missing_as_empty=True, include_post_type=include_type)
+         source_tables = set(inspect(source_connection).get_table_names())
+         Base.metadata.create_all(bind=destination)
+         for table in Base.metadata.sorted_tables:
+@@ -86,14 +97,14 @@ def sqlite_migrate(source, backup_root):
+             # not interpret these values in the server's local timezone.
+             rows = [{key: value.replace(tzinfo=timezone.utc) if isinstance(value, datetime) and value.tzinfo is None else value
+                      for key, value in row.items()}
+-                    for row in source_connection.execute(select(table)).mappings()] if table.name in source_tables else []
++                    for row in table_rows(source_connection, table)] if table.name in source_tables else []
+             if rows: destination.execute(table.insert(), rows)
+             quoted = destination.dialect.identifier_preparer.quote(table.name)
+             destination.execute(text(
+                 f"SELECT setval(pg_get_serial_sequence(:table, 'id'), "
+                 f"COALESCE((SELECT MAX(id) FROM {quoted}), 1), EXISTS(SELECT 1 FROM {quoted}))"
+             ), {'table': table.name})
+-        if snapshot(destination) != before:
++        if snapshot(destination, include_post_type=include_type) != before:
+             raise RuntimeError('Migrated data verification failed; destination transaction rolled back')
+     copied.dispose(); target.dispose()
+     manifest = {'source_file_sha256_before': source_hash, 'source_file_sha256_after': digest(source),
+@@ -141,12 +152,14 @@ def backup(output):
+         with connection.begin():
+             exported = connection.execute(text('SELECT pg_export_snapshot()')).scalar_one()
+             data = snapshot(connection)
++            includes_type = 'post_type' in {c['name'] for c in inspect(connection).get_columns('products')}
+             pg_command('pg_dump', '--format=custom', '--no-owner', '--no-acl', f'--snapshot={exported}', '--file', output / 'database.dump')
+             source_uploads = Path(settings.upload_dir).resolve()
+             file_manifest(source_uploads)  # reject links before copying
+             if source_uploads.exists(): shutil.copytree(source_uploads, output / 'uploads')
+             else: (output / 'uploads').mkdir()
+     manifest = {'format': 1, 'created_at_utc': datetime.now(timezone.utc).isoformat(), 'tables': data,
++                'product_post_type_included': includes_type,
+                 'database_sha256': digest(output / 'database.dump'), 'uploads': file_manifest(output / 'uploads')}
+     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+     target.dispose()
+@@ -182,7 +195,7 @@ def verify(folder):
+     _, manifest = checked_manifest(folder)
+     destination = engine()
+     with destination.connect() as connection:
+-        if snapshot(connection) != manifest['tables']: raise RuntimeError('Restored database differs from the backup')
++        if snapshot(connection, include_post_type=manifest.get('product_post_type_included', False)) != manifest['tables']: raise RuntimeError('Restored database differs from the backup')
+     if file_manifest(Path(settings.upload_dir).resolve()) != manifest['uploads']:
+         raise RuntimeError('Restored covers differ from the backup')
+     destination.dispose()
+@@ -191,7 +204,7 @@ def verify(folder):
+ 
+ def main():
+     parser = argparse.ArgumentParser()
+-    parser.add_argument('action', choices=['init', 'migrate-sqlite', 'backup', 'restore', 'verify'])
++    parser.add_argument('action', choices=['init', 'upgrade-wanted', 'migrate-sqlite', 'backup', 'restore', 'verify'])
+     parser.add_argument('--source')
+     parser.add_argument('--backup-root', default='./.backups')
+     parser.add_argument('--output')
+@@ -199,8 +212,18 @@ def main():
+     args = parser.parse_args()
+     if args.action == 'init':
+         target = engine()
++        if needs_wanted_upgrade(target):
++            raise RuntimeError('Existing products need upgrade-wanted before schema initialization; back up before upgrading.')
+         with target.begin() as connection: Base.metadata.create_all(bind=connection)
+         target.dispose(); print('Database schema initialized; existing rows were not changed.')
++    elif args.action == 'upgrade-wanted':
++        target = engine()
++        if target.dialect.name == 'postgresql':
++            if not args.output: parser.error('--output private backup directory is required for PostgreSQL')
++            backup(args.output)
++        saved = upgrade_wanted_schema(target, postgres_backup_confirmed=target.dialect.name == 'postgresql')
++        target.dispose()
++        print('Wanted post schema ready; existing products remain SELLING.' + (f' SQLite backup: {saved}' if saved else ''))
+     elif args.action == 'migrate-sqlite':
+         if not args.source: parser.error('--source is required')
+         sqlite_migrate(args.source, args.backup_root)
+diff --git a/docs/BETA_SPRINT1_WANTED.md b/docs/BETA_SPRINT1_WANTED.md
+new file mode 100644
+index 0000000..a88198d
+--- /dev/null
++++ b/docs/BETA_SPRINT1_WANTED.md
+@@ -0,0 +1,59 @@
++# Beta Sprint 1 — Wanted-item posts
++
++Date: 3 December 2026. Baseline: Alpha commit 1ebba5d0cdcb8352126c491fa21b1508512852dd.
++
++## Purpose and scope
++
++The classroom SRS describes selling and wanted-item posting. The Alpha audit found selling, accounts, contact, favorites and reservations already functional, but no separate wanted-item workflow. This increment adds that missing workflow. It does not claim to complete the full SRS; shared resources, guide-related requirements and reporting remain separate backlog work. The classroom SRS and the earlier public SRS use different requirement tables, so their IDs must not be substituted.
++
++## User acceptance
++
++1. Sign in and open Publish, then choose Wanted; or filter the market to Wanted and tap Publish.
++2. Enter the required title and category, explain the desired item, and optionally enter a budget, reference cover and meeting location.
++3. Publish and open the saved detail. Blank budget displays as negotiable.
++4. Another signed-in account can filter Wanted, search by keyword/category and view the publisher's contact information.
++5. The publisher can edit, close, reopen or delete the post through My Posts.
++6. Wanted posts cannot use selling reservations. Backend ownership checks apply even if the UI is bypassed.
++
++The product UI remains Chinese, consistent with Alpha; this document is the English coursework record.
++
++## Data and API contract
++
++- POST /api/products accepts post_type SELLING or WANTED. Omission remains SELLING for old clients. Type cannot be changed after creation.
++- GET /api/products accepts an optional post_type filter, combined with existing keyword/category/status/pagination.
++- Wanted price is an optional budget: omitted or 0 means negotiable; positive amounts have at most two decimal places. Negative, null and non-finite amounts are invalid. Selling prices remain strictly positive.
++- A wanted post without a cover uses the bundled brand image, rather than a fabricated item photo.
++- Wanted states: AVAILABLE (open) and OFFLINE (closed). RESERVED and SOLD are rejected. Existing selling status behavior is preserved.
++- PUT /api/products/{id}, PATCH /api/products/{id}/status and DELETE remain owner-only. Unknown create/update fields return 422.
++- Contact remains available only after login. Public listing/detail does not expose email or contact.
++- POST /api/products/{id}/transactions rejects WANTED with HTTP 400 and creates no order.
++
++## Upgrade and rollback
++
++For the local SQLite delivery, startup checks whether the products table lacks post_type. Before altering it, a consistent SQLite backup is saved under the database folder's .backups directory. Failed backup aborts the upgrade. Existing rows receive SELLING; IDs, prices, statuses, accounts and other data are preserved. Repeated startup does not repeat the migration.
++
++Stop any running app before upgrading a working installation. Keep an independent copy of the database and uploads. For rollback, stop the new app and use the Alpha source/build with the pre-upgrade SQLite backup and its corresponding uploads. Do not overwrite a running database.
++
++For an existing PostgreSQL deployment, automatic schema changes are refused. With the service stopped and private backup storage configured, run from backend:
++
++    python -m tools.db_admin upgrade-wanted --output <new-private-backup-directory>
++    python -m tools.db_admin init
++
++The managed local PostgreSQL helper uses the same backed-up upgrade through npm run upgrade:postgres. pg_dump and upload backup must succeed first. Old backup fingerprints and SQLite-to-PostgreSQL imports omit post_type when the source predates this increment; imported rows use SELLING. PostgreSQL runtime validation is outside this local SQLite sprint run; do not present it as tested.
++
++## Reproduction and evidence
++
++From the application folder, install the locked dependencies, then run:
++
++    npm run typecheck
++    cd backend
++    .venv/Scripts/python.exe -m pytest -ra
++    cd ..
++    backend/.venv/Scripts/python.exe -m pytest scripts/test_delivery_source.py -q
++    npm run test:e2e
++    npm run build:release
++    backend/.venv/Scripts/python.exe scripts/package_delivery.py
++
++Run backend pytest from the backend directory if the project is not on PYTHONPATH. Browser checks use an isolated database and Edge and include real registration/login, selling regression and wanted publishing/filtering/contact/edit/close/reopen/delete. Screenshots are software evidence; they are not group discussion photos or real-user Beta feedback.
++
++The external sprint delivery includes actual logs, screenshots, manifest checks and fresh-install/restart results. Failed test attempts remain recorded, with the final passing run identified separately.
+diff --git a/docs/PROJECT_CHARTER.md b/docs/PROJECT_CHARTER.md
+index c51da2a..52ced9b 100644
+--- a/docs/PROJECT_CHARTER.md
++++ b/docs/PROJECT_CHARTER.md
+@@ -1,5 +1,7 @@
+ # 福帮帮（CampusLink）项目总说明 · Single Source of Truth
+ 
++> 2026-12-03 Beta Sprint 1: wanted-item posts now have publish/filter/detail/contact/owner-management flows. Legacy selling data is retained through a backed-up schema upgrade. See BETA_SPRINT1_WANTED.md for scope and reproduction; full SRS completion and public deployment are not claimed.
++
+ > 2026-10-30 新版交接：请优先阅读 HANDOFF_20261030.md、ACCEPTANCE_20261030.md、PROJECT_PROGRESS_REPORT.md 和 AUDIT_LOG 第 20 节。固定公网已上线，新增消息中心与商品和帖子点赞；专业工具原型及“我参与的讨论”仍待完成。下方早期统计及未完成项属于历史记录。
+ 
+ > 2026-10-29 最新更新（优先于下方历史记录）：论坛已接真实帖子和评论接口，支持搜索分类、发帖、封面、本人内容管理和本机草稿。14 个视图、17 条业务路由。老 PostgreSQL 库用 `npm run upgrade:postgres` 先备份再新增表；不在正式启动时自动改表。功能对照与演示见 `ACCEPTANCE_AND_DEMO.md`，本轮验证见 AUDIT_LOG 第 17 节。旧文中的论坛示例及早期测试数量不代表当前状态。
+diff --git a/docs/UI_GAP_ANALYSIS.md b/docs/UI_GAP_ANALYSIS.md
+index dfabade..498ddb1 100644
+--- a/docs/UI_GAP_ANALYSIS.md
++++ b/docs/UI_GAP_ANALYSIS.md
+@@ -1,5 +1,7 @@
+ # 福帮帮 UI 缺口分析 · 距离「成熟可交付软件」还差什么
+ 
++> 2026-12-03 Beta update: wanted-item publishing, type filtering, budget display, contact and owner close/reopen controls are implemented. See BETA_SPRINT1_WANTED.md. Shared resources, guide requirements and reporting remain backlog work.
++
+ > 2026-10-29 最新更新（优先于下方历史记录）：论坛已接真实帖子和评论接口，支持搜索分类、发帖、封面、本人内容管理和本机草稿。14 个视图、17 条业务路由。老 PostgreSQL 库用 `npm run upgrade:postgres` 先备份再新增表；不在正式启动时自动改表。功能对照与演示见 `ACCEPTANCE_AND_DEMO.md`，本轮验证见 AUDIT_LOG 第 17 节。旧文中的论坛示例及早期测试数量不代表当前状态。
+ 
+ > 本轮更新：PostgreSQL 验收及本地部署构建验收已经完成，备份恢复已实测。历史“PostgreSQL 未验证”结论不再适用；论坛示例、多图、孤立上传清理等扩展仍未完成，公网部署需要另外安排服务器。当前证据以 AUDIT_LOG 第 16 节为准。
+diff --git a/scripts/postgres_local.py b/scripts/postgres_local.py
+index 63cec2c..747e34a 100644
+--- a/scripts/postgres_local.py
++++ b/scripts/postgres_local.py
+@@ -260,10 +260,12 @@ def main():
+             if record['database'] != args.restore: raise RuntimeError('Restore metadata mismatch')
+             database = args.restore
+             extra = {'CAMPUSLINK_UPLOAD_DIR': str(inside(record['uploads']))}
+-        backend_tool('backup', '--output', target, database=database, env_extra=extra)
+         if args.action == 'upgrade':
++            backend_tool('upgrade-wanted', '--output', target, database=database, env_extra=extra)
+             backend_tool('init', database=database, env_extra=extra)
+-            print('Missing tables added after a verified backup. Existing table columns and rows were not rewritten.')
++            print('Wanted discriminator and missing tables added after backup; existing products remain SELLING.')
++        else:
++            backend_tool('backup', '--output', target, database=database, env_extra=extra)
+     elif args.action == 'restore':
+         start()
+         if not args.backup: parser.error('restore requires --backup')
+diff --git a/scripts/test_e2e.js b/scripts/test_e2e.js
+index d4118f6..3ce1bed 100644
+--- a/scripts/test_e2e.js
++++ b/scripts/test_e2e.js
+@@ -4,6 +4,7 @@ import path from 'node:path';
+ import { mkdir } from 'node:fs/promises';
+ import { testForum } from './test_forum_e2e.js';
+ import { testActivity } from './test_activity_e2e.js';
++import { testWanted } from './test_wanted_e2e.js';
+ 
+ // Run against a disposable backend database, never against a shared deployment.
+ const base = process.env.E2E_BASE_URL || 'http://127.0.0.1:5173';
+@@ -196,6 +197,7 @@ try {
+ 
+   await testForum({ seller, buyer, pageIn, browser, go, at, fill, clickText, bodyContains, intercept, base, api, run, output });
+   await testActivity({ seller, buyer, productId, go, at, clickText, fill, bodyContains, intercept, output, run });
++  await testWanted({ seller, buyer, go, at, fill, clickText, bodyContains, api, run, output });
+ 
+   await go(buyer, '/favorites');
+   await bodyContains(buyer, productTitle);
+diff --git a/scripts/test_wanted_e2e.js b/scripts/test_wanted_e2e.js
+new file mode 100644
+index 0000000..08654b4
+--- /dev/null
++++ b/scripts/test_wanted_e2e.js
+@@ -0,0 +1,84 @@
++import assert from 'node:assert/strict';
++import path from 'node:path';
++
++export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyContains, api, run, output }) {
++  const title = `求购教材 ${run}`;
++  await go(seller, '/publish?post_type=WANTED');
++  await bodyContains(seller, '预算（选填）');
++  await fill(seller, 'input[maxlength="30"]', title);
++  await fill(seller, 'textarea', '需要第七版上册，可接受笔记，图书馆面交。');
++  await clickText(seller, '.chip-btn', '教材');
++  await fill(seller, 'input[aria-label="具体面交地点"]', '图书馆');
++  await seller.screenshot({ path: path.join(output, 'wanted-publish.png'), fullPage: true });
++  await seller.click('.footer-submit-btn');
++  await seller.waitForFunction(() => /^\/product\/\d+$/.test(location.pathname));
++  const id = Number(new URL(seller.url()).pathname.split('/').pop());
++  const saved = (await (await fetch(`${api}/products/${id}`)).json()).data;
++  assert.equal(saved.post_type, 'WANTED');
++  assert.equal(saved.price, 0);
++  await bodyContains(seller, '预算面议');
++  await bodyContains(seller, '编辑求购');
++  console.log('PASS wanted UI publish without image/budget persists a distinct WANTED post');
++
++  await go(buyer, '/idle');
++  await clickText(buyer, '.post-type-tabs button', '求购');
++  await buyer.waitForFunction(() => new URLSearchParams(location.search).get('post_type') === 'WANTED');
++  await fill(buyer, '.market-search input', title);
++  await buyer.click('.market-search button');
++  await buyer.waitForFunction(t => document.querySelectorAll('.products-grid .product-card').length === 1 &&
++    document.querySelector('.products-grid').textContent.includes(t), {}, title);
++  await buyer.screenshot({ path: path.join(output, 'wanted-market.png'), fullPage: true });
++  await buyer.click('.products-grid .product-card');
++  await at(buyer, `/product/${id}`);
++  await bodyContains(buyer, '联系求购者');
++  await buyer.waitForSelector('.hero-image');
++  assert.equal(await buyer.$('button.primary-buy-btn'), null);
++  await buyer.screenshot({ path: path.join(output, 'wanted-detail.png'), fullPage: true });
++  await clickText(buyer, 'button.sub-btn', '联系求购者');
++  await buyer.waitForSelector('dialog[open]');
++  await bodyContains(buyer, saved.seller.name + '@example.com');
++  await buyer.screenshot({ path: path.join(output, 'wanted-contact.png'), fullPage: true });
++  await buyer.click('dialog[open] [aria-label="关闭对话框"]');
++  console.log('PASS wanted type filter, keyword search, detail and authenticated contact without reservation button');
++
++  await go(seller, `/product/${id}/edit`);
++  await fill(seller, '.price-input', '35.50');
++  await seller.click('.footer-submit-btn');
++  await at(seller, `/product/${id}`);
++  await bodyContains(seller, '预算 ¥35.5');
++  await go(seller, '/my-products');
++  for (const [label, status] of [['已关闭', 'OFFLINE'], ['求购中', 'AVAILABLE']]) {
++    const changed = seller.waitForResponse(r => r.url().endsWith(`/api/products/${id}/status`) && r.request().method() === 'PATCH');
++    await seller.evaluate((t, label) => {
++      const card = [...document.querySelectorAll('.account-card')].find(c => c.textContent.includes(t));
++      [...card.querySelectorAll('button')].find(b => b.textContent.trim() === label).click();
++    }, title, label);
++    const changeResponse = await changed;
++    assert.equal(changeResponse.status(), 200);
++    assert.equal((await changeResponse.json()).data.status, status);
++    await seller.waitForFunction((t, label) => {
++      const card = [...document.querySelectorAll('.account-card')].find(c => c.textContent.includes(t));
++      return [...card.querySelectorAll('button')].some(b => b.textContent.trim() === label && b.disabled) &&
++        !card.querySelector('button.danger').disabled;
++    }, {}, title, label);
++    assert.equal((await (await fetch(`${api}/products/${id}`)).json()).data.status, status);
++    await buyer.reload({ waitUntil: 'networkidle0' });
++    await bodyContains(buyer, label);
++  }
++  await seller.screenshot({ path: path.join(output, 'wanted-owner-controls.png'), fullPage: true });
++  console.log('PASS wanted owner edits budget, closes and reopens with persisted state visible to another account');
++
++  for (const width of [375, 390, 440]) {
++    await buyer.setViewport({ width, height: 812 });
++    await go(buyer, '/idle?post_type=WANTED');
++    assert.equal(await buyer.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
++  }
++  await seller.evaluate(t => {
++    const card = [...document.querySelectorAll('.account-card')].find(c => c.textContent.includes(t));
++    card.querySelector('button.danger').click();
++  }, title);
++  await clickText(seller, 'dialog[open] button', '确认删除');
++  await seller.waitForFunction(t => !document.querySelector('.account-page').textContent.includes(t), {}, title);
++  assert.equal((await fetch(`${api}/products/${id}`)).status, 404);
++  console.log('PASS wanted mobile layouts at 375/390/440px and owner confirmed deletion');
++}
+diff --git a/src/api/product.ts b/src/api/product.ts
+index c7c23be..a2e2788 100644
+--- a/src/api/product.ts
++++ b/src/api/product.ts
+@@ -1,12 +1,22 @@
+ import { request } from './request';
+-import type { Product, ProductPayload, ProductStatus } from '../types';
++import type { Product, ProductPayload, ProductStatus, ProductType } from '../types';
+ 
+ export const productCategories = ['教材', '数码', '生活用品', '毕业季物品', '代步出行', '服饰鞋包', '文体乐器', '其他'];
+ export const statusLabels: Record<ProductStatus, string> = {
+   AVAILABLE: '在售', RESERVED: '已预约', SOLD: '已售出', OFFLINE: '已下架'
+ };
++export const wantedStatusLabels: Partial<Record<ProductStatus, string>> = { AVAILABLE: '求购中', OFFLINE: '已关闭' };
++export function productStatusLabel(product: Product): string {
++  return product.post_type === 'WANTED' ? wantedStatusLabels[product.status] || '已关闭' : statusLabels[product.status];
++}
++export function productPriceLabel(product: Product): string {
++  return product.post_type === 'WANTED'
++    ? (product.price > 0 ? `预算 ¥${product.price}` : '预算面议')
++    : `¥${product.price}`;
++}
+ 
+ export interface ProductQueryParams {
++  post_type?: ProductType;
+   keyword?: string;
+   category?: string;
+   status?: ProductStatus;
+diff --git a/src/components/product/ProductCard.vue b/src/components/product/ProductCard.vue
+index faf3583..dd00af2 100644
+--- a/src/components/product/ProductCard.vue
++++ b/src/components/product/ProductCard.vue
+@@ -14,11 +14,11 @@
+       />
+       <!-- 预留状态标签（如已预订/已售出） -->
+       <span
+-        v-if="product.status && product.status !== 'AVAILABLE'"
++        v-if="product.post_type === 'WANTED' || (product.status && product.status !== 'AVAILABLE')"
+         class="status-badge"
+         :class="[`status-${product.status.toLowerCase()}`]"
+       >
+-        {{ formatStatus(product.status) }}
++        {{ productStatusLabel(product) }}
+       </span>
+     </div>
+ 
+@@ -31,8 +31,8 @@
+ 
+       <!-- 价格 -->
+       <div class="price-row">
+-        <span class="currency-symbol">¥</span>
+-        <span class="price-value">{{ formatPrice(product.price) }}</span>
++        <span v-if="product.post_type !== 'WANTED'" class="currency-symbol">¥</span>
++        <span class="price-value">{{ product.post_type === 'WANTED' ? productPriceLabel(product) : formatPrice(product.price) }}</span>
+       </div>
+ 
+       <!-- 卖家头像与发布时间 -->
+@@ -52,7 +52,8 @@
+ </template>
+ 
+ <script setup lang="ts">
+-import type { Product, ProductStatus } from '../../types';
++import type { Product } from '../../types';
++import { productPriceLabel, productStatusLabel } from '../../api/product';
+ 
+ interface Props {
+   product: Product;
+@@ -75,14 +76,6 @@ const formatPrice = (price: number) => {
+   return price % 1 === 0 ? price : price.toFixed(2);
+ };
+ 
+-const formatStatus = (status: ProductStatus) => {
+-  switch (status) {
+-    case 'RESERVED': return '已预约';
+-    case 'SOLD': return '已售出';
+-    case 'OFFLINE': return '已下架';
+-    default: return '';
+-  }
+-};
+ </script>
+ 
+ <style scoped>
+@@ -154,6 +147,11 @@ const formatStatus = (status: ProductStatus) => {
+   color: #FFFFFF;
+ }
+ 
++.status-available {
++  background: var(--color-primary);
++  color: var(--color-bg-card);
++}
++
+ .status-sold {
+   background: rgba(100, 116, 139, 0.88);
+   color: #FFFFFF;
+diff --git a/src/types/index.ts b/src/types/index.ts
+index cd177e0..74fd007 100644
+--- a/src/types/index.ts
++++ b/src/types/index.ts
+@@ -1,4 +1,5 @@
+ export type ProductStatus = 'AVAILABLE' | 'RESERVED' | 'SOLD' | 'OFFLINE';
++export type ProductType = 'SELLING' | 'WANTED';
+ 
+ export interface SellerInfo {
+   id: number;
+@@ -8,6 +9,7 @@ export interface SellerInfo {
+ 
+ export interface Product {
+   id: number;
++  post_type?: ProductType;
+   title: string;
+   description?: string | null;
+   price: number;
+@@ -88,6 +90,7 @@ export interface UserProfile {
+ }
+ 
+ export interface ProductPayload {
++  post_type?: ProductType;
+   title: string;
+   description?: string;
+   price: number;
+diff --git a/src/views/Home.vue b/src/views/Home.vue
+index 6736582..b753311 100644
+--- a/src/views/Home.vue
++++ b/src/views/Home.vue
+@@ -128,8 +128,8 @@
+                 >
+                   <img :src="p.image_url" :alt="p.title" class="result-thumb" />
+                   <div class="result-details">
+-                    <span class="result-title">{{ p.title }}</span>
+-                    <span class="result-price">¥{{ p.price }}</span>
++                    <span class="result-title">{{ p.post_type === 'WANTED' ? '求购 · ' : '' }}{{ p.title }}</span>
++                    <span class="result-price">{{ p.post_type === 'WANTED' ? (p.price ? `预算 ¥${p.price}` : '预算面议') : `¥${p.price}` }}</span>
+                   </div>
+                 </div>
+               </div>
+diff --git a/src/views/IdleMarket.vue b/src/views/IdleMarket.vue
+index 979e7d6..52a1962 100644
+--- a/src/views/IdleMarket.vue
++++ b/src/views/IdleMarket.vue
+@@ -3,7 +3,7 @@
+     <!-- 顶部状态栏及导航 -->
+     <header class="page-top-bar">
+       <div class="top-title-row">
+-        <h2 class="page-main-title">二手闲置</h2>
++        <h2 class="page-main-title">闲置与求购</h2>
+         <span class="sub-location">福州大学 · 旗山校区</span>
+       </div>
+ 
+@@ -11,6 +11,9 @@
+         <input v-model="keyword" aria-label="搜索闲置" placeholder="搜索商品名称或描述" maxlength="120" />
+         <button type="submit">搜索</button>
+       </form>
++      <div class="post-type-tabs" aria-label="信息类型筛选">
++        <button v-for="choice in typeChoices" :key="choice.value" type="button" :aria-pressed="activeType === choice.value" @click="changeType(choice.value)">{{ choice.label }}</button>
++      </div>
+       <!-- 分类筛选横向滑动栏 -->
+       <div class="category-tabs-wrapper">
+         <button
+@@ -27,7 +30,7 @@
+ 
+       <!-- 排序过滤条 -->
+       <div class="filter-bar">
+-        <span class="result-count">已加载 {{ filteredList.length }} 件闲置宝贝</span>
++        <span class="result-count">已加载 {{ filteredList.length }} 条{{ activeType === 'WANTED' ? '求购' : '闲置与求购' }}信息</span>
+         <div class="sort-options">
+           <button
+             class="sort-btn"
+@@ -62,7 +65,7 @@
+       </div>
+       <div v-else class="empty-state">
+         <div class="empty-icon">📦</div>
+-        <p>暂无该分类下的闲置商品</p>
++        <p>暂无该分类下的{{ activeType === 'WANTED' ? '求购信息' : '闲置商品或求购信息' }}</p>
+         <button class="reset-btn" @click="activeCategory = '全部'">查看全部闲置</button>
+       </div>
+       <button v-if="hasMore && !loadError" type="button" class="load-more" :disabled="loading" @click="load(true)">加载更多</button>
+@@ -97,9 +100,12 @@ import ProductCard from '../components/product/ProductCard.vue';
+ import RequestState from '../components/common/RequestState.vue';
+ import { getProductList, productCategories } from '../api/product';
+ import { errorMessage } from '../api/request';
+-import type { Product } from '../types';
++import type { Product, ProductType } from '../types';
+ const router = useRouter();
+ const route = useRoute();
++const typeChoices = [{ value: '', label: '全部信息' }, { value: 'SELLING', label: '出售' }, { value: 'WANTED', label: '求购' }] as const;
++const activeType = computed<ProductType | ''>(() => route.query.post_type === 'WANTED' ? 'WANTED' : route.query.post_type === 'SELLING' ? 'SELLING' : '');
++function changeType(value: ProductType | '') { void router.replace({ path: '/idle', query: { ...route.query, post_type: value || undefined } }); }
+ const categories = ['全部', ...productCategories];
+ const activeCategory = ref('全部');
+ const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
+@@ -123,7 +129,7 @@ async function load(append = false) {
+   if (!append) allProducts.value = [];
+   const requestedPage = append ? page + 1 : 1;
+   try {
+-    const items = await getProductList({ keyword: keyword.value.trim(), category: activeCategory.value, page: requestedPage, page_size: 20 }, controller.signal);
++    const items = await getProductList({ post_type: activeType.value || undefined, keyword: keyword.value.trim(), category: activeCategory.value, page: requestedPage, page_size: 20 }, controller.signal);
+     if (sequence !== current) return;
+     allProducts.value = append ? [...allProducts.value, ...items] : items;
+     page = requestedPage;
+@@ -131,15 +137,19 @@ async function load(append = false) {
+   } catch (error) { if (sequence === current) loadError.value = errorMessage(error); }
+   finally { if (sequence === current) loading.value = false; }
+ }
+-function search() { void router.replace({ path: '/idle', query: keyword.value.trim() ? { keyword: keyword.value.trim() } : {} }); void load(); }
++function search() { void router.replace({ path: '/idle', query: { ...route.query, keyword: keyword.value.trim() || undefined } }); void load(); }
+ watch(activeCategory, () => void load());
++watch(activeType, () => void load());
+ onMounted(() => void load());
+ onUnmounted(() => { sequence++; controller?.abort(); });
+ function handleProductClick(product: Product) { void router.push(`/product/${product.id}`); }
+-function handlePublish() { void router.push('/publish'); }
++function handlePublish() { void router.push({ path: '/publish', query: activeType.value === 'WANTED' ? { post_type: 'WANTED' } : {} }); }
+ </script>
+ 
+ <style scoped>
++.post-type-tabs { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-base); }
++.post-type-tabs button { min-height: 44px; flex: 1; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); color: var(--color-text-regular); background: var(--color-bg-card); }
++.post-type-tabs button[aria-pressed="true"] { color: var(--color-primary-dark); border-color: var(--color-primary); background: var(--color-primary-light); }
+ .market-search { display: flex; gap: var(--space-sm); margin: var(--space-md) 0; }
+ .market-search input { min-width: 0; flex: 1; padding: var(--space-md); border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); }
+ .market-search button, .load-more { min-height: 44px; padding: var(--space-sm) var(--space-base); color: var(--color-primary-dark); }
+diff --git a/src/views/MyProducts.vue b/src/views/MyProducts.vue
+index bf7edfa..9fecbed 100644
+--- a/src/views/MyProducts.vue
++++ b/src/views/MyProducts.vue
+@@ -5,10 +5,10 @@
+     <p v-if="actionError" role="alert" class="account-error">{{ actionError }}</p>
+     <article v-for="item in items" :key="item.id" class="account-card">
+       <h2><router-link :to="`/product/${item.id}`">{{ item.title }}</router-link></h2>
+-      <p>¥{{ item.price }} · {{ statusLabels[item.status] }}</p>
++      <p>{{ item.post_type === 'WANTED' ? '求购' : '出售' }} · {{ productPriceLabel(item) }} · {{ productStatusLabel(item) }}</p>
+       <div class="account-actions">
+         <router-link :to="`/product/${item.id}/edit`">编辑</router-link>
+-        <button v-for="(label, status) in statusLabels" :key="status" type="button" :disabled="busy || status === item.status" @click="setStatus(item, status)">{{ label }}</button>
++        <button v-for="(label, status) in (item.post_type === 'WANTED' ? wantedStatusLabels : statusLabels)" :key="status" type="button" :disabled="busy || status === item.status" @click="setStatus(item, status)">{{ label }}</button>
+         <button type="button" class="danger" :disabled="busy" @click="deleting = item">删除</button>
+       </div>
+     </article>
+@@ -23,7 +23,7 @@
+ import { ref, onMounted } from 'vue';
+ import RequestState from '../components/common/RequestState.vue';
+ import AppDialog from '../components/common/AppDialog.vue';
+-import { getMyProducts, updateProductStatus, deleteProduct, statusLabels } from '../api/product';
++import { getMyProducts, updateProductStatus, deleteProduct, statusLabels, wantedStatusLabels, productPriceLabel, productStatusLabel } from '../api/product';
+ import { errorMessage } from '../api/request';
+ import type { Product, ProductStatus } from '../types';
+ const items = ref<Product[]>([]);
+diff --git a/src/views/ProductDetail.vue b/src/views/ProductDetail.vue
+index 16806c1..a1c252d 100644
+--- a/src/views/ProductDetail.vue
++++ b/src/views/ProductDetail.vue
+@@ -32,17 +32,17 @@
+       <!-- 商品大图 -->
+       <div class="hero-image-box">
+         <img :src="product.image_url" :alt="product.title" class="hero-image" />
+-        <span class="category-chip">{{ product.category }}</span>
++        <span class="category-chip">{{ isWanted ? '求购 · ' : '' }}{{ product.category }}</span>
+       </div>
+ 
+       <!-- 核心信息卡片 -->
+       <div class="product-main-card">
+         <div class="price-section">
+           <div class="price-left">
+-            <span class="currency">¥</span>
+-            <span class="price-val">{{ product.price }}</span>
++            <span v-if="!isWanted" class="currency">¥</span>
++            <span class="price-val">{{ isWanted ? productPriceLabel(product) : product.price }}</span>
+           </div>
+-          <span class="status-pill">{{ statusLabels[product.status] }}</span>
++          <span class="status-pill">{{ productStatusLabel(product) }}</span>
+         </div>
+ 
+         <h1 class="item-title">{{ product.title }}</h1>
+@@ -115,22 +115,23 @@
+ 
+     <!-- 底部操作栏（固定在 App 容器底部） -->
+     <footer v-if="product" class="action-footer-bar">
+-      <template v-if="isOwner"><router-link class="sub-btn" to="/my-products">我的发布</router-link><router-link class="primary-buy-btn" :to="`/product/${product.id}/edit`">编辑商品</router-link></template>
++      <template v-if="isOwner"><router-link class="sub-btn" to="/my-products">我的发布</router-link><router-link class="primary-buy-btn" :to="`/product/${product.id}/edit`">{{ isWanted ? '编辑求购' : '编辑商品' }}</router-link></template>
+       <template v-else>
+       <button class="sub-btn" :disabled="busy" @click="handleChatTip">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="btn-icon">
+           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-width="2"/>
+         </svg>
+-        <span>联系卖家</span>
++        <span>{{ isWanted ? '联系求购者' : '联系卖家' }}</span>
+       </button>
+-      <button class="primary-buy-btn" :disabled="busy || product.status !== 'AVAILABLE'" @click="handleBuyTip">
++      <button v-if="!isWanted" class="primary-buy-btn" :disabled="busy || product.status !== 'AVAILABLE'" @click="handleBuyTip">
+         <span>{{ product.status === 'AVAILABLE' ? '申请预订' : statusLabels[product.status] }}</span>
+       </button>
++      <span v-else class="sub-btn">{{ productStatusLabel(product) }}</span>
+       </template>
+     </footer>
+ 
+-    <AppDialog :open="contactOpen" title="联系卖家" @close="contactOpen = false">
+-      <p>{{ contact?.name }}</p><p>邮箱：{{ contact?.email }}</p><p>其他联系方式：{{ contact?.contact || '卖家尚未填写，可通过邮箱联系' }}</p>
++    <AppDialog :open="contactOpen" :title="isWanted ? '联系求购者' : '联系卖家'" @close="contactOpen = false">
++      <p>{{ contact?.name }}</p><p>邮箱：{{ contact?.email }}</p><p>其他联系方式：{{ contact?.contact || '发布者尚未填写，可通过邮箱联系' }}</p>
+     </AppDialog>
+     <AppDialog :open="bookingOpen" title="申请预订" @close="bookingOpen = false">
+       <label class="account-field">给卖家留言<textarea v-model="bookingNote" maxlength="500" placeholder="如面交时间和地点" /></label>
+@@ -151,7 +152,7 @@
+ <script setup lang="ts">
+ import { ref, computed, watch, onUnmounted } from 'vue';
+ import { useRoute, useRouter } from 'vue-router';
+-import { getProductDetail, getSellerContact, statusLabels } from '../api/product';
++import { getProductDetail, getSellerContact, statusLabels, productPriceLabel, productStatusLabel } from '../api/product';
+ import { getFavoriteState, setFavorite, requestTransaction } from '../api/trade';
+ import { errorMessage } from '../api/request';
+ import { useUserStore } from '../stores/user';
+@@ -163,6 +164,7 @@ const route = useRoute();
+ const router = useRouter();
+ const session = useUserStore();
+ const product = ref<Product | null>(null);
++const isWanted = computed(() => product.value?.post_type === 'WANTED');
+ const loading = ref(false), loadError = ref(''), busy = ref(false);
+ const isOwner = computed(() => product.value?.seller.id === session.user?.id);
+ const isFavorited = ref(false), toastMessage = ref('');
+diff --git a/src/views/Publish.vue b/src/views/Publish.vue
+index 29bb94e..02be81c 100644
+--- a/src/views/Publish.vue
++++ b/src/views/Publish.vue
+@@ -7,13 +7,18 @@
+           <path d="M15 19l-7-7 7-7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+         </svg>
+       </button>
+-      <h1 class="header-title">{{ isEdit ? '编辑闲置' : '发布闲置' }}</h1>
++      <h1 class="header-title">{{ isEdit ? (isWanted ? '编辑求购' : '编辑闲置') : (isWanted ? '发布求购' : '发布闲置') }}</h1>
+       <button v-if="!isEdit" type="button" class="draft-btn" :disabled="uploading || isSubmitting" @click="saveDraft">存草稿</button>
+     </header>
+ 
+     <!-- 滚动表单区域 -->
+     <RequestState v-if="initialLoading || loadError" :loading="initialLoading" :error="loadError" @retry="loadExisting" />
+     <div v-else class="publish-body">
++      <div v-if="!isEdit" class="publish-type-choice" aria-label="发布类型">
++        <button type="button" :disabled="uploading || isSubmitting" :aria-pressed="postType === 'SELLING'" @click="selectPostType('SELLING')">出售闲置</button>
++        <button type="button" :disabled="uploading || isSubmitting" :aria-pressed="postType === 'WANTED'" @click="selectPostType('WANTED')">发布求购</button>
++      </div>
++      <p v-if="isWanted" class="wanted-help">写下你需要的物品，预算可留空。其他同学可通过你的邮箱或个人资料中的联系方式联系你。<router-link to="/settings">完善联系方式</router-link></p>
+       <!-- 审核时效提示 -->
+       <div class="audit-notice-card">
+         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="sparkle-icon">
+@@ -40,7 +45,7 @@
+       <section class="form-section" id="secPhotos">
+         <div class="section-head">
+           <div class="head-left">
+-            <h2 class="section-title">商品图片</h2>
++            <h2 class="section-title">{{ isWanted ? '参考图片（选填）' : '商品图片' }}</h2>
+             <span class="tag-pill">建议实拍</span>
+           </div>
+           <span class="photo-counter">
+@@ -157,7 +162,7 @@
+         <!-- 商品描述 -->
+         <div class="field-item">
+           <div class="field-label-row">
+-            <span class="field-label">商品描述</span>
++            <span class="field-label">{{ isWanted ? '求购需求说明' : '商品描述' }}</span>
+             <span class="char-count">{{ description.length }}/200</span>
+           </div>
+           <textarea
+@@ -165,13 +170,13 @@
+             rows="4"
+             maxlength="200"
+             class="textarea-input"
+-            placeholder="说明成色、购买时间、有无笔记划线、交易地点等，写清楚更容易成交～"
++            :placeholder="isWanted ? '说明版本、数量、期望成色或可接受的面交地点' : '说明成色、购买时间、有无笔记划线、交易地点等，写清楚更容易成交～'"
+           ></textarea>
+         </div>
+ 
+         <!-- 售价 -->
+         <div class="field-item">
+-          <span class="field-label">售价</span>
++          <span class="field-label">{{ isWanted ? '预算（选填）' : '售价' }}</span>
+           <div class="price-input-wrapper" :class="{ 'has-focus': focusedField === 'price' }">
+             <span class="currency-symbol">¥</span>
+             <input
+@@ -180,6 +185,7 @@
+               inputmode="decimal"
+               maxlength="11"
+               class="price-input"
++              :aria-label="isWanted ? '求购预算' : '出售价格'"
+               placeholder="0.00"
+               @focus="focusedField = 'price'"
+               @blur="focusedField = ''"
+@@ -187,7 +193,7 @@
+             />
+             <span class="currency-unit">元</span>
+           </div>
+-          <p class="field-hint">参考同款定价，合理价格更容易被秒下</p>
++          <p class="field-hint">{{ isWanted ? '留空或填写 0 表示预算面议；填写金额时最多两位小数' : '参考同款定价，合理价格更容易被秒下' }}</p>
+           <p v-if="errors.price" class="error-text">{{ errors.price }}</p>
+         </div>
+       </section>
+@@ -243,7 +249,7 @@
+           <input v-model.trim="locationDetail" class="text-input" placeholder="如图书馆一楼" maxlength="80" aria-label="具体面交地点" />
+         </label>
+         <!-- 议价小刀开关 -->
+-        <div class="switch-row">
++        <div v-if="!isWanted" class="switch-row">
+           <div class="switch-label-area">
+             <p class="switch-title">接受小刀</p>
+             <p class="switch-desc">将在商品描述中注明是否接受议价</p>
+@@ -304,10 +310,14 @@ import { errorMessage } from '../api/request';
+ import { useUserStore } from '../stores/user';
+ import RequestState from '../components/common/RequestState.vue';
+ import { useProductCover } from '../composables/useProductCover';
++import type { ProductType } from '../types';
+ const router = useRouter();
+ const route = useRoute();
+ const session = useUserStore();
+ const isEdit = computed(() => Boolean(route.params.id));
++const postType = ref<ProductType>(route.query.post_type === 'WANTED' ? 'WANTED' : 'SELLING');
++const isWanted = computed(() => postType.value === 'WANTED');
++function selectPostType(value: ProductType) { postType.value = value; errors.photos = ''; errors.price = ''; }
+ const fileInputRef = ref<HTMLInputElement | null>(null);
+ const title = ref('');
+ const normalizedTitle = computed(() => title.value.trim());
+@@ -336,11 +346,11 @@ function showToastMsg(message: string) { toastMessage.value = message; clearTime
+ function onPriceInput() { errors.price = ''; }
+ function selectCategory(category: string) { selectedCategory.value = category; errors.category = ''; }
+ function handleBack() { void router.push('/idle'); }
+-const draftKey = computed(() => `campuslink:draft:${session.user?.id}`);
++const draftKey = computed(() => `campuslink:draft:${session.user?.id}${isWanted.value ? ':wanted' : ''}`);
+ function saveDraft() {
+   if (uploading.value || isSubmitting.value) return;
+   try {
+-    localStorage.setItem(draftKey.value, JSON.stringify({ title: title.value, description: description.value, price: price.value,
++    localStorage.setItem(draftKey.value, JSON.stringify({ post_type: postType.value, title: title.value, description: description.value, price: price.value,
+       category: selectedCategory.value, campus: selectedCampus.value, location: locationDetail.value,
+       acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '' }));
+     showToastMsg('草稿已保存到本机，下次发布时可继续编辑');
+@@ -353,10 +363,11 @@ async function loadExisting() {
+   try {
+     const item = await getProductDetail(Number(route.params.id));
+     if (item.seller.id !== session.user?.id) throw new Error('只能编辑自己发布的商品');
++    postType.value = item.post_type || 'SELLING';
+     title.value = item.title;
+     errors.title = normalizedTitle.value ? titleLengthError.value : '请填写商品名称';
+     description.value = item.description || '';
+-    price.value = String(item.price);
++    price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
+     selectedCategory.value = item.category;
+     setCover(item.image_url);
+     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
+@@ -367,9 +378,10 @@ async function loadExisting() {
+ }
+ async function handleSubmit() {
+   if (isSubmitting.value || uploading.value || publishedSuccess.value) return;
+-  errors.photos = photoList.value.length ? '' : '请先上传 1 张封面图';
++  errors.photos = isWanted.value || photoList.value.length ? '' : '请先上传 1 张封面图';
+   errors.title = normalizedTitle.value ? titleLengthError.value : '请填写商品名称';
+-  errors.price = /^\d{1,8}(\.\d{1,2})?$/.test(price.value) && Number(price.value) > 0 ? '' : '请输入大于 0、最多两位小数的价格';
++  const validAmount = /^\d{1,8}(\.\d{1,2})?$/.test(price.value) && (isWanted.value ? Number(price.value) >= 0 : Number(price.value) > 0);
++  errors.price = validAmount || (isWanted.value && !price.value.trim()) ? '' : (isWanted.value ? '预算请留空或填写非负金额，最多两位小数' : '请输入大于 0、最多两位小数的价格');
+   errors.category = productCategories.includes(selectedCategory.value) ? '' : '请选择商品分类';
+   if (Object.values(errors).some(Boolean)) { showToastMsg('请完善商品信息后再保存'); return; }
+   isSubmitting.value = true;
+@@ -377,11 +389,11 @@ async function handleSubmit() {
+   try {
+     const cleanDescription = description.value.replace(/\n?是否议价：[接受不]+议价/g, '').trim();
+     const payload = {
+-      title: normalizedTitle.value, description: `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
+-      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0].url,
++      title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
++      price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '/assets/images/logo_brand_transparent.png',
+       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
+     };
+-    const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct(payload);
++    const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
+     if (!isEdit.value) localStorage.removeItem(draftKey.value);
+     publishedSuccess.value = true;
+     await router.replace(`/product/${saved.id}`);
+@@ -408,6 +420,11 @@ onUnmounted(() => clearTimeout(timer));
+ </script>
+ 
+ <style scoped>
++.publish-type-choice { display: flex; gap: var(--space-sm); }
++.publish-type-choice button { flex: 1; min-height: 44px; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); color: var(--color-text-main); }
++.publish-type-choice button[aria-pressed="true"] { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); }
++.wanted-help { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.6; }
++.wanted-help a { color: var(--color-primary-dark); text-decoration: underline; }
+ .publish-page {
+   width: 100%;
+   height: 100%;
+-- 
+2.55.0.windows.4
+

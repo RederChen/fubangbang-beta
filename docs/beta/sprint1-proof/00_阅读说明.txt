@@ -1,0 +1,12 @@
+福帮帮 β 第一次冲刺证明材料（2026-12-04）
+
+1. 双击 REPORT_EN.html：查看英文完整报告、测试步骤/预期/实际结果和截图。
+2. TEST_REPORT_EN.md：可复制的英文测试报告。
+3. CODE_CHANGES_EN.md：三个 Issue 的关键代码块，可用于英文 CSDN 博客。
+4. code-patches：从实际 Git 提交导出的三个完整补丁。
+5. earlier-no-image：原 9 项浏览器验收及对应截图、原始日志。
+6. navigation：本次新增 12 项导航验收、截图、183+3/16 重跑日志和 JUnit XML。
+7. RESULTS_EN.json、ALL_CASES_EN.json、SHA256SUMS.txt：版本、统计、逐项结果与文件校验。
+
+人员分工按 Chen Jiayuan 提供的信息整理：测试及文档 Chen Junjie；Issue 修正和跟进 Chen Haoyang；求购功能主体 Chen Jiayuan。
+原 9 项与新增 12 项分开列示；自动化执行由 Codex 辅助，不作为四人真人试用证明。Issue #1 是功能增量，完整补丁不是重复修复。

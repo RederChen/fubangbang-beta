@@ -1,14 +1,14 @@
 # Remaining Beta work
 
-Status recorded on 4 December 2026. GitHub Issues #1 and #2 document delivered work and are closed with actual commit links; #3 tracks the unresolved My Posts navigation report. See [the issue index](ISSUES.md).
+Status recorded on 4 December 2026. GitHub Issues #1–#3 are completed with actual commit and technical evidence links. See [the issue index](ISSUES.md) and [consolidated test report](sprint1-proof/TEST_REPORT_EN.md).
 
 ## Before closing the first sprint
 
 | Work | Current status | Evidence needed / acceptance |
 | --- | --- | --- |
-| My Posts navigation | [Open: Issue #3](https://github.com/RederChen/fubangbang-beta/issues/3); reported in screenshots | Provide a return control, handle entry from Forum/Profile, correct bottom-navigation highlighting, and verify direct-entry fallback. The screenshot still shows My Posts; a homepage redirect must be reproduced rather than assumed. |
-| Member contribution attribution | Pending actual handoff details | Match each developer to the changed files/functions and the integration commit; supplement with authentic chat handoffs if useful. |
-| GitHub Issue records | Initial records completed: [#1](https://github.com/RederChen/fubangbang-beta/issues/1), [#2](https://github.com/RederChen/fubangbang-beta/issues/2), [#3](https://github.com/RederChen/fubangbang-beta/issues/3) | Delivered work is linked to code and evidence; navigation remains open. Individual implementation attribution is still pending actual handoffs. |
+| My Posts navigation | [Completed: Issue #3](https://github.com/RederChen/fubangbang-beta/issues/3) | Explicit Forum/Profile return, safe fallback and Forum highlight; twelve targeted browser cases passed, including empty/populated refresh, history, owner actions and pagination. |
+| Member contribution attribution | Team responsibility mapping supplied | [Chen Jiayuan / Chen Haoyang / Chen Junjie](TEAM_CONTRIBUTIONS.md); actual chat handoffs can supplement the supplied mapping. |
+| GitHub Issue records | Initial records completed: [#1](https://github.com/RederChen/fubangbang-beta/issues/1), [#2](https://github.com/RederChen/fubangbang-beta/issues/2), [#3](https://github.com/RederChen/fubangbang-beta/issues/3) | All three link their actual code, technical evidence and team responsibilities. |
 | Four-person internal trial | Not established by the automated checks | Record actual participants, task outcomes and feedback. Previously discussed illustrative feedback is not actual evidence and is not included here. |
 | Team discussion photo and work hours | Pending team evidence | Use real photos, actual attendance, decisions and work hours. |
 | English first-sprint blog | Pending final writing | Link this repository, actual commits, completed issue records, reports and real team evidence. |
