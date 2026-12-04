@@ -1,0 +1,118 @@
+{
+  "execution_date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "method": "Agent-operated browser acceptance; UI actions performed step by step, fixtures prepared via local API, real backend stop/restart.",
+  "human_user_study": false,
+  "cases": [
+    {
+      "id": "MA-01",
+      "steps": "Open the market with all three fixtures, then select Wanted.",
+      "expected": "Only two WANTED posts remain; the SELLING control is excluded.",
+      "actual": "All Information displayed 3 posts; Wanted displayed 2, including the textbook and mouse, excluding the selling textbook.",
+      "result": "PASS",
+      "screenshots": [
+        "01-all-posts.jpg",
+        "02-wanted-filter.jpg"
+      ]
+    },
+    {
+      "id": "MA-02",
+      "steps": "Keep Wanted selected, enter 验收数学 and submit Search.",
+      "expected": "One wanted textbook appears; the similarly named SELLING post does not appear.",
+      "actual": "The list showed exactly one post, 验收数学教材, with budget ¥35.5 and Wanted still selected.",
+      "result": "PASS",
+      "screenshots": [
+        "03-wanted-keyword.jpg"
+      ]
+    },
+    {
+      "id": "MA-03",
+      "steps": "Clear the keyword, keep Wanted selected and click 数码 (Digital).",
+      "expected": "Only the wanted mouse in the Digital category remains.",
+      "actual": "Exactly one post, 验收无线鼠标, appeared with budget ¥25; the textbook and SELLING control were absent.",
+      "result": "PASS",
+      "screenshots": [
+        "04-wanted-category.jpg"
+      ]
+    },
+    {
+      "id": "MA-04",
+      "steps": "Owner opens My Posts and closes 验收数学教材. A separately signed-in viewer opens its detail.",
+      "expected": "The owner management row and viewer detail both show Closed; the viewer has no owner edit or selling-reservation action.",
+      "actual": "Owner row changed to 已关闭; viewer detail showed 预算 ¥35.5 已关闭 and 联系求购者, without an edit or reservation button.",
+      "result": "PASS",
+      "screenshots": [
+        "05-owner-closed.jpg",
+        "06-viewer-closed.jpg"
+      ]
+    },
+    {
+      "id": "MA-05",
+      "steps": "Owner clicks 求购中 to reopen the closed post. Viewer refreshes its detail.",
+      "expected": "Both accounts show the post as open again, preserving the original budget.",
+      "actual": "Owner row and viewer detail both showed 求购中 with budget ¥35.5.",
+      "result": "PASS",
+      "screenshots": [
+        "07-owner-reopened.jpg",
+        "08-viewer-reopened.jpg"
+      ]
+    },
+    {
+      "id": "MA-06",
+      "steps": "Owner edits the wanted budget from 35.50 to 48.50 and saves. Viewer reloads.",
+      "expected": "Saved detail and independently logged-in viewer both show budget ¥48.5.",
+      "actual": "Both detail pages showed budget ¥48.5 and 求购中; title and description were retained.",
+      "result": "PASS",
+      "screenshots": [
+        "09-updated-budget.jpg",
+        "10-viewer-updated-budget.jpg"
+      ]
+    },
+    {
+      "id": "MA-07",
+      "steps": "With budget ¥48.5 and status Closed saved, stop the complete local service process tree, confirm the port is offline, then start the same delivery using the same SQLite file. Reload both accounts.",
+      "expected": "The same post ID, title, description, budget and Closed state remain; both authenticated sessions remain usable.",
+      "actual": "Service PID changed from 28992 to 31280 after confirmed port shutdown. Owner My Posts and viewer detail retained post 1, 验收数学教材, budget ¥48.5 and 已关闭; neither account was forced out.",
+      "result": "PASS",
+      "screenshots": [
+        "11-before-restart-closed.jpg",
+        "12-viewer-before-restart.jpg",
+        "13-after-restart-owner-closed.jpg",
+        "14-after-restart-viewer-closed.jpg"
+      ],
+      "technical_evidence": [
+        "01-stop-closed.txt",
+        "02-restart-closed.txt",
+        "before-stop-1.json"
+      ]
+    },
+    {
+      "id": "MA-08",
+      "steps": "Reopen the same wanted post, stop the service again, confirm the listener is offline, restart the same delivery and refresh both accounts.",
+      "expected": "The reopened state and ¥48.5 budget persist through a second real restart.",
+      "actual": "PID changed from 31280 to 28940 after port shutdown. Owner and viewer still showed 求购中 and budget ¥48.5 for the same post.",
+      "result": "PASS",
+      "screenshots": [
+        "15-before-second-restart-open.jpg",
+        "16-after-second-restart-owner-open.jpg",
+        "17-after-second-restart-viewer-open.jpg"
+      ],
+      "technical_evidence": [
+        "03-stop-open.txt",
+        "04-restart-open.txt",
+        "before-stop-2.json",
+        "current-data.json"
+      ]
+    },
+    {
+      "id": "MA-09",
+      "steps": "After the second restart, sign out through Profile, sign in again with the original owner credentials, and open Profile.",
+      "expected": "The existing account can authenticate again and retains its three posts.",
+      "actual": "Login succeeded as accept_owner_1204 and Profile showed 3 我发布的. Existing post ownership was retained.",
+      "result": "PASS",
+      "screenshots": [
+        "18-account-after-relogin.jpg"
+      ]
+    }
+  ]
+}

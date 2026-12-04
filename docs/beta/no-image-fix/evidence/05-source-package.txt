@@ -1,0 +1,2 @@
+Delivery ZIP created: <workspace>\work\fubangbang-beta-baseline\source\CampusLink\.releases\CampusLink-release-20261204T081237443Z.zip
+Verified 275 files; SHA-256: 10b6659263a285ab4db8b5eebd363e49849e9ff9c8e091f7eac41f2cac160929

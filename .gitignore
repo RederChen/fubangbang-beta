@@ -67,3 +67,7 @@ __pycache__/
 
 # Generated professional-prototype reference images
 /prototype/references/
+
+# Generated source exports and test caches stay local.
+/SOURCE-MANIFEST.json
+.pytest_cache/

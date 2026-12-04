@@ -1,0 +1,27 @@
+{
+  "upstream": "https://github.com/RederChen/fubangbang-alpha",
+  "upstream_commit": "1ebba5d0cdcb8352126c491fa21b1508512852dd",
+  "source_path_mapping": "Alpha source/CampusLink -> Beta repository root",
+  "imported_snapshots": [
+    {
+      "title": "chore: import Alpha application baseline",
+      "commit": "e78b4acf24ad2f90c10dd41d79b56e05a9835ffa",
+      "original_delivery_snapshot": "56304a35f99f9312875f2b210c7eaff34549c628d05dcf3397e9e7ee8a3a79a9",
+      "source_files": 207
+    },
+    {
+      "title": "feat: import tested Beta wanted-item workflow",
+      "commit": "af1a01939290080a215eb3d5a0729bd702b000f7",
+      "original_delivery_snapshot": "4508c710e107c95eec6eae6c0ffa461df81d0449160cb952cf854ee7709d39dc",
+      "source_files": 211
+    },
+    {
+      "title": "fix: remove automatic images from wanted posts",
+      "commit": "9fa2207dfd9d90261f7d7cdd399d4332da9582bb",
+      "original_delivery_snapshot": "37b1cb39779de4cc042a02a727fc9a61764398292a1771d7872c5e233b07333c",
+      "source_files": 211
+    }
+  ],
+  "dates": "All commits keep their actual import/creation dates; no historical dates were fabricated.",
+  "attribution": "Integration commits do not establish unverified individual implementation credit."
+}

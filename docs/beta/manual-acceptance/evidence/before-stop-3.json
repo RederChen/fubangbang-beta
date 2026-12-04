@@ -1,0 +1,32 @@
+{
+  "products": [
+    [
+      1,
+      "验收数学教材",
+      48.5,
+      "教材",
+      "AVAILABLE",
+      "WANTED",
+      "/assets/images/logo_brand_transparent.png"
+    ],
+    [
+      2,
+      "验收数学出售",
+      20,
+      "教材",
+      "AVAILABLE",
+      "SELLING",
+      "/assets/images/goods_math_book.png"
+    ],
+    [
+      3,
+      "验收无线鼠标",
+      25,
+      "数码",
+      "AVAILABLE",
+      "WANTED",
+      "/assets/images/logo_brand_transparent.png"
+    ]
+  ],
+  "user_count": 2
+}

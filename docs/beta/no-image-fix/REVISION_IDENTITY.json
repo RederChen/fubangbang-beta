@@ -1,0 +1,16 @@
+{
+  "prepared_at_utc": "2026-12-04T08:18:50.671527+00:00",
+  "source_snapshot_sha256": "37b1cb39779de4cc042a02a727fc9a61764398292a1771d7872c5e233b07333c",
+  "alpha_base_commit": "1ebba5d0cdcb8352126c491fa21b1508512852dd",
+  "source_dirty": true,
+  "release": "release-20261204T081237443Z",
+  "change": "Remove automatic product-image fallback from wanted detail/cards/search/edit; preserve real reference covers.",
+  "source_files": 211,
+  "compiled_files": 61,
+  "backend_passed": 183,
+  "backend_skipped": 3,
+  "delivery_passed": 16,
+  "agent_operated_ui_checks_passed": 9,
+  "postgresql_verified": false,
+  "public_deployment_changed": false
+}

@@ -1,0 +1,110 @@
+FUBANGBANG — BETA SPRINT 1 BROWSER ACCEPTANCE RECORD
+Execution date: 4 December 2026 (Asia/Shanghai)
+Result: 9 acceptance cases PASS, 0 FAIL; 2 real service restarts.
+
+METHOD AND SCOPE
+These are agent-operated, step-by-step browser acceptance checks. An AI assistant selected controls, entered text, observed results and captured screenshots through the browser UI. They are not a human-user study and must not be counted as student participants or team meeting evidence. Two isolated fixture accounts and three posts were prepared through the local API; initial registration/publication is fixture setup, not a manually verified case in this run.
+
+The tested application is the independently installed compiled Beta delivery. It uses the same source snapshot as the supplied 3 December ZIP. Owner and viewer use 127.0.0.1 and localhost respectively, giving independent browser login storage while reaching the same backend and SQLite file. No real user content or public deployment was changed.
+
+TESTED VERSION
+Alpha base: 1ebba5d0cdcb8352126c491fa21b1508512852dd
+Source SHA-256: 4508c710e107c95eec6eae6c0ffa461df81d0449160cb952cf854ee7709d39dc
+Independently rebuilt release: release-20261203T114749906Z
+The source manifest was verified again for all 211 files. No application code was changed during this acceptance run.
+
+PRECONDITIONS AND FIXTURES
+- Owner: accept_owner_1204. Viewer: accept_viewer_1204. Test-only identities.
+- Post 1: 验收数学教材, WANTED, category 教材, initial budget 35.50, open.
+- Post 2: 验收数学出售, SELLING, category 教材, price 20.00; the negative control for type filtering.
+- Post 3: 验收无线鼠标, WANTED, category 数码, budget 25.00.
+- Backend initially listening on local port 8184. Fixture database and uploads are separate from the user's project data.
+
+EXECUTED CASES
+MA-01 — Wanted type filter excludes selling posts
+Steps: Open the market with all three fixtures, then select Wanted.
+Expected: Only two WANTED posts remain; the SELLING control is excluded.
+Actual: All Information displayed 3 posts; Wanted displayed 2, including the textbook and mouse, excluding the selling textbook.
+Result: PASS
+Screenshots: images/01-all-posts.jpg, images/02-wanted-filter.jpg
+
+
+MA-02 — Wanted filter combined with keyword search
+Steps: Keep Wanted selected, enter 验收数学 and submit Search.
+Expected: One wanted textbook appears; the similarly named SELLING post does not appear.
+Actual: The list showed exactly one post, 验收数学教材, with budget ¥35.5 and Wanted still selected.
+Result: PASS
+Screenshots: images/03-wanted-keyword.jpg
+
+
+MA-03 — Wanted filter combined with item category
+Steps: Clear the keyword, keep Wanted selected and click 数码 (Digital).
+Expected: Only the wanted mouse in the Digital category remains.
+Actual: Exactly one post, 验收无线鼠标, appeared with budget ¥25; the textbook and SELLING control were absent.
+Result: PASS
+Screenshots: images/04-wanted-category.jpg
+
+
+MA-04 — Close a wanted post and verify another account
+Steps: Owner opens My Posts and closes 验收数学教材. A separately signed-in viewer opens its detail.
+Expected: The owner management row and viewer detail both show Closed; the viewer has no owner edit or selling-reservation action.
+Actual: Owner row changed to 已关闭; viewer detail showed 预算 ¥35.5 已关闭 and 联系求购者, without an edit or reservation button.
+Result: PASS
+Screenshots: images/05-owner-closed.jpg, images/06-viewer-closed.jpg
+
+
+MA-05 — Reopen a wanted post and verify another account
+Steps: Owner clicks 求购中 to reopen the closed post. Viewer refreshes its detail.
+Expected: Both accounts show the post as open again, preserving the original budget.
+Actual: Owner row and viewer detail both showed 求购中 with budget ¥35.5.
+Result: PASS
+Screenshots: images/07-owner-reopened.jpg, images/08-viewer-reopened.jpg
+
+
+MA-06 — Save and cross-check an edited budget
+Steps: Owner edits the wanted budget from 35.50 to 48.50 and saves. Viewer reloads.
+Expected: Saved detail and independently logged-in viewer both show budget ¥48.5.
+Actual: Both detail pages showed budget ¥48.5 and 求购中; title and description were retained.
+Result: PASS
+Screenshots: images/09-updated-budget.jpg, images/10-viewer-updated-budget.jpg
+
+
+MA-07 — Preserve closed state and data across restart
+Steps: With budget ¥48.5 and status Closed saved, stop the complete local service process tree, confirm the port is offline, then start the same delivery using the same SQLite file. Reload both accounts.
+Expected: The same post ID, title, description, budget and Closed state remain; both authenticated sessions remain usable.
+Actual: Service PID changed from 28992 to 31280 after confirmed port shutdown. Owner My Posts and viewer detail retained post 1, 验收数学教材, budget ¥48.5 and 已关闭; neither account was forced out.
+Result: PASS
+Screenshots: images/11-before-restart-closed.jpg, images/12-viewer-before-restart.jpg, images/13-after-restart-owner-closed.jpg, images/14-after-restart-viewer-closed.jpg
+Technical evidence: evidence/01-stop-closed.txt, evidence/02-restart-closed.txt, evidence/before-stop-1.json
+
+
+MA-08 — Preserve reopened state across a second restart
+Steps: Reopen the same wanted post, stop the service again, confirm the listener is offline, restart the same delivery and refresh both accounts.
+Expected: The reopened state and ¥48.5 budget persist through a second real restart.
+Actual: PID changed from 31280 to 28940 after port shutdown. Owner and viewer still showed 求购中 and budget ¥48.5 for the same post.
+Result: PASS
+Screenshots: images/15-before-second-restart-open.jpg, images/16-after-second-restart-owner-open.jpg, images/17-after-second-restart-viewer-open.jpg
+Technical evidence: evidence/03-stop-open.txt, evidence/04-restart-open.txt, evidence/before-stop-2.json, evidence/current-data.json
+
+
+MA-09 — Authenticate again after restart and retain ownership
+Steps: After the second restart, sign out through Profile, sign in again with the original owner credentials, and open Profile.
+Expected: The existing account can authenticate again and retains its three posts.
+Actual: Login succeeded as accept_owner_1204 and Profile showed 3 我发布的. Existing post ownership was retained.
+Result: PASS
+Screenshots: images/18-account-after-relogin.jpg
+
+RESTART EVIDENCE
+First restart: service PID 28992 stopped, port verified offline, then service PID 31280 started. Closed status and budget 48.50 survived and were visible to both accounts.
+Second restart: service PID 31280 stopped, port verified offline, then service PID 28940 started. Reopened status and budget 48.50 survived and were visible to both accounts.
+The selected stored fields for all three posts (IDs, titles, amounts, categories, statuses, types and image URLs) and user count were identical before and after the second restart. Snapshot JSON is included. This comparison is for those stored fields; it is not a claim to compare every database byte or every user field.
+The owner then signed out and successfully signed in again using the original credentials. Profile retained three owned posts. The test-only service was stopped after evidence collection.
+
+DEFECTS AND CODE CHANGES
+No functional defect was found within these nine acceptance cases. No application code change or replacement software ZIP was required. The previous runnable Beta package remains the tested code version.
+
+LIMITS
+This record covers the requested filter/status/restart acceptance and budget/account persistence checks. It does not re-run or replace the earlier backend suite, PostgreSQL checks, public deployment validation, real-student usability trials or Scrum evidence. Separate uploads, wanted deletion, network failure recovery and the remaining SRS features are outside this focused run.
+
+HOW TO REVIEW THE EVIDENCE
+Open REPORT_EN.html, expand the case details and click a screenshot for its original file. MA-07 and MA-08 include before/after screenshots plus service lifecycle logs. 19-final-restart-proof.jpg shows the complete app frame after the second restart. Screenshots are real browser captures and are not edited to change application content.

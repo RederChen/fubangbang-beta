@@ -1,0 +1,24 @@
+{
+  "execution_date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "generated_at": "2026-12-04T11:50:13.848352+08:00",
+  "method": "Agent-operated browser acceptance; UI actions performed step by step, fixtures prepared via local API, real backend stop/restart.",
+  "human_user_study": false,
+  "fixture_accounts_only": true,
+  "tested_release": "release-20261203T114749906Z",
+  "source_snapshot_sha256": "4508c710e107c95eec6eae6c0ffa461df81d0449160cb952cf854ee7709d39dc",
+  "alpha_base_commit": "1ebba5d0cdcb8352126c491fa21b1508512852dd",
+  "source_changed_in_this_run": false,
+  "code_fix_required": false,
+  "passed": 9,
+  "failed": 0,
+  "real_service_restarts": 2,
+  "database_fixture": "Isolated SQLite; 2 accounts and 3 posts",
+  "session_isolation": "Owner: 127.0.0.1:8184; viewer: localhost:8184; both point to the same local backend and database.",
+  "post_rows_identical_across_second_restart": true,
+  "screenshots": {
+    "count": 19,
+    "format": "Unedited browser JPEG captures; final proof uses a screenshot clip of the full app frame."
+  },
+  "service_stopped_after_acceptance": true
+}

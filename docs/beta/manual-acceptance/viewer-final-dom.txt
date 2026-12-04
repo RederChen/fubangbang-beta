@@ -1,0 +1,37 @@
+- complementary "预览设置":
+  - generic: 📱 iPhone 18 Pro Max (440 × 956)
+  - 'button "自适应缩放: 开"'
+- link "消息中心，0条未读":
+  - /url: /notifications
+  - generic: 消息中心
+  - generic: 暂无未读
+- status
+- main:
+  - button "返回":
+  - generic: 商品详情
+  - button "收藏商品":
+  - button:
+  - img "验收数学教材"
+  - generic: 求购 · 教材
+  - generic: 预算 ¥48.5
+  - generic: 求购中
+  - heading "验收数学教材" [level=1]
+  - paragraph: 求购高等数学第七版，可接受少量笔记，图书馆面交。
+  - button "点赞 · 0":
+    - text: 点赞 · 0
+  - generic: 福州大学旗山校区 生活区
+  - generic: 发布于 4分钟前
+  - img "accept_owner_1204"
+  - generic: accept_owner_1204
+  - generic: 平台用户
+  - generic: 请通过联系方式沟通，约定校内面交
+  - generic: 校园安全互助提示
+  - paragraph: 福帮帮建议选择图书馆、教学楼或宿舍大厅等人流密集处当面验货交付，拒绝提前私下转账，守护校园信用生态。
+  - generic: 校园面交建议
+  - generic: 当面验货
+  - generic: 平台使用独立账号，尚未接入学校学号认证，请自行核实交易信息。
+  - generic: 当面验货交付：支持旗山校区图书馆、风雨操场、各生活区面交验货。
+  - generic: 无中介服务费：福帮帮为校园纯公益互助平台，无额外费用。
+  - button "联系求购者":
+    - generic: 联系求购者
+  - generic: 求购中

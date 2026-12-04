@@ -1,0 +1,78 @@
+{
+  "execution_date": "2026-12-04",
+  "method": "Agent-operated UI checks against the compiled local delivery; isolated copied fixtures; one real backend restart.",
+  "checks": [
+    {
+      "id": "NI-01",
+      "result": "PASS",
+      "actual": "Legacy WANTED post 1 retained its stored brand URL but detail rendered zero hero images and zero brand images.",
+      "screenshots": [
+        "01-legacy-no-image-detail.jpg"
+      ]
+    },
+    {
+      "id": "NI-02",
+      "result": "PASS",
+      "actual": "Wanted list displayed two compact text cards, without cover areas.",
+      "screenshots": [
+        "02-text-only-market.jpg"
+      ]
+    },
+    {
+      "id": "NI-03",
+      "result": "PASS",
+      "actual": "Editing the legacy no-image post showed 0/1 reference images and no photo preview.",
+      "screenshots": [
+        "03-empty-editor.jpg"
+      ]
+    },
+    {
+      "id": "NI-04",
+      "result": "PASS",
+      "actual": "A real PNG was uploaded, saved as a persistent upload URL, and displayed as the wanted reference image.",
+      "screenshots": [
+        "04-real-reference-image.jpg"
+      ]
+    },
+    {
+      "id": "NI-05",
+      "result": "PASS",
+      "actual": "Removing the reference image and saving returned the detail to a text-only layout with no hero area.",
+      "screenshots": [
+        "05-after-remove-reference.jpg"
+      ]
+    },
+    {
+      "id": "NI-06",
+      "result": "PASS",
+      "actual": "A new wanted post was published through the UI without an image; its detail opened directly with title, category and budget ¥28, without a hero area.",
+      "screenshots": [
+        "06-new-no-image-detail.jpg"
+      ]
+    },
+    {
+      "id": "NI-07",
+      "result": "PASS",
+      "actual": "Homepage unified search found the new wanted post and displayed its title and budget without a thumbnail.",
+      "screenshots": [
+        "07-search-without-thumbnail.jpg"
+      ]
+    },
+    {
+      "id": "NI-08",
+      "result": "PASS",
+      "actual": "The SELLING control retained its original textbook cover and ordinary product layout.",
+      "screenshots": [
+        "08-selling-cover-preserved.jpg"
+      ]
+    },
+    {
+      "id": "NI-09",
+      "result": "PASS",
+      "actual": "After a full backend stop/start, the new wanted post retained its title and ¥28 budget and still showed no hero area or fallback image.",
+      "screenshots": [
+        "09-text-only-after-restart.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+INFO:     Started server process [32512]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8185 (Press CTRL+C to quit)
+INFO:     127.0.0.1:49769 - "GET /api/health HTTP/1.1" 200 OK
+Local compiled delivery + SQLite: http://127.0.0.1:8185/ (Ctrl+C stops the service)
+INFO:     127.0.0.1:49758 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51539 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49391 - "GET /product/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49391 - "GET /assets/index-BxjyeNMb.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61203 - "GET /assets/index-BlYt1_dv.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61203 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49391 - "GET /assets/ProductDetail-BP-4SoL9.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61203 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58696 - "GET /assets/product-Dl--F_4R.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51816 - "GET /assets/RequestState-DY8mvpjn.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62424 - "GET /assets/LikeButton-Ca_Rg6PI.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65064 - "GET /assets/AppDialog-DNejc-Zy.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49391 - "GET /assets/ProductDetail-CQcuGYEg.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58696 - "GET /assets/RequestState-BTqNq5tq.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51816 - "GET /assets/AppDialog-BzbS-mbZ.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61203 - "GET /assets/trade-CcKNqnFM.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62424 - "GET /assets/LikeButton-DpWe53gn.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62424 - "GET /api/products/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62424 - "GET /api/products/4/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62424 - "GET /api/products/4/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51457 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50130 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK

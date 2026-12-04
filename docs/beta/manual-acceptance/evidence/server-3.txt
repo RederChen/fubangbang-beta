@@ -1,0 +1,50 @@
+INFO:     Started server process [2708]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8184 (Press CTRL+C to quit)
+INFO:     127.0.0.1:65147 - "GET /api/health HTTP/1.1" 200 OK
+Local compiled delivery + SQLite: http://127.0.0.1:8184/ (Ctrl+C stops the service)
+INFO:     127.0.0.1:65136 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50998 - "GET /my-products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50998 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50998 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50998 - "GET /api/users/me/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "GET /product/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "GET /api/products/1/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60252 - "GET /api/products/1/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58760 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58760 - "GET /profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58760 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64287 - "GET /assets/Profile-D_aIBEYr.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58760 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61923 - "GET /assets/forum-BY0oPdUX.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59848 - "GET /assets/Profile-4OaJl3Uo.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61923 - "GET /api/favorites HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59848 - "GET /api/users/me/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64287 - "GET /api/transactions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58760 - "GET /api/forum/posts/mine?page=1&page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55298 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59869 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59869 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63807 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63807 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60910 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60910 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56730 - "GET /api/favorites HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60586 - "GET /api/forum/posts/mine?page=1&page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60910 - "GET /api/users/me/products HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61706 - "GET /api/transactions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59686 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59939 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49729 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56342 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57565 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50086 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54798 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61511 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63889 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55259 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61295 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
