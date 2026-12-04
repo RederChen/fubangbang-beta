@@ -1,8 +1,9 @@
 <template>
   <div class="forum-page forum-list-page">
+    <RouterLink v-if="mine" class="forum-back forum-link" :to="returnTo">‹ {{ returnTo === '/profile' ? '返回我的' : '返回论坛' }}</RouterLink>
     <header class="forum-heading"><h1>{{ mine ? '我的帖子' : '校园论坛' }}</h1><RouterLink to="/forum/new">写帖子</RouterLink></header>
     <p class="forum-subtitle">分享学习经验与校园生活，交流真实有用的信息。</p>
-    <div class="forum-actions"><RouterLink class="forum-button" :to="mine ? '/forum' : '/my-posts'">{{ mine ? '浏览全部帖子' : '我的帖子' }}</RouterLink></div>
+    <div class="forum-actions"><RouterLink class="forum-button" :to="mine ? '/forum' : { path: '/my-posts', query: { from: route.fullPath } }">{{ mine ? '浏览全部帖子' : '我的帖子' }}</RouterLink></div>
     <form v-if="!mine" class="forum-search" @submit.prevent="search"><input v-model="keyword" aria-label="搜索帖子" maxlength="120" placeholder="搜索标题或正文" /><button class="forum-button" type="submit">搜索</button></form>
     <nav v-if="!mine" class="forum-tabs" aria-label="帖子分类"><button v-for="cat in ['全部', ...forumCategories]" :key="cat" :class="{ active: category === cat }" :aria-pressed="category === cat" @click="chooseCategory(cat)">{{ cat }}</button></nav>
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
@@ -12,7 +13,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import { ref, watch, onUnmounted } from 'vue';
+import { computed, ref, watch, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { getForumPosts, getMyForumPosts, forumCategories } from '../api/forum';
 import { errorMessage } from '../api/request';
@@ -22,6 +23,12 @@ import RequestState from '../components/common/RequestState.vue';
 import '../styles/forum.css';
 const props = defineProps<{ mine?: boolean }>();
 const route = useRoute(), router = useRouter();
+// Only known entry pages may be used as a return destination. Direct entries
+// and unrelated history fall back to the forum instead of leaving the app.
+const returnTo = computed(() => {
+  const from = route.query.from;
+  return typeof from === 'string' && (from === '/profile' || from === '/forum' || from.startsWith('/forum?')) ? from : '/forum';
+});
 const posts = ref<ForumPost[]>([]), keyword = ref(''), category = ref('全部');
 const page = ref(1), total = ref(0), loading = ref(false), error = ref('');
 let version = 0;
@@ -36,7 +43,7 @@ async function load() {
   finally { if (current === version) loading.value = false; }
 }
 function navigate(nextPage: number, nextCategory = category.value) {
-  void router.push({ path: props.mine ? '/my-posts' : '/forum', query: { keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === '全部' || props.mine ? undefined : nextCategory, page: nextPage > 1 ? String(nextPage) : undefined } });
+  void router.push({ path: props.mine ? '/my-posts' : '/forum', query: { from: props.mine ? returnTo.value : undefined, keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === '全部' || props.mine ? undefined : nextCategory, page: nextPage > 1 ? String(nextPage) : undefined } });
 }
 function search() { if (String(route.query.keyword || '') === keyword.value.trim() && page.value === 1) void load(); else navigate(1); }
 function chooseCategory(cat: string) { navigate(1, cat); }

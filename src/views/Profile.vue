@@ -24,7 +24,7 @@
           <span class="stat-label">我的收藏</span>
         </div>
         <div class="stat-divider"></div>
-        <div class="stat-item" @click="router.push('/my-posts')">
+        <div class="stat-item" @click="router.push({ path: '/my-posts', query: { from: '/profile' } })">
           <span class="stat-num">{{ user.post_count }}</span>
           <span class="stat-label">我的帖子</span>
         </div>

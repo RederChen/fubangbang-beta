@@ -7,6 +7,7 @@
         type="button"
         class="nav-tab-item"
         :class="{ 'is-active': currentPath === item.path }"
+        :aria-current="currentPath === item.path ? 'page' : undefined"
         @click="handleNavigate(item.path)"
       >
         <!-- 首页图标 -->
@@ -77,7 +78,7 @@ const navItems: NavItem[] = [
 const currentPath = computed(() => {
   if (route.path === '/notifications') return '/profile';
   if (route.path.startsWith('/idle')) return '/idle';
-  if (route.path.startsWith('/forum')) return '/forum';
+  if (route.path === '/my-posts' || route.path.startsWith('/forum')) return '/forum';
   if (route.path.startsWith('/profile')) return '/profile';
   return '/';
 });
