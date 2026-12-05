@@ -184,4 +184,3 @@ def ensure_empty(connection):
         if connection.execute(select(*table.primary_key.columns).limit(1)).first():
             raise RuntimeError('Destination database contains data; refusing to overwrite it')
 ```
-
