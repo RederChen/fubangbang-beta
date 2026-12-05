@@ -1,0 +1,106 @@
+{
+  "snapshot_date": "2026-12-04",
+  "reporting_window": "December 3–4, 2026",
+  "sprint_scope": [
+    {
+      "id": "S1-E01",
+      "task": "Reproduce the runnable baseline and audit the classroom SRS",
+      "status": "Accepted",
+      "mapping": "Technical slice of B01; initial human trial remains separate",
+      "evidence": "BASELINE_AUDIT_EN.md"
+    },
+    {
+      "id": "S1-E02",
+      "task": "Implement and verify wanted publishing, discovery, contact and owner lifecycle",
+      "status": "Accepted",
+      "mapping": "B02",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/1"
+    },
+    {
+      "id": "S1-E03",
+      "task": "Remove automatic wanted-cover images and verify real-image compatibility",
+      "status": "Accepted",
+      "mapping": "A bounded correction contributing to B06",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/2"
+    },
+    {
+      "id": "S1-E04",
+      "task": "Correct My Posts return navigation and active-tab behavior",
+      "status": "Accepted",
+      "mapping": "A bounded correction contributing to B06",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/3"
+    }
+  ],
+  "beta_scope": [
+    {
+      "id": "B01",
+      "task": "Requirements table, Alpha baseline check and initial user trial",
+      "estimate_hours": 6,
+      "status": "Partial",
+      "remaining": "The technical audit/baseline is complete; a separately documented initial target-user trial remains unestablished."
+    },
+    {
+      "id": "B02",
+      "task": "Wanted-item publication, discovery and owner management",
+      "estimate_hours": 16,
+      "status": "Accepted",
+      "remaining": "Core flow accepted; issue and test links are available."
+    },
+    {
+      "id": "B03",
+      "task": "Shared tag storage, APIs and selection controls",
+      "estimate_hours": 12,
+      "status": "Pending",
+      "remaining": "Implement shared persisted tags and acceptance."
+    },
+    {
+      "id": "B04",
+      "task": "Related-resource display and navigation from guides",
+      "estimate_hours": 12,
+      "status": "Pending",
+      "remaining": "Implement guide-to-resource matching after B03."
+    },
+    {
+      "id": "B05",
+      "task": "Product and guide report submission and persistence",
+      "estimate_hours": 12,
+      "status": "Pending",
+      "remaining": "Implement and accept report input, persistence and initial status."
+    },
+    {
+      "id": "B06",
+      "task": "Full SRS audit and corrections to existing flows, fields and feedback",
+      "estimate_hours": 12,
+      "status": "Partial",
+      "remaining": "Two bounded corrections are accepted; full SRS correction/acceptance remains incomplete."
+    },
+    {
+      "id": "B07",
+      "task": "Target-user trials, focused tests and full regression",
+      "estimate_hours": 16,
+      "status": "Partial",
+      "remaining": "Technical regression and focused browser evidence exist; target-user trial and final integrated acceptance remain."
+    },
+    {
+      "id": "B08",
+      "task": "Migration/release verification, documentation and demonstration materials",
+      "estimate_hours": 10,
+      "status": "Partial",
+      "remaining": "Local delivery and evidence exist; final Beta release/migration/public-version checks and final demonstration materials remain."
+    }
+  ],
+  "sprint_completed": 4,
+  "sprint_total": 4,
+  "beta_completed": 1,
+  "beta_total": 8,
+  "planned_effort_hours": 96,
+  "accepted_package_planned_effort_hours": 16,
+  "unit": "One equal-weight accepted task within the explicitly named level; sprint subtasks and Beta packages are not added together.",
+  "opening_balance": "December 3 reporting opening, before the covered Sprint 1 technical work; this is not a claim about a midnight snapshot.",
+  "closing_balance": "December 4 current technical acceptance; not a claim that the blog, team uploads or full Beta stage are complete.",
+  "scope_basis": "Sprint subtask split reconstructed from delivered work on December 4. Beta package scope B01–B08 and its 96-hour estimate are preserved from the preparation document.",
+  "style_references": [
+    "https://bbs.csdn.net/topics/620625294",
+    "https://bbs.csdn.net/topics/620622838"
+  ]
+}
