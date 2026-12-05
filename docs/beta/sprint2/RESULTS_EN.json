@@ -1,0 +1,21 @@
+{
+  "application_commit": "14781c1cdd7f895820888c21a39cee01ca86e7bc",
+  "application_branch": "beta-sprint2",
+  "backend_passed": 208,
+  "backend_skipped_postgresql": 3,
+  "new_backend_cases": 25,
+  "delivery_passed": 16,
+  "browser_sprint2_passed": 23,
+  "browser_navigation_regression_passed": 12,
+  "service_restarts": 2,
+  "browser_runtime_errors": 0,
+  "method": "Technical automation assisted by Codex; isolated SQLite and real headless Edge; not human usability research.",
+  "scope": {
+    "B02": "accepted",
+    "B03": "accepted",
+    "fully_accepted_beta_packages": 2,
+    "total_beta_packages": 8
+  },
+  "public_deployment_verified": false,
+  "postgresql_integration_verified": false
+}

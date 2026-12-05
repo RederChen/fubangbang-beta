@@ -1,4 +1,5 @@
 from src.models.favorite import Favorite
+from src.models.tag import Tag
 from src.models.product import Product, ProductStatus
 from src.models.transaction import TransactionRequest, TransactionStatus
 from src.models.user import User
@@ -6,6 +7,7 @@ from src.models.forum import ForumPost, ForumComment
 from src.models.activity import ProductLike, PostLike, Notification
 
 __all__ = [
+    "Tag",
     "Favorite",
     "Product",
     "ProductStatus",

@@ -1,0 +1,11 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\hp\Documents\Codex\2026-12-02\https-bbs-csdn-net-topics-620628430-5\work\fubangbang-beta-git
+plugins: anyio-4.15.1
+collected 16 items
+
+scripts\test_delivery_source.py ............                             [ 75%]
+deploy\test_start.py ....                                                [100%]
+
+- generated xml file: C:\Users\hp\Documents\Codex\2026-12-02\https-bbs-csdn-net-topics-620628430-5\work\fubangbang-beta-git\docs\beta\sprint2\evidence\delivery.xml -
+============================= 16 passed in 0.55s ==============================

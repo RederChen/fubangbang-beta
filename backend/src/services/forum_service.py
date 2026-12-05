@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from src.core.exceptions import AppError
 from src.models.forum import ForumComment, ForumPost
+from src.models.tag import Tag
 from src.schemas.forum import CommentRead, PostRead
 from src.schemas.user import SellerInfo
 from src.services.product_service import _relative_time
@@ -27,6 +28,7 @@ def read_post(db: Session, post: ForumPost, comment_count: int | None = None) ->
     if comment_count is None:
         comment_count = db.scalar(select(func.count()).select_from(ForumComment).where(ForumComment.post_id == post.id))
     return PostRead(
+        tags=post.tags,
         id=post.id, title=post.title, content=post.content, summary=" ".join(post.content.split())[:160],
         category=post.category, tag=post.category, tagType="green" if post.category in {"学习", "备考"} else "blue",
         image_url=post.image_url, author=SellerInfo(id=post.author.id, name=post.author.username, avatar=post.author.avatar),
@@ -36,7 +38,7 @@ def read_post(db: Session, post: ForumPost, comment_count: int | None = None) ->
 
 
 def list_posts(db: Session, *, page: int, page_size: int, keyword: str | None = None,
-               category: str | None = None, author_id: int | None = None) -> dict:
+               category: str | None = None, author_id: int | None = None, tag_id: int | None = None) -> dict:
     filters = []
     if keyword and keyword.strip():
         # Escape wildcard characters so a keyword is a literal substring.
@@ -46,6 +48,8 @@ def list_posts(db: Session, *, page: int, page_size: int, keyword: str | None = 
         filters.append(ForumPost.category == category)
     if author_id is not None:
         filters.append(ForumPost.author_id == author_id)
+    if tag_id is not None:
+        filters.append(ForumPost.tags.any(Tag.id == tag_id))
     total = db.scalar(select(func.count()).select_from(ForumPost).where(*filters))
     counts = select(ForumComment.post_id, func.count().label("n")).group_by(ForumComment.post_id).subquery()
     rows = db.execute(select(ForumPost, func.coalesce(counts.c.n, 0))

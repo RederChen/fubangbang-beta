@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.database.base import Base
 
 if TYPE_CHECKING:
+    from src.models.tag import Tag
     from src.models.favorite import Favorite
     from src.models.transaction import TransactionRequest
     from src.models.user import User
@@ -58,6 +59,9 @@ class Product(Base):
     )
 
     seller: Mapped["User"] = relationship(back_populates="products")
+    tags: Mapped[list["Tag"]] = relationship(
+        secondary="product_tags", lazy="selectin", order_by="Tag.id", passive_deletes=True,
+    )
     favorites: Mapped[list["Favorite"]] = relationship(
         back_populates="product", cascade="all, delete-orphan"
     )

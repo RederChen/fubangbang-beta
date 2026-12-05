@@ -1,0 +1,1984 @@
+diff --git a/README.md b/README.md
+index a7a79b1..16046e9 100644
+--- a/README.md
++++ b/README.md
+@@ -8,11 +8,14 @@ Beta development and technical acceptance repository for the Fubangbang campus r
+ - Wanted type filtering, keyword/category discovery, optional budgets and reference images, close/reopen/delete.
+ - Unpictured wanted posts use text layouts. Actual reference images remain supported.
+ - Existing selling reservations, forum/comment workflows, favorites, likes and notifications are retained.
++- Sprint 2 adds shared persisted tags for selling/wanted posts and guides, composable campus/tag filters, and a compact search panel with genuine local history.
+ 
+-The current code is the tested **4 December 2026 no-placeholder revision**. This repository has not been deployed to the public application.
++This branch contains the locally verified **Beta Sprint 2 candidate prepared on 5 December 2026**. It has not been deployed to the public application. See [Sprint 2 contract and operation](docs/BETA_SPRINT2_TAGS.md).
+ 
+ ## Run locally
+ 
++For the compiled Sprint 2 delivery ZIP, extract the entire archive and run `START_BETA_SPRINT2.bat`. It prepares the backend on first use and serves the included site at `http://127.0.0.1:8080/`. Node.js 24+ and Python 3.11+ are required; first-time dependency setup needs Internet access.
++
+ Use Node.js 24 and Python 3.11 or newer. From this repository folder:
+ 
+ ```text
+@@ -32,6 +35,15 @@ Open http://127.0.0.1:8080/ after startup. Register a local account. Backend dat
+ 
+ ## Evidence and remaining work
+ 
++- [Sprint 2 test report and screenshots](docs/beta/sprint2/TEST_REPORT_EN.md)
++- [Sprint 2 acceptance results](docs/beta/sprint2/BROWSER_RESULTS_EN.json)
++- [Sprint 2 scope, Issues and source evidence](docs/beta/sprint2/ISSUES_EN.md)
++- [Sprint 2 API and compatibility contract](docs/BETA_SPRINT2_TAGS.md)
++
++Sprint 2 validation: **208 backend passes; 3 PostgreSQL-only skips; 16 delivery/startup passes; 23 focused browser cases with two service restarts; 12 repeated My Posts navigation cases; zero browser runtime errors in both browser runs**. Type checking and compilation passed. These are technical acceptance records; public release and structured target-user research remain separate work.
++
++### Preserved Sprint 1 records
++
+ - [Consolidated test proof, steps, results and screenshots](docs/beta/sprint1-proof/TEST_REPORT_EN.md)
+ - [Standalone visual evidence report](docs/beta/sprint1-proof/REPORT_EN.html)
+ - [Issue code excerpts and full patches](docs/beta/sprint1-proof/CODE_CHANGES_EN.md)
+diff --git a/START_BETA_SPRINT2.bat b/START_BETA_SPRINT2.bat
+new file mode 100644
+index 0000000..e10c0ba
+--- /dev/null
++++ b/START_BETA_SPRINT2.bat
+@@ -0,0 +1,28 @@
++@echo off
++setlocal
++cd /d "%~dp0"
++title Fubangbang Beta Sprint 2 - Local Application
++where node >nul 2>nul
++if errorlevel 1 (
++  echo Install Node.js 24 or newer, then run this file again.
++  pause
++  exit /b 1
++)
++node -e "process.exit(Number(process.versions.node.split('.')[0]) >= 24 ? 0 : 1)"
++if errorlevel 1 (
++  pause
++  exit /b 1
++)
++if not exist "backend\.venv\Scripts\python.exe" (
++  echo First launch: preparing Python dependencies. Internet access is required.
++  echo Python 3.11 or newer must be installed and available as python.
++  node scripts\setup_backend.js
++  if errorlevel 1 (
++    pause
++    exit /b 1
++  )
++)
++echo Open http://127.0.0.1:8080/ after the service is ready.
++echo Keep this window open. Press Ctrl+C to stop the application.
++node scripts\start_delivery.js
++pause
+diff --git a/backend/src/database/init_db.py b/backend/src/database/init_db.py
+index f7409c4..a32115e 100644
+--- a/backend/src/database/init_db.py
++++ b/backend/src/database/init_db.py
+@@ -8,11 +8,13 @@ from src.database.base import Base
+ from src.database.session import engine
+ from src.database.wanted_migration import upgrade_wanted_schema
+ from src.models import Product, User
++from src.services.tag_service import seed_tags
+ 
+ 
+ def create_tables() -> None:
+     upgrade_wanted_schema(engine)
+     Base.metadata.create_all(bind=engine)
++    seed_tags(engine)
+ 
+ 
+ def seed_demo_data(db: Session) -> None:
+diff --git a/backend/src/main.py b/backend/src/main.py
+index f1baa1d..00e8bb6 100644
+--- a/backend/src/main.py
++++ b/backend/src/main.py
+@@ -15,6 +15,7 @@ from src.frontend import SPAStaticFiles
+ from src.database.init_db import create_tables, seed_demo_data
+ from src.database.session import SessionLocal
+ from src.routers import auth, favorites, health, products, transactions, users, uploads, forum, activity
++from src.routers import tags
+ 
+ 
+ @asynccontextmanager
+@@ -85,6 +86,7 @@ app.include_router(transactions.router, prefix=settings.api_prefix)
+ app.include_router(uploads.router, prefix=settings.api_prefix)
+ app.include_router(forum.router, prefix=settings.api_prefix)
+ app.include_router(activity.router, prefix=settings.api_prefix)
++app.include_router(tags.router, prefix=settings.api_prefix)
+ 
+ 
+ @app.get("/", include_in_schema=False, response_model=None)
+diff --git a/backend/src/models/__init__.py b/backend/src/models/__init__.py
+index 7c193c8..5baba33 100644
+--- a/backend/src/models/__init__.py
++++ b/backend/src/models/__init__.py
+@@ -1,4 +1,5 @@
+ from src.models.favorite import Favorite
++from src.models.tag import Tag
+ from src.models.product import Product, ProductStatus
+ from src.models.transaction import TransactionRequest, TransactionStatus
+ from src.models.user import User
+@@ -6,6 +7,7 @@ from src.models.forum import ForumPost, ForumComment
+ from src.models.activity import ProductLike, PostLike, Notification
+ 
+ __all__ = [
++    "Tag",
+     "Favorite",
+     "Product",
+     "ProductStatus",
+diff --git a/backend/src/models/forum.py b/backend/src/models/forum.py
+index e0ea0d8..430aa15 100644
+--- a/backend/src/models/forum.py
++++ b/backend/src/models/forum.py
+@@ -5,6 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
+ 
+ from src.database.base import Base
+ from src.models.user import User
++from src.models.tag import Tag
+ 
+ 
+ class ForumPost(Base):
+@@ -20,6 +21,9 @@ class ForumPost(Base):
+     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+ 
+     author: Mapped[User] = relationship()
++    tags: Mapped[list[Tag]] = relationship(
++        secondary="forum_post_tags", lazy="selectin", order_by="Tag.id", passive_deletes=True,
++    )
+     comments: Mapped[list["ForumComment"]] = relationship(back_populates="post", cascade="all, delete-orphan", passive_deletes=True)
+ 
+ 
+diff --git a/backend/src/models/product.py b/backend/src/models/product.py
+index 9f5f7fe..1f2ccde 100644
+--- a/backend/src/models/product.py
++++ b/backend/src/models/product.py
+@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
+ from src.database.base import Base
+ 
+ if TYPE_CHECKING:
++    from src.models.tag import Tag
+     from src.models.favorite import Favorite
+     from src.models.transaction import TransactionRequest
+     from src.models.user import User
+@@ -58,6 +59,9 @@ class Product(Base):
+     )
+ 
+     seller: Mapped["User"] = relationship(back_populates="products")
++    tags: Mapped[list["Tag"]] = relationship(
++        secondary="product_tags", lazy="selectin", order_by="Tag.id", passive_deletes=True,
++    )
+     favorites: Mapped[list["Favorite"]] = relationship(
+         back_populates="product", cascade="all, delete-orphan"
+     )
+diff --git a/backend/src/models/tag.py b/backend/src/models/tag.py
+new file mode 100644
+index 0000000..58fde43
+--- /dev/null
++++ b/backend/src/models/tag.py
+@@ -0,0 +1,24 @@
++from sqlalchemy import Column, ForeignKey, Integer, String, Table
++from sqlalchemy.orm import Mapped, mapped_column
++
++from src.database.base import Base
++
++
++product_tags = Table(
++    "product_tags", Base.metadata,
++    Column("product_id", ForeignKey("products.id", ondelete="CASCADE"), primary_key=True),
++    Column("tag_id", ForeignKey("tags.id", ondelete="CASCADE"), primary_key=True, index=True),
++)
++
++forum_post_tags = Table(
++    "forum_post_tags", Base.metadata,
++    Column("post_id", ForeignKey("forum_posts.id", ondelete="CASCADE"), primary_key=True),
++    Column("tag_id", ForeignKey("tags.id", ondelete="CASCADE"), primary_key=True, index=True),
++)
++
++
++class Tag(Base):
++    __tablename__ = "tags"
++
++    id: Mapped[int] = mapped_column(Integer, primary_key=True)
++    name: Mapped[str] = mapped_column(String(40), unique=True)
+diff --git a/backend/src/routers/forum.py b/backend/src/routers/forum.py
+index 802badb..f302f24 100644
+--- a/backend/src/routers/forum.py
++++ b/backend/src/routers/forum.py
+@@ -10,14 +10,16 @@ from src.schemas.common import ApiResponse, success
+ from src.schemas.forum import CommentPage, CommentRead, CommentWrite, ForumCategory, PostPage, PostRead, PostWrite
+ from src.services.forum_service import ensure_owner, get_post, list_posts, read_comment, read_post
+ from src.services.activity_service import notify
++from src.services.tag_service import resolve_tags
+ 
+ router = APIRouter(prefix="/forum", tags=["Forum"])
+ 
+ 
+ @router.get("/posts", response_model=ApiResponse[PostPage])
+ def posts(db: DatabaseSession, keyword: str | None = Query(None, max_length=120),
+-          category: ForumCategory | None = None, page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
+-    return success(list_posts(db, keyword=keyword, category=category, page=page, page_size=page_size))
++          category: ForumCategory | None = None, tag_id: int | None = Query(None, gt=0),
++          page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
++    return success(list_posts(db, keyword=keyword, category=category, tag_id=tag_id, page=page, page_size=page_size))
+ 
+ 
+ @router.get("/posts/mine", response_model=ApiResponse[PostPage])
+@@ -27,7 +29,9 @@ def my_posts(db: DatabaseSession, user: CurrentUser, page: int = Query(1, ge=1),
+ 
+ @router.post("/posts", response_model=ApiResponse[PostRead], status_code=201)
+ def create_post(payload: PostWrite, db: DatabaseSession, user: CurrentUser):
+-    post = ForumPost(author_id=user.id, **payload.model_dump())
++    values = payload.model_dump()
++    tags = resolve_tags(db, values.pop("tag_ids"))
++    post = ForumPost(author_id=user.id, tags=tags, **values)
+     db.add(post)
+     db.commit()
+     return success(read_post(db, get_post(db, post.id)), code=201, message="帖子发布成功")
+@@ -42,7 +46,10 @@ def post_detail(post_id: int, db: DatabaseSession):
+ def update_post(post_id: int, payload: PostWrite, db: DatabaseSession, user: CurrentUser):
+     post = get_post(db, post_id, lock=True)
+     ensure_owner(post.author_id, user.id)
+-    for key, value in payload.model_dump().items():
++    values = payload.model_dump(exclude={"tag_ids"})
++    if "tag_ids" in payload.model_fields_set:
++        post.tags = resolve_tags(db, payload.tag_ids)
++    for key, value in values.items():
+         setattr(post, key, value)
+     db.commit()
+     return success(read_post(db, post), message="帖子已更新")
+diff --git a/backend/src/routers/products.py b/backend/src/routers/products.py
+index af10c36..6ccb9c9 100644
+--- a/backend/src/routers/products.py
++++ b/backend/src/routers/products.py
+@@ -1,4 +1,5 @@
+ from fastapi import APIRouter, Query, status as http_status
++from typing import Literal
+ 
+ from src.dependencies.auth import CurrentUser, DatabaseSession
+ from src.models.product import ProductStatus, ProductType
+@@ -32,6 +33,8 @@ def get_products(
+     keyword: str | None = Query(default=None, max_length=120),
+     category: str | None = Query(default=None, max_length=50),
+     status: ProductStatus | None = None,
++    campus: Literal["旗山校区", "铜盘校区", "怡山校区"] | None = None,
++    tag_id: int | None = Query(default=None, gt=0),
+     page: int = Query(default=1, ge=1),
+     page_size: int = Query(default=20, ge=1, le=100),
+ ) -> ApiResponse[list[ProductRead]]:
+@@ -41,6 +44,8 @@ def get_products(
+         keyword=keyword,
+         category=category,
+         status=status,
++        campus=campus,
++        tag_id=tag_id,
+         page=page,
+         page_size=page_size,
+     )
+diff --git a/backend/src/routers/tags.py b/backend/src/routers/tags.py
+new file mode 100644
+index 0000000..677b1d2
+--- /dev/null
++++ b/backend/src/routers/tags.py
+@@ -0,0 +1,13 @@
++from fastapi import APIRouter
++
++from src.dependencies.auth import DatabaseSession
++from src.schemas.common import ApiResponse, success
++from src.schemas.tag import TagRead
++from src.services.tag_service import list_tags
++
++router = APIRouter(prefix="/tags", tags=["Tags"])
++
++
++@router.get("", response_model=ApiResponse[list[TagRead]])
++def tags(db: DatabaseSession):
++    return success([TagRead.model_validate(tag) for tag in list_tags(db)])
+diff --git a/backend/src/schemas/forum.py b/backend/src/schemas/forum.py
+index dda8ecb..8c60fa7 100644
+--- a/backend/src/schemas/forum.py
++++ b/backend/src/schemas/forum.py
+@@ -5,11 +5,13 @@ from typing import Literal
+ from pydantic import BaseModel, ConfigDict, Field, field_validator
+ 
+ from src.schemas.user import SellerInfo
++from src.schemas.tag import TagIds, TagRead
+ 
+ ForumCategory = Literal["备考", "新生", "宿舍", "学习", "生活"]
+ 
+ 
+ class PostWrite(BaseModel):
++    tag_ids: TagIds = Field(default_factory=list)
+     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+     title: str = Field(min_length=1, max_length=120)
+     content: str = Field(min_length=1, max_length=10000)
+@@ -30,6 +32,7 @@ class CommentWrite(BaseModel):
+ 
+ 
+ class PostRead(BaseModel):
++    tags: list[TagRead] = Field(default_factory=list)
+     id: int
+     title: str
+     content: str
+diff --git a/backend/src/schemas/product.py b/backend/src/schemas/product.py
+index 58148c1..ee7f927 100644
+--- a/backend/src/schemas/product.py
++++ b/backend/src/schemas/product.py
+@@ -6,6 +6,7 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_valida
+ 
+ from src.models.product import ProductStatus, ProductType
+ from src.schemas.user import SellerInfo
++from src.schemas.tag import TagIds, TagRead
+ 
+ 
+ # ECMAScript WhiteSpace + LineTerminator, matching String.prototype.trim().
+@@ -29,6 +30,7 @@ def normalize_product_title(value: object) -> str:
+ 
+ 
+ class ProductCreate(BaseModel):
++    tag_ids: TagIds = Field(default_factory=list)
+     model_config = ConfigDict(extra="forbid")
+     post_type: ProductType = ProductType.SELLING
+     title: Annotated[str, BeforeValidator(normalize_product_title)] = Field(
+@@ -61,6 +63,7 @@ class ProductCreate(BaseModel):
+ 
+ 
+ class ProductUpdate(BaseModel):
++    tag_ids: TagIds | None = None
+     # Type is immutable after creation; unknown or misspelled fields are rejected.
+     model_config = ConfigDict(extra="forbid")
+     # The default represents omission only. A supplied null runs the validator
+@@ -80,7 +83,7 @@ class ProductUpdate(BaseModel):
+ 
+     @model_validator(mode="after")
+     def reject_null_required_fields(self):
+-        for field in ("price", "category", "image_url", "status"):
++        for field in ("price", "category", "image_url", "status", "tag_ids"):
+             if field in self.model_fields_set and getattr(self, field) is None:
+                 raise ValueError(f"{field} 不能为 null")
+         if self.category is not None:
+@@ -95,6 +98,7 @@ class ProductStatusUpdate(BaseModel):
+ 
+ 
+ class ProductRead(BaseModel):
++    tags: list[TagRead] = Field(default_factory=list)
+     id: int
+     post_type: ProductType = ProductType.SELLING
+     title: str
+diff --git a/backend/src/schemas/tag.py b/backend/src/schemas/tag.py
+new file mode 100644
+index 0000000..88496ca
+--- /dev/null
++++ b/backend/src/schemas/tag.py
+@@ -0,0 +1,22 @@
++from typing import Annotated
++
++from pydantic import BaseModel, ConfigDict, Field, AfterValidator
++
++
++def unique_ids(values: list[int]) -> list[int]:
++    if len(values) != len(set(values)):
++        raise ValueError("请勿重复选择标签")
++    return values
++
++
++TagIds = Annotated[
++    list[Annotated[int, Field(strict=True, gt=0)]],
++    Field(max_length=3),
++    AfterValidator(unique_ids),
++]
++
++
++class TagRead(BaseModel):
++    model_config = ConfigDict(from_attributes=True)
++    id: int
++    name: str
+diff --git a/backend/src/services/forum_service.py b/backend/src/services/forum_service.py
+index 0b0e10e..88cae46 100644
+--- a/backend/src/services/forum_service.py
++++ b/backend/src/services/forum_service.py
+@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session, selectinload
+ 
+ from src.core.exceptions import AppError
+ from src.models.forum import ForumComment, ForumPost
++from src.models.tag import Tag
+ from src.schemas.forum import CommentRead, PostRead
+ from src.schemas.user import SellerInfo
+ from src.services.product_service import _relative_time
+@@ -27,6 +28,7 @@ def read_post(db: Session, post: ForumPost, comment_count: int | None = None) ->
+     if comment_count is None:
+         comment_count = db.scalar(select(func.count()).select_from(ForumComment).where(ForumComment.post_id == post.id))
+     return PostRead(
++        tags=post.tags,
+         id=post.id, title=post.title, content=post.content, summary=" ".join(post.content.split())[:160],
+         category=post.category, tag=post.category, tagType="green" if post.category in {"学习", "备考"} else "blue",
+         image_url=post.image_url, author=SellerInfo(id=post.author.id, name=post.author.username, avatar=post.author.avatar),
+@@ -36,7 +38,7 @@ def read_post(db: Session, post: ForumPost, comment_count: int | None = None) ->
+ 
+ 
+ def list_posts(db: Session, *, page: int, page_size: int, keyword: str | None = None,
+-               category: str | None = None, author_id: int | None = None) -> dict:
++               category: str | None = None, author_id: int | None = None, tag_id: int | None = None) -> dict:
+     filters = []
+     if keyword and keyword.strip():
+         # Escape wildcard characters so a keyword is a literal substring.
+@@ -46,6 +48,8 @@ def list_posts(db: Session, *, page: int, page_size: int, keyword: str | None =
+         filters.append(ForumPost.category == category)
+     if author_id is not None:
+         filters.append(ForumPost.author_id == author_id)
++    if tag_id is not None:
++        filters.append(ForumPost.tags.any(Tag.id == tag_id))
+     total = db.scalar(select(func.count()).select_from(ForumPost).where(*filters))
+     counts = select(ForumComment.post_id, func.count().label("n")).group_by(ForumComment.post_id).subquery()
+     rows = db.execute(select(ForumPost, func.coalesce(counts.c.n, 0))
+diff --git a/backend/src/services/product_service.py b/backend/src/services/product_service.py
+index e8293a5..ee86d99 100644
+--- a/backend/src/services/product_service.py
++++ b/backend/src/services/product_service.py
+@@ -7,6 +7,8 @@ from src.core.exceptions import AppError
+ from src.models.product import Product, ProductStatus, ProductType
+ from src.models.transaction import TransactionRequest, TransactionStatus
+ from src.models.user import User
++from src.models.tag import Tag
++from src.services.tag_service import resolve_tags
+ from src.schemas.product import ProductCreate, ProductRead, ProductUpdate
+ from src.schemas.user import SellerInfo
+ 
+@@ -28,6 +30,7 @@ def _relative_time(created_at: datetime) -> str:
+ 
+ def serialize_product(product: Product) -> ProductRead:
+     return ProductRead(
++        tags=product.tags,
+         id=product.id,
+         post_type=product.post_type,
+         title=product.title,
+@@ -55,6 +58,8 @@ def list_products(
+     keyword: str | None = None,
+     category: str | None = None,
+     status: ProductStatus | None = None,
++    campus: str | None = None,
++    tag_id: int | None = None,
+     page: int = 1,
+     page_size: int = 20,
+ ) -> list[Product]:
+@@ -73,6 +78,10 @@ def list_products(
+         statement = statement.where(Product.category == category)
+     if status:
+         statement = statement.where(Product.status == status)
++    if campus:
++        statement = statement.where(Product.location.contains(campus, autoescape=True))
++    if tag_id is not None:
++        statement = statement.where(Product.tags.any(Tag.id == tag_id))
+ 
+     statement = (
+         statement.order_by(Product.created_at.desc(), Product.id.desc())
+@@ -94,7 +103,9 @@ def get_product(db: Session, product_id: int) -> Product:
+ 
+ 
+ def create_product(db: Session, seller: User, payload: ProductCreate) -> Product:
+-    product = Product(seller_id=seller.id, **payload.model_dump())
++    values = payload.model_dump()
++    tags = resolve_tags(db, values.pop("tag_ids"))
++    product = Product(seller_id=seller.id, tags=tags, **values)
+     db.add(product)
+     db.commit()
+     return get_product(db, product.id)
+@@ -117,7 +128,10 @@ def update_product(
+         raise AppError(422, "出售商品的价格必须大于 0")
+     if payload.status is not None:
+         _ensure_status_editable(db, product, payload.status)
+-    for field, value in payload.model_dump(exclude_unset=True).items():
++    values = payload.model_dump(exclude_unset=True)
++    if "tag_ids" in values:
++        product.tags = resolve_tags(db, values.pop("tag_ids"))
++    for field, value in values.items():
+         setattr(product, field, value)
+     db.commit()
+     return get_product(db, product.id)
+diff --git a/backend/src/services/tag_service.py b/backend/src/services/tag_service.py
+new file mode 100644
+index 0000000..4141504
+--- /dev/null
++++ b/backend/src/services/tag_service.py
+@@ -0,0 +1,38 @@
++from sqlalchemy import select
++from sqlalchemy.orm import Session
++
++from src.core.exceptions import AppError
++from src.models.tag import Tag
++
++
++DEFAULT_TAG_NAMES = (
++    "高等数学", "大学英语", "计算机", "考研", "四六级",
++    "新生入学", "宿舍生活", "毕业季", "运动健身", "数码设备",
++)
++
++
++def seed_tags(engine) -> None:
++    # Stable persisted IDs are shared by products and guides. On-conflict insert
++    # also allows multiple application workers to start against the same DB.
++    if engine.dialect.name == "sqlite":
++        from sqlalchemy.dialects.sqlite import insert
++    elif engine.dialect.name == "postgresql":
++        from sqlalchemy.dialects.postgresql import insert
++    else:
++        raise RuntimeError("Shared tags support SQLite and PostgreSQL")
++    with engine.begin() as connection:
++        for name in DEFAULT_TAG_NAMES:
++            connection.execute(insert(Tag).values(name=name).on_conflict_do_nothing(index_elements=["name"]))
++
++
++def list_tags(db: Session) -> list[Tag]:
++    return list(db.scalars(select(Tag).order_by(Tag.id)).all())
++
++
++def resolve_tags(db: Session, ids: list[int]) -> list[Tag]:
++    if not ids:
++        return []
++    tags = list(db.scalars(select(Tag).where(Tag.id.in_(ids)).order_by(Tag.id)).all())
++    if len(tags) != len(ids):
++        raise AppError(422, "所选标签不存在，请刷新标签列表后重试")
++    return tags
+diff --git a/backend/tests/conftest.py b/backend/tests/conftest.py
+index dbbc035..4a6fbbf 100644
+--- a/backend/tests/conftest.py
++++ b/backend/tests/conftest.py
+@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session, sessionmaker
+ from src.database.base import Base
+ from src.database.session import get_db, configure_sqlite_engine
+ from src.main import app
++from src.services.tag_service import seed_tags
+ 
+ 
+ @pytest.fixture
+@@ -45,6 +46,7 @@ def client(tmp_path) -> Generator[TestClient, None, None]:
+         bind=test_engine, autoflush=False, expire_on_commit=False
+     )
+     Base.metadata.create_all(bind=test_engine)
++    seed_tags(test_engine)
+ 
+     def override_get_db() -> Generator[Session, None, None]:
+         db = testing_session()
+diff --git a/backend/tests/test_shared_tags_campus.py b/backend/tests/test_shared_tags_campus.py
+new file mode 100644
+index 0000000..9748067
+--- /dev/null
++++ b/backend/tests/test_shared_tags_campus.py
+@@ -0,0 +1,193 @@
++"""Sprint 2 contract, authorization, filtering and upgrade acceptance."""
++import pytest
++from sqlalchemy import create_engine, select, text
++from sqlalchemy.orm import Session
++
++from src.database import init_db
++from src.database.base import Base
++from src.database.session import configure_sqlite_engine
++from src.models import Product, User
++from src.models.tag import Tag
++from src.services.tag_service import seed_tags
++from tests.conftest import register_and_login
++
++
++def catalog(client):
++    response = client.get('/api/tags')
++    assert response.status_code == 200
++    return response.json()['data']
++
++
++def product(client, headers, **values):
++    payload = dict(title='Tagged textbook', category='教材', price=10, location='福州大学旗山校区 图书馆')
++    payload.update(values)
++    response = client.post('/api/products', json=payload, headers=headers)
++    assert response.status_code == 201, response.text
++    return response.json()['data']
++
++
++def guide(client, headers, **values):
++    payload = dict(title='Revision guide', content='Useful notes', category='学习')
++    payload.update(values)
++    response = client.post('/api/forum/posts', json=payload, headers=headers)
++    assert response.status_code == 201, response.text
++    return response.json()['data']
++
++
++def test_catalog_stable_and_shared_across_selling_wanted_and_guides(client, auth_header):
++    tags = catalog(client)
++    assert len(tags) == 10 and len({tag['name'] for tag in tags}) == 10
++    assert catalog(client) == tags
++    ids = [tags[0]['id'], tags[2]['id']]
++    for kind in ['SELLING', 'WANTED']:
++        item = product(client, auth_header, post_type=kind, tag_ids=ids)
++        assert [tag['id'] for tag in item['tags']] == ids
++        assert client.get(f"/api/products/{item['id']}").json()['data']['tags'] == item['tags']
++    post = guide(client, auth_header, tag_ids=ids)
++    assert post['tags'] == item['tags']
++    assert post['category'] == post['tag'] == '学习'  # Legacy category contract remains intact.
++    assert client.get(f"/api/forum/posts/{post['id']}").json()['data']['tags'] == post['tags']
++
++
++@pytest.mark.parametrize('ids', [[999999], [1, 1], [1, 2, 3, 4], [0], [-1], ['1'], [True], None, '1'])
++def test_invalid_tags_do_not_create_content(client, auth_header, ids):
++    assert client.post('/api/products', headers=auth_header,
++        json=dict(title='Invalid', category='教材', price=10, tag_ids=ids)).status_code == 422
++    assert client.post('/api/forum/posts', headers=auth_header,
++        json=dict(title='Invalid', content='Notes', category='学习', tag_ids=ids)).status_code == 422
++    assert client.get('/api/products').json()['data'] == []
++    assert client.get('/api/forum/posts').json()['data']['total'] == 0
++
++
++def test_product_tag_edit_clear_omit_and_invalid_update_atomicity(client, auth_header):
++    ids = [tag['id'] for tag in catalog(client)[:3]]
++    item = product(client, auth_header, tag_ids=ids[:1])
++    url = f"/api/products/{item['id']}"
++    assert client.put(url, headers=auth_header, json={'tag_ids': ids}).status_code == 200
++    assert client.put(url, headers=auth_header, json={'price': 20}).json()['data']['tags'] == catalog(client)[:3]
++    for invalid in [[999999], None, [ids[0], ids[0]]]:
++        assert client.put(url, headers=auth_header, json={'price': 77, 'tag_ids': invalid}).status_code == 422
++        saved = client.get(url).json()['data']
++        assert saved['price'] == 20 and len(saved['tags']) == 3
++    assert client.put(url, headers=auth_header, json={'tag_ids': []}).json()['data']['tags'] == []
++
++
++def test_guide_tag_edit_clear_and_legacy_client_preserves_tags(client, auth_header):
++    ids = [tag['id'] for tag in catalog(client)[:2]]
++    post = guide(client, auth_header, tag_ids=ids)
++    url = f"/api/forum/posts/{post['id']}"
++    payload = dict(title='Updated guide', content='Updated notes', category='备考')
++    assert len(client.put(url, headers=auth_header, json=payload).json()['data']['tags']) == 2
++    assert client.put(url, headers=auth_header, json={**payload, 'title': 'Must not save', 'tag_ids': [999999]}).status_code == 422
++    assert client.get(url).json()['data']['title'] == 'Updated guide'
++    assert client.put(url, headers=auth_header, json={**payload, 'tag_ids': ids[:1]}).json()['data']['tags'] == catalog(client)[:1]
++    assert client.put(url, headers=auth_header, json={**payload, 'tag_ids': []}).json()['data']['tags'] == []
++
++
++def test_tags_remain_owner_only_and_login_required(client, auth_header):
++    id_ = catalog(client)[0]['id']
++    item = product(client, auth_header, tag_ids=[id_])
++    post = guide(client, auth_header, tag_ids=[id_])
++    other = {'Authorization': 'Bearer ' + register_and_login(client, 'reader', 'reader@example.com')}
++    for url, payload in [(f"/api/products/{item['id']}", {'tag_ids': []}),
++        (f"/api/forum/posts/{post['id']}", dict(title='Other', content='Other', category='学习', tag_ids=[]))]:
++        assert client.put(url, json=payload).status_code == 401
++        assert client.put(url, json=payload, headers=other).status_code == 403
++        assert len(client.get(url).json()['data']['tags']) == 1
++
++
++def test_untagged_legacy_payloads_and_deletion_keep_catalog(client, auth_header):
++    assert product(client, auth_header)['tags'] == []
++    assert guide(client, auth_header)['tags'] == []
++    before = catalog(client)
++    ids = [before[0]['id']]
++    item = product(client, auth_header, tag_ids=ids)
++    post = guide(client, auth_header, tag_ids=ids)
++    assert client.delete(f"/api/products/{item['id']}", headers=auth_header).status_code == 200
++    assert client.delete(f"/api/forum/posts/{post['id']}", headers=auth_header).status_code == 200
++    assert catalog(client) == before
++    assert client.get('/api/products', params={'tag_id': ids[0]}).json()['data'] == []
++    assert client.get('/api/forum/posts', params={'tag_id': ids[0]}).json()['data']['total'] == 0
++
++
++def test_campus_type_category_keyword_and_tag_filters_combine(client, auth_header):
++    tag = catalog(client)[0]['id']
++    target = product(client, auth_header, post_type='WANTED', tag_ids=[tag], title='Math target')
++    product(client, auth_header, post_type='WANTED', tag_ids=[tag], title='Math other', location='福州大学铜盘校区 图书馆')
++    product(client, auth_header, post_type='SELLING', tag_ids=[tag], title='Math sale')
++    product(client, auth_header, post_type='WANTED', title='Math untagged')
++    product(client, auth_header, post_type='WANTED', tag_ids=[tag], title='Math laptop', category='数码')
++    query = dict(campus='旗山校区', post_type='WANTED', category='教材', keyword='Math', tag_id=tag, page_size=1)
++    assert [item['id'] for item in client.get('/api/products', params=query).json()['data']] == [target['id']]
++    assert client.get('/api/products', params={**query, 'page': 2}).json()['data'] == []
++    assert client.get('/api/products', params={**query, 'campus': '怡山校区'}).json()['data'] == []
++
++
++def test_guide_tag_filter_total_and_pagination(client, auth_header):
++    tag = catalog(client)[0]['id']
++    ids = [guide(client, auth_header, tag_ids=[tag], title=f'Math {i}')['id'] for i in range(3)]
++    guide(client, auth_header, title='Math untagged')
++    params = dict(tag_id=tag, category='学习', keyword='Math', page_size=2)
++    first = client.get('/api/forum/posts', params=params).json()['data']
++    second = client.get('/api/forum/posts', params={**params, 'page': 2}).json()['data']
++    assert first['total'] == second['total'] == 3
++    assert [p['id'] for p in first['items'] + second['items']] == list(reversed(ids))
++
++
++@pytest.mark.parametrize('campus', ['旗山校区', '铜盘校区', '怡山校区'])
++def test_campus_filter_preserves_old_locations_without_guessing(client, auth_header, campus):
++    target = product(client, auth_header, location=f'福州大学{campus} 生活区')
++    old = product(client, auth_header, location='图书馆')
++    assert [p['id'] for p in client.get('/api/products', params={'campus': campus}).json()['data']] == [target['id']]
++    assert old['id'] in [p['id'] for p in client.get('/api/products').json()['data']]
++
++
++@pytest.mark.parametrize('params', [{'campus': 'Unknown'}, {'tag_id': 0}, {'tag_id': -1}, {'tag_id': 'bad'}])
++def test_invalid_filter_parameters(client, params):
++    assert client.get('/api/products', params=params).status_code == 422
++
++
++def test_unknown_tag_filter_returns_empty(client):
++    assert client.get('/api/products?tag_id=999999').json()['data'] == []
++    assert client.get('/api/forum/posts?tag_id=999999').json()['data']['total'] == 0
++
++
++def test_additive_upgrade_and_restart_preserve_existing_content(tmp_path, monkeypatch):
++    path = tmp_path / 'legacy.db'
++    engine = create_engine(f'sqlite:///{path}')
++    configure_sqlite_engine(engine)
++    Base.metadata.create_all(engine)
++    with Session(engine) as db:
++        user = User(username='legacy', email='legacy@example.com', password_hash='unchanged-hash')
++        db.add(user); db.flush()
++        db.add(Product(seller_id=user.id, title='Old book', price=10, category='教材', location='Original location'))
++        db.commit()
++    with engine.begin() as conn:
++        conn.execute(text('DROP TABLE product_tags'))
++        conn.execute(text('DROP TABLE forum_post_tags'))
++        conn.execute(text('DROP TABLE tags'))
++    monkeypatch.setattr(init_db, 'engine', engine)
++    init_db.create_tables()
++    with Session(engine) as db:
++        item = db.scalar(select(Product))
++        assert item.title == 'Old book' and item.location == 'Original location' and item.tags == []
++        assert db.scalar(select(User)).password_hash == 'unchanged-hash'
++        tags = [(t.id, t.name) for t in db.scalars(select(Tag).order_by(Tag.id))]
++        item.tags = [db.get(Tag, tags[0][0])]
++        db.commit()
++    engine.dispose()
++    init_db.create_tables()
++    seed_tags(engine)
++    with Session(engine) as db:
++        assert [(t.id, t.name) for t in db.scalars(select(Tag).order_by(Tag.id))] == tags
++        assert [t.name for t in db.scalar(select(Product)).tags] == [tags[0][1]]
++    from tools.db_admin import snapshot, ensure_empty
++    with engine.connect() as connection:
++        fingerprints = snapshot(connection)
++        assert fingerprints['tags']['rows'] == 10
++        assert fingerprints['product_tags']['rows'] == 1
++        assert fingerprints['forum_post_tags']['rows'] == 0
++        assert snapshot(connection) == fingerprints
++        with pytest.raises(RuntimeError, match='contains data'):
++            ensure_empty(connection)
++    engine.dispose()
+diff --git a/backend/tools/db_admin.py b/backend/tools/db_admin.py
+index e346e82..359879c 100644
+--- a/backend/tools/db_admin.py
++++ b/backend/tools/db_admin.py
+@@ -46,7 +46,7 @@ def table_rows(connection, table, *, include_post_type=None):
+     columns = [c for c in table.columns if not (
+         table.name == 'products' and c.name == 'post_type' and
+         (include_post_type is False or c.name not in available))]
+-    return connection.execute(select(*columns).order_by(table.c.id)).mappings().all()
++    return connection.execute(select(*columns).order_by(*table.primary_key.columns)).mappings().all()
+ 
+ 
+ def snapshot(connection, *, missing_as_empty=False, include_post_type=None):
+@@ -68,7 +68,7 @@ def ensure_empty(connection):
+         raise RuntimeError('Destination contains unrelated tables; refusing to change it')
+     for name in names:
+         table = Base.metadata.tables[name]
+-        if connection.execute(select(table.c.id).limit(1)).first():
++        if connection.execute(select(*table.primary_key.columns).limit(1)).first():
+             raise RuntimeError('Destination database contains data; refusing to overwrite it')
+ 
+ 
+@@ -99,11 +99,12 @@ def sqlite_migrate(source, backup_root):
+                      for key, value in row.items()}
+                     for row in table_rows(source_connection, table)] if table.name in source_tables else []
+             if rows: destination.execute(table.insert(), rows)
+-            quoted = destination.dialect.identifier_preparer.quote(table.name)
+-            destination.execute(text(
+-                f"SELECT setval(pg_get_serial_sequence(:table, 'id'), "
+-                f"COALESCE((SELECT MAX(id) FROM {quoted}), 1), EXISTS(SELECT 1 FROM {quoted}))"
+-            ), {'table': table.name})
++            if 'id' in table.c:
++                quoted = destination.dialect.identifier_preparer.quote(table.name)
++                destination.execute(text(
++                    f"SELECT setval(pg_get_serial_sequence(:table, 'id'), "
++                    f"COALESCE((SELECT MAX(id) FROM {quoted}), 1), EXISTS(SELECT 1 FROM {quoted}))"
++                ), {'table': table.name})
+         if snapshot(destination, include_post_type=include_type) != before:
+             raise RuntimeError('Migrated data verification failed; destination transaction rolled back')
+     copied.dispose(); target.dispose()
+diff --git a/docs/BETA_SPRINT2_TAGS.md b/docs/BETA_SPRINT2_TAGS.md
+new file mode 100644
+index 0000000..a96e230
+--- /dev/null
++++ b/docs/BETA_SPRINT2_TAGS.md
+@@ -0,0 +1,71 @@
++# Beta Sprint 2 — Shared Tags, Campus Filtering and Search
++
++## Scope and requirement mapping
++
++- B03 / classroom SRS FR-GR-01: shared persisted tags for products and campus guides/forum posts.
++- B06: the user's search-spacing and missing campus-switch feedback.
++- B07: focused technical acceptance and regression evidence.
++
++The classroom SRS and the Beta preparation plan define this increment. The older Assignment 3 SRS describes an earlier implementation baseline and must not be treated as evidence that all current features already existed.
++
++## Shared-tag contract
++
++`GET /api/tags` returns the maintained catalog as `{id, name}` records. The catalog is readable without login. The initial ten names are 高等数学, 大学英语, 计算机, 考研, 四六级, 新生入学, 宿舍生活, 毕业季, 运动健身 and 数码设备.
++
++Product and guide writes accept `tag_ids: number[]`. Select zero to three distinct positive integer IDs from the catalog. Unknown, duplicate, null, boolean/string or over-limit input is rejected with HTTP 422. Tags are optional and separate from existing category fields.
++
++Responses expose `tags: [{id, name}]` in stable ID order. Selling and wanted products use `product_tags`; guides/forum posts use `forum_post_tags`. Both reference the same `tags` table. These association tables use composite primary keys and cascading foreign keys. Existing category/tag display aliases remain compatible.
++
++- Creation without `tag_ids` produces an untagged record.
++- Updating a product without `tag_ids` preserves its existing tags.
++- Updating a guide with a legacy full payload that omits `tag_ids` also preserves its existing tags.
++- Explicit `tag_ids: []` clears associations.
++- Only the content owner can modify tags. Contact privacy and selling/wanted status rules remain unchanged.
++- Invalid tag resolution occurs before other changes are persisted.
++
++Product and forum lists accept `tag_id` as a positive integer. It composes with existing filters. Unknown IDs yield empty results. Forum totals and pagination use the same filter as their items.
++
++## Campus browsing contract
++
++`GET /api/products?campus=旗山校区` filters stored location text. Supported values match existing publication controls: 旗山校区, 铜盘校区 and 怡山校区. Omitting `campus` means All Campuses. Unknown values return HTTP 422.
++
++No location rewrite or guessed campus assignment occurs. An older record such as “图书馆” remains visible under All Campuses and does not appear in a specific-campus result. Campus, selling/wanted type, keyword, category and tag filters compose. Filter changes reset pagination; query parameters retain state on refresh and return from a market detail. A market publication entry passes its chosen campus as a new-form default.
++
++This is a bounded market-browsing improvement. It does not claim university identity integration or completeness of every campus-related SRS requirement.
++
++## Search behavior
++
++The home search uses a compact panel instead of a full-height blank layer. It retains real product/guide previews, full-result navigation, clear and cancel controls. Up to eight recent keywords are stored locally from actual search activity; new browsers start with empty history. History can be cleared. Input focus, Escape, Tab traversal and return focus are handled by the panel.
++
++## Upgrade and compatibility
++
++Startup adds three new tables through existing metadata initialization and idempotently inserts the maintained vocabulary. Existing accounts, products, forum posts, transactions and uploads are preserved. No existing business columns are changed for tags or campus browsing. Back up `backend/data` and retain the previous release before upgrading an existing local installation.
++
++Backup/migration fingerprints now order rows by their actual primary keys, including composite keys. PostgreSQL sequence updates are limited to tables with an `id` column. These code paths are adapted, but PostgreSQL-specific integration acceptance was not run in this increment.
++
++## Boundaries
++
++Guide-to-resource association (B04), product/guide reporting (B05), final target-user research and public-release acceptance remain later work. Technical automation is not a human usability study.
++
++## Local operation
++
++For the packaged delivery, extract the entire ZIP into a new folder. Install Node.js 24+ and Python 3.11+ before first use. Double-click `START_BETA_SPRINT2.bat`. Initial backend setup requires network access. Open `http://127.0.0.1:8080/` after startup and register a local account.
++
++The launcher serves the packaged compiled site together with the backend. It does not require an additional frontend build. Existing legacy frontend-only preview launchers do not provide this full-stack acceptance environment.
++
++For source development:
++
++```text
++npm ci --no-audit --no-fund
++npm run setup:backend
++npm start
++```
++
++For focused browser acceptance after dependency setup:
++
++```text
++node node_modules/vite/bin/vite.js build --outDir .cache/sprint2-site
++node scripts/test_sprint2_e2e.js
++```
++
++The acceptance script starts and stops its own isolated SQLite service. Its accounts, database and uploads are stored under a unique `.cache/sprint2-e2e-*` directory rather than the user's application data.
+diff --git a/docs/beta/REMAINING_WORK.md b/docs/beta/REMAINING_WORK.md
+index 7caeb3b..21f3cfc 100644
+--- a/docs/beta/REMAINING_WORK.md
++++ b/docs/beta/REMAINING_WORK.md
+@@ -1,6 +1,6 @@
+ # Remaining Beta work
+ 
+-Status recorded on 4 December 2026. GitHub Issues #1–#3 are completed with actual commit and technical evidence links. See [the issue index](ISSUES.md) and [consolidated test report](sprint1-proof/TEST_REPORT_EN.md).
++Updated on 5 December 2026 for the `beta-sprint2` candidate. Issues #1–#3 remain completed. Sprint 2 implementation is locally verified on its feature branch; merge/public deployment are separate steps. See [Sprint 2 records](sprint2/ISSUES_EN.md).
+ 
+ ## Before closing the first sprint
+ 
+@@ -9,15 +9,15 @@ Status recorded on 4 December 2026. GitHub Issues #1–#3 are completed with act
+ | My Posts navigation | [Completed: Issue #3](https://github.com/RederChen/fubangbang-beta/issues/3) | Explicit Forum/Profile return, safe fallback and Forum highlight; twelve targeted browser cases passed, including empty/populated refresh, history, owner actions and pagination. |
+ | Member contribution attribution | Team responsibility mapping supplied | [Chen Jiayuan / Chen Haoyang / Chen Junjie](TEAM_CONTRIBUTIONS.md); actual chat handoffs can supplement the supplied mapping. |
+ | GitHub Issue records | Initial records completed: [#1](https://github.com/RederChen/fubangbang-beta/issues/1), [#2](https://github.com/RederChen/fubangbang-beta/issues/2), [#3](https://github.com/RederChen/fubangbang-beta/issues/3) | All three link their actual code, technical evidence and team responsibilities. |
+-| Four-person internal trial | Not established by the automated checks | Record actual participants, task outcomes and feedback. Previously discussed illustrative feedback is not actual evidence and is not included here. |
+-| Team discussion photo and work hours | Pending team evidence | Use real photos, actual attendance, decisions and work hours. |
+-| English first-sprint blog | Pending final writing | Link this repository, actual commits, completed issue records, reports and real team evidence. |
++| Internal peer review | Team-reported review and feedback supplied | Preserve structured participant/task records for later user-research reporting; automation does not replace them. |
++| Team discussion photo and work hours | Sprint 1 hours confirmed by members; photos supplied separately by the team | Insert the actual meeting photos into the blog; do not infer Sprint 2 hours from Sprint 1 records. |
++| English first-sprint blog | Source prepared with team-supplied running screenshots | Publication/submission remains a team action. |
+ 
+ ## Next-sprint candidates and requirement review
+ 
+-- Search interface: improve search-layer height, spacing, empty state and visual consistency; verify functionality and mobile layout after changes.
+-- Campus selection: clarify whether the SRS requires browsing/filtering by campus. Publishing already supports a transaction-campus choice. A browsing switch needs consistent filtering behavior, not only a changed label.
+-- FR-GR-01: common persisted tags for guides and second-hand posts.
++- Search layout/history: implemented and locally verified in Sprint 2; retain keyboard/mobile regression.
++- Campus browsing: implemented and locally verified for All Campuses and the three existing publication campuses; legacy ambiguous locations remain available under All Campuses.
++- FR-GR-01 / B03: shared persisted catalog, content associations and selection/display/filter controls implemented and locally verified in Sprint 2.
+ - FR-GR-02/03: shared-tag association and related-resource discovery.
+ - FR-RP requirements: reporting item and guide posts, reason submission and initial report status.
+ - Optional school/profile field mapping and other classroom SRS wording still need team review.
+@@ -26,3 +26,5 @@ Status recorded on 4 December 2026. GitHub Issues #1–#3 are completed with act
+ ## Completed technical work
+ 
+ Wanted publishing/discovery/contact/owner management, no-image layout correction and local technical validation are implemented. Detailed evidence is in the linked reports. New screenshots supersede the old default-brand preview for illustrating the current interface.
++
++Sprint 2 adds shared tags, functional campus filtering and the compact search panel. B02 and B03 are accepted at the local technical level, giving 2/8 fully accepted Beta packages under the existing counting rule. B01, B06, B07 and B08 remain partial; B04 and B05 remain pending. This package balance does not establish public release or completed human user research.
+diff --git a/scripts/test_sprint2_e2e.js b/scripts/test_sprint2_e2e.js
+new file mode 100644
+index 0000000..0c71a0c
+--- /dev/null
++++ b/scripts/test_sprint2_e2e.js
+@@ -0,0 +1,257 @@
++// Technical browser acceptance on an isolated local database, not a human trial.
++import assert from 'node:assert/strict';
++import path from 'node:path';
++import { mkdir, writeFile } from 'node:fs/promises';
++import { createWriteStream } from 'node:fs';
++import { createServer } from 'node:net';
++import { spawn } from 'node:child_process';
++import { randomUUID } from 'node:crypto';
++import puppeteer from 'puppeteer-core';
++import { root, backend, python, stop, waitFor } from './local_runtime.js';
++
++const run = Date.now().toString();
++const isolated = path.join(root, '.cache', `sprint2-e2e-${run}`);
++const output = path.resolve(process.env.SPRINT2_TEST_OUTPUT || 'docs/beta/sprint2');
++const site = path.resolve(process.env.SPRINT2_TEST_SITE || '.cache/sprint2-site');
++await mkdir(path.join(output, 'images'), { recursive: true });
++await mkdir(path.join(output, 'evidence'), { recursive: true });
++await mkdir(isolated, { recursive: true });
++const port = await new Promise((resolve, reject) => {
++  const server = createServer(); server.once('error', reject);
++  server.listen(0, '127.0.0.1', () => { const address = server.address(); server.close(() => resolve(address.port)); });
++});
++const base = `http://127.0.0.1:${port}`;
++const environment = {
++  ...process.env, CAMPUSLINK_APP_ENV: 'test', CAMPUSLINK_DEBUG: 'false',
++  CAMPUSLINK_DATABASE_URL: `sqlite:///${path.join(isolated, 'acceptance.db').replaceAll('\\', '/')}`,
++  CAMPUSLINK_AUTO_CREATE_TABLES: 'true', CAMPUSLINK_SEED_DEMO_DATA: 'false',
++  CAMPUSLINK_JWT_SECRET_KEY: `isolated-test-${randomUUID()}-${randomUUID()}`,
++  CAMPUSLINK_UPLOAD_STORAGE: 'local', CAMPUSLINK_UPLOAD_DIR: path.join(isolated, 'uploads'),
++  CAMPUSLINK_FRONTEND_DIST: site,
++};
++let service, browser, page, restarts = 0;
++const serviceLog = createWriteStream(path.join(output, 'evidence/service.txt'));
++const records = [], runtimeErrors = [];
++async function start() {
++  service = spawn(python, ['-m', 'uvicorn', 'src.main:app', '--host', '127.0.0.1', '--port', String(port)], {
++    cwd: backend, env: environment, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
++  });
++  service.stdout.pipe(serviceLog, { end: false }); service.stderr.pipe(serviceLog, { end: false });
++  await waitFor(base + '/api/health', service);
++}
++async function restart() { await stop(service); restarts++; await start(); }
++async function api(route, method = 'GET', data, token) {
++  const response = await fetch(base + '/api' + route, { method,
++    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
++    ...(data !== undefined ? { body: JSON.stringify(data) } : {}),
++  });
++  const body = await response.json();
++  assert(response.ok, `${method} ${route}: ${JSON.stringify(body)}`);
++  return body.data;
++}
++async function go(route) { await page.goto(base + route, { waitUntil: 'networkidle0' }); }
++async function fill(selector, value) {
++  await page.waitForSelector(selector, { visible: true });
++  await page.$eval(selector, el => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
++  await page.type(selector, value);
++}
++async function click(selector, text) {
++  await page.waitForFunction((s, t) => [...document.querySelectorAll(s)].some(el => el.textContent.trim() === t && !el.disabled), {}, selector, text);
++  for (const el of await page.$$(selector)) if (await el.evaluate((e, value) => e.textContent.trim() === value, text)) { await el.click(); return; }
++  throw new Error(`Missing ${selector}: ${text}`);
++}
++async function text(value) { await page.waitForFunction(t => document.body.textContent.includes(t), {}, value); }
++async function record(id, steps, expected, actual) {
++  const image = `${id.toLowerCase()}.png`;
++  await page.screenshot({ path: path.join(output, 'images', image), fullPage: true });
++  records.push({ id, result: 'PASS', steps, expected, actual, screenshot: `images/${image}`, url: new URL(page.url()).pathname + new URL(page.url()).search });
++  console.log(`PASS ${id}: ${actual}`);
++}
++async function waitCards(titles) {
++  await page.waitForFunction(expected => {
++    const actual = [...document.querySelectorAll('.product-card .product-title')].map(el => el.textContent.trim()).sort();
++    return JSON.stringify(actual) === JSON.stringify([...expected].sort());
++  }, {}, titles);
++}
++async function login(username, password) {
++  await go('/login'); await fill('#login-account', username); await fill('#login-password', password);
++  await page.click('.login-form button[type=submit]');
++  await page.waitForFunction(() => location.pathname !== '/login');
++}
++
++let failure;
++try {
++  await start();
++  const username = `s2_${run}`, password = 'Sprint2Test123!';
++  await api('/auth/register', 'POST', { username, password, email: `${username}@example.com` });
++  const owner = (await api('/auth/login', 'POST', { username, password })).token;
++  const otherName = `reader_${run}`;
++  await api('/auth/register', 'POST', { username: otherName, password, email: `${otherName}@example.com` });
++  const other = (await api('/auth/login', 'POST', { username: otherName, password })).token;
++  const tags = await api('/tags');
++  const math = tags.find(t => t.name === '高等数学'), english = tags.find(t => t.name === '大学英语');
++  assert(math && english && tags.length === 10);
++  browser = await puppeteer.launch({ executablePath: process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
++    headless: true, userDataDir: path.join(isolated, 'edge'), args: ['--no-first-run', '--edge-skip-compat-layer-relaunch'] });
++  page = await browser.newPage(); await page.setViewport({ width: 440, height: 956, deviceScaleFactor: 1 });
++  page.setDefaultTimeout(15000); page.on('pageerror', e => runtimeErrors.push(e.message));
++  await login(username, password);
++
++  await go('/publish?post_type=WANTED');
++  await fill('[aria-label="商品名称"]', '高数教材求购'); await fill('[aria-label="求购预算"]', '30');
++  await click('.chip-btn', '教材');
++  await click('.picker-options button', '高等数学'); await click('.picker-options button', '大学英语'); await click('.picker-options button', '计算机');
++  assert.equal(await page.$$eval('.picker-options button[aria-pressed="true"]', els => els.length), 3);
++  assert.equal(await page.$$eval('.picker-options button:disabled', els => els.length), 7);
++  await record('S2-01', 'Open wanted publication and select three shared tags.', 'Three choices are selected; additional choices are disabled.', 'The picker loaded ten persisted tags and enforced the three-tag limit.');
++  await click('.picker-options button', '计算机');
++  await click('.footer-submit-btn', '立即发布');
++  await page.waitForFunction(() => /^\/product\/\d+$/.test(location.pathname));
++  const wantedId = Number(new URL(page.url()).pathname.split('/').pop());
++  await text('高数教材求购'); await page.waitForSelector('.shared-tags');
++  assert.deepEqual((await api(`/products/${wantedId}`)).tags.map(t => t.id), [math.id, english.id]);
++  assert.equal(await page.$('.hero-image-box'), null);
++  await record('S2-02', 'Publish an unpictured wanted post with two tags.', 'Save tags and show a compact detail without a hero.', 'The new wanted post saved both shared tags and retained the no-image layout.');
++  await page.reload({ waitUntil: 'networkidle0' }); await text('高等数学'); await text('大学英语');
++  await record('S2-03', 'Refresh the tagged wanted detail.', 'Both saved labels remain visible.', 'Tags survived detail refresh and were retrieved from the API.');
++
++  await go(`/product/${wantedId}/edit`); await page.waitForSelector('.picker-options button');
++  assert.equal(await page.$$eval('.picker-options button[aria-pressed="true"]', els => els.length), 2);
++  await click('.picker-options button', '大学英语'); await click('.picker-options button', '考研');
++  await click('.footer-submit-btn', '保存修改'); await page.waitForFunction(() => /^\/product\/\d+$/.test(location.pathname));
++  await text('考研'); assert(!(await api(`/products/${wantedId}`)).tags.some(t => t.id === english.id));
++  await record('S2-04', 'Edit wanted tags, remove English and add postgraduate study.', 'Removed tag disappears; replacement persists.', 'The saved detail and API returned the edited tag set.');
++  await go(`/product/${wantedId}/edit`); await click('.picker-bottom button', '清空标签');
++  await click('.footer-submit-btn', '保存修改'); await page.waitForFunction(() => /^\/product\/\d+$/.test(location.pathname));
++  assert.deepEqual((await api(`/products/${wantedId}`)).tags, []);
++  await record('S2-05', 'Clear every tag and save the wanted post.', 'An empty tag selection is valid and durable.', 'All tag associations were cleared without deleting the post.');
++
++  await go('/publish?campus=' + encodeURIComponent('铜盘校区'));
++  await fill('[aria-label="商品名称"]', '高数教材出售'); await fill('[aria-label="出售价格"]', '15');
++  await click('.chip-btn', '教材'); await click('.picker-options button', '高等数学');
++  await (await page.$('input[type="file"]')).uploadFile(path.join(root, 'public/assets/images/goods_math_book.png'));
++  await page.waitForFunction(() => document.querySelector('.photo-img')?.getAttribute('src')?.startsWith('/api/uploads/'));
++  await click('.footer-submit-btn', '立即发布'); await page.waitForFunction(() => /^\/product\/\d+$/.test(location.pathname));
++  const sellingId = Number(new URL(page.url()).pathname.split('/').pop());
++  assert((await api(`/products/${sellingId}`)).location.includes('铜盘校区'));
++  await page.waitForSelector('.hero-image-box img'); await text('高等数学');
++  await record('S2-06', 'Publish a selling post with a cover, tag and Tongpan campus.', 'The selling flow retains its image and saves the same tag vocabulary.', 'A selling post saved its uploaded cover, shared math tag and Tongpan location.');
++
++  await go('/forum/new'); await fill('[aria-label="帖子标题"]', '高数复习经验'); await fill('[aria-label="帖子正文"]', '先整理错题，再按章节复习。');
++  await click('.picker-options button', '高等数学'); await click('button', '存草稿'); await text('草稿已保存');
++  await page.reload({ waitUntil: 'networkidle0' }); await text('已恢复本机草稿');
++  await page.waitForFunction(() => document.querySelectorAll('.picker-options button[aria-pressed="true"]').length === 1);
++  await record('S2-07', 'Choose a guide tag, save a browser draft and refresh.', 'The draft restores its text and tag selection.', 'The guide draft restored the shared math tag after refresh.');
++  await click('button', '发布帖子'); await page.waitForFunction(() => /^\/forum\/\d+$/.test(location.pathname));
++  const guideId = Number(new URL(page.url()).pathname.split('/').pop());
++  assert.deepEqual((await api(`/forum/posts/${guideId}`)).tags.map(t => t.id), [math.id]);
++  await text('高等数学');
++  await record('S2-08', 'Publish the restored guide draft.', 'Guide and selling post share the same persisted math tag ID.', 'The guide saved the same tag ID used by the selling post.');
++  await go(`/forum/${guideId}/edit`); await click('.picker-bottom button', '清空标签'); await click('.picker-options button', '大学英语');
++  await click('button', '保存修改'); await page.waitForFunction(() => /^\/forum\/\d+$/.test(location.pathname));
++  await text('大学英语');
++  await record('S2-09', 'Replace a guide tag and save.', 'Guide tag editing persists the replacement.', 'The guide detail showed English and no longer retained the math association.');
++
++  const campusItems = [];
++  for (const campus of ['旗山校区', '铜盘校区', '怡山校区']) {
++    campusItems.push(await api('/products', 'POST', { title: `校区验收${campus}`, category: '教材', price: 25,
++      post_type: 'WANTED', location: `福州大学${campus} 图书馆`, tag_ids: [math.id] }, owner));
++  }
++  const old = await api('/products', 'POST', { title: '旧版无标签信息', category: '教材', price: 8, location: '图书馆' }, owner);
++  await go('/idle');
++  for (const campus of ['旗山校区', '铜盘校区', '怡山校区']) {
++    await page.select('[aria-label="校区筛选"]', campus);
++    await page.waitForFunction(c => document.querySelector('.result-count') && !document.body.textContent.includes('正在加载') && [...document.querySelectorAll('.product-title')].some(el => el.textContent.includes(c)), {}, campus);
++    const titles = await page.$$eval('.product-title', els => els.map(el => el.textContent.trim()));
++    for (const item of campusItems) assert.equal(titles.includes(item.title), item.location.includes(campus));
++    assert(!titles.includes(old.title));
++  }
++  await record('S2-10', 'Switch the market through Qishan, Tongpan and Yishan.', 'Each campus shows matching posts and excludes the other campus fixtures.', 'All three campus choices changed the actual results; unknown-location legacy content was not assigned a guessed campus.');
++  await page.select('[aria-label="校区筛选"]', ''); await page.waitForFunction(() => [...document.querySelectorAll('.product-title')].some(el => el.textContent.includes('旧版无标签信息')));
++  await record('S2-11', 'Switch back to All Campuses.', 'Legacy content without an explicit campus remains available.', 'The original untagged, unspecified-campus record remained visible under All Campuses.');
++
++  await page.select('[aria-label="校区筛选"]', '旗山校区'); await click('.post-type-tabs button', '求购');
++  await click('.cat-tab-pill', '教材'); await page.select('[aria-label="按共享标签筛选"]', String(math.id));
++  await fill('[aria-label="搜索闲置"]', '校区验收'); await page.click('.market-search button');
++  await waitCards([campusItems[0].title]); const filteredUrl = new URL(page.url()).pathname + new URL(page.url()).search;
++  await record('S2-12', 'Combine campus, wanted type, category, keyword and shared tag.', 'Only the fixture satisfying all five filters is listed.', 'The combined filter returned exactly the Qishan wanted textbook fixture.');
++  await page.reload({ waitUntil: 'networkidle0' }); await waitCards([campusItems[0].title]);
++  assert.equal(await page.$eval('[aria-label="校区筛选"]', el => el.value), '旗山校区');
++  await page.click('.product-card'); await page.waitForSelector('.item-title'); await page.click('[aria-label="返回"]');
++  await waitCards([campusItems[0].title]); assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, filteredUrl);
++  await record('S2-13', 'Refresh filtered results, open a detail and use its return button.', 'The URL and all selected filters survive refresh and return.', 'Returning from detail restored the exact filtered market URL and result.');
++  await page.select('[aria-label="校区筛选"]', '怡山校区');
++  await fill('[aria-label="搜索闲置"]', '不存在的资源'); await page.click('.market-search button'); await text('当前筛选下暂无');
++  await click('.reset-btn', '清除筛选，查看全部信息');
++  await page.waitForFunction(() => location.pathname === '/idle' && !location.search); await page.waitForSelector('.product-card');
++  await record('S2-14', 'Search for an absent result and clear filters.', 'A useful empty state resets all filters.', 'The empty-state action restored the unfiltered market list.');
++
++  await go('/forum'); await page.select('[aria-label="按共享标签筛选"]', String(english.id));
++  await page.waitForSelector('.forum-post-card'); await text('高数复习经验');
++  assert.equal(new URL(page.url()).searchParams.get('tag_id'), String(english.id));
++  await page.select('[aria-label="按共享标签筛选"]', String(math.id)); await text('没有找到帖子');
++  await record('S2-15', 'Filter the forum by English, then by Math after editing the guide.', 'Filtering follows the current saved associations.', 'The guide appeared under its replacement English tag and disappeared from the old Math filter.');
++
++  await go('/'); await page.click('.search-bar'); await page.waitForSelector('[role="dialog"][aria-label="搜索校园内容"]');
++  await text('搜索后会在这里保留最近记录');
++  const box = await page.$eval('.search-modal-content', el => ({ height: el.getBoundingClientRect().height, width: el.getBoundingClientRect().width }));
++  assert(box.height < 500 && box.width <= 440);
++  assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), '搜索校园内容');
++  await record('S2-16', 'Open search with no prior local history.', 'A compact panel focuses the input and does not fabricate search history.', `Search opened as a ${Math.round(box.height)}-pixel-high panel with an empty real-history state.`);
++  await fill('[aria-label="搜索校园内容"]', '高数'); await page.waitForSelector('.search-result-item'); await text('高数复习经验');
++  await record('S2-17', 'Search for a keyword shared by products and a guide.', 'The preview retrieves real product and guide results.', 'The compact preview showed the matching wanted/selling content and guide.');
++  await click('.search-result-actions button', '查看闲置与求购结果');
++  await page.waitForFunction(() => location.pathname === '/idle' && new URLSearchParams(location.search).get('keyword') === '高数');
++  await page.waitForSelector('.product-card');
++  assert.equal(new URL(page.url()).searchParams.get('keyword'), '高数');
++  await go('/'); await page.click('.search-bar'); await text('最近搜索'); await text('高数');
++  assert.equal(await page.$$eval('.history-item', els => els.length), 1);
++  await page.reload({ waitUntil: 'networkidle0' }); await page.click('.search-bar'); await text('高数');
++  await record('S2-18', 'Submit search, reopen it and refresh the browser.', 'A real submitted keyword persists as local history.', 'Exactly one submitted keyword was restored after refresh.');
++  await click('.history-heading button', '清空'); await text('搜索后会在这里保留最近记录'); await page.keyboard.press('Escape');
++  await page.waitForFunction(() => !document.querySelector('.search-modal-content'));
++  await record('S2-19', 'Clear local search history and press Escape.', 'History clears and the panel closes.', 'History was removed and Escape returned to the homepage.');
++
++  await login(otherName, password);
++  await go(`/product/${wantedId}/edit`); await text('只能编辑自己发布的商品'); assert.equal(await page.$('.tag-picker'), null);
++  await go(`/forum/${guideId}/edit`); await text('只能编辑自己发布的帖子'); assert.equal(await page.$('.tag-picker'), null);
++  await go(`/product/${sellingId}`); await click('.sub-btn', '联系卖家'); await page.waitForSelector('dialog[open]'); await text(`${username}@example.com`);
++  await click('dialog[open] button', '✕'); await click('.primary-buy-btn', '申请预订');
++  await fill('dialog[open] textarea', '图书馆门口，周五下午见'); await click('dialog[open] button', '发送预订请求');
++  await page.waitForFunction(() => location.pathname === '/transactions'); await text('等待卖家处理');
++  await record('S2-20', 'Use a second account: reject owner-only editing, view contact and reserve the selling item.', 'Tag changes retain ownership checks; the selling contact/reservation flow still works.', 'Cross-account editors were blocked; authenticated contact and the pending selling reservation succeeded.');
++
++  await restart(); assert.deepEqual(await api('/tags'), tags);
++  assert.deepEqual((await api(`/forum/posts/${guideId}`)).tags.map(t => t.id), [english.id]);
++  assert.deepEqual((await api(`/products/${sellingId}`)).tags.map(t => t.id), [math.id]);
++  await page.reload({ waitUntil: 'networkidle0' }); await text('等待卖家处理');
++  await go(`/product/${sellingId}`); await text('高等数学');
++  await record('S2-21', 'Stop and restart the service, then sign-in state, tags and reservation are read again.', 'Catalog IDs, saved associations and existing transaction data persist.', 'The first full restart preserved shared IDs, both content associations, authentication and the pending reservation.');
++  await api(`/products/${campusItems[0].id}/status`, 'PATCH', { status: 'OFFLINE' }, owner);
++  await restart(); assert.equal((await api(`/products/${campusItems[0].id}`)).status, 'OFFLINE');
++  await api(`/products/${campusItems[0].id}/status`, 'PATCH', { status: 'AVAILABLE' }, owner);
++  await go(`/product/${campusItems[0].id}`); await text('求购中'); await text('高等数学');
++  assert.deepEqual(await api('/tags'), tags);
++  await record('S2-22', 'Close a tagged wanted post, restart again, then reopen it.', 'The closed state survives restart and reopening retains tags.', 'The second full restart retained the closed state; owner reopening preserved the shared tag.');
++
++  for (const width of [320, 390]) {
++    await page.setViewport({ width, height: 780, deviceScaleFactor: 1 }); await go('/idle');
++    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
++    await go('/'); await page.click('.search-bar'); await page.waitForSelector('.search-modal-content');
++    assert(await page.$eval('.search-modal-content', el => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }));
++    await page.keyboard.press('Escape');
++  }
++  await page.setViewport({ width: 390, height: 780, deviceScaleFactor: 1 }); await go('/idle');
++  await record('S2-23', 'Inspect market and search at 320px and 390px widths.', 'Neither page overflows horizontally; the search panel fits the viewport.', 'Both mobile widths passed horizontal-fit and search-panel bounds checks.');
++  assert.deepEqual(runtimeErrors, []);
++} catch (error) {
++  failure = String(error.stack || error); console.error(failure);
++  if (page) await page.screenshot({ path: path.join(output, 'images/failure.png'), fullPage: true }).catch(() => {});
++} finally {
++  await browser?.close(); await stop(service); serviceLog.end();
++  const result = { executed_at_utc: new Date().toISOString(), environment: 'Windows; compiled Vue site; headless Microsoft Edge; isolated SQLite',
++    base_url: base, service_restarts: restarts, passed: records.length, failed: failure ? 1 : 0, runtime_errors: runtimeErrors, records, ...(failure ? { failure } : {}) };
++  await writeFile(path.join(output, 'BROWSER_RESULTS_EN.json'), JSON.stringify(result, null, 2));
++  console.log(`Browser acceptance: ${records.length}/23 passed; service restarts: ${restarts}; runtime errors: ${runtimeErrors.length}`);
++  if (failure) process.exitCode = 1;
++}
+diff --git a/src/api/campus.ts b/src/api/campus.ts
+new file mode 100644
+index 0000000..9d8d18d
+--- /dev/null
++++ b/src/api/campus.ts
+@@ -0,0 +1,4 @@
++export const campusChoices = ['旗山校区', '铜盘校区', '怡山校区'];
++export function validCampus(value: unknown): string {
++  return typeof value === 'string' && campusChoices.includes(value) ? value : '';
++}
+diff --git a/src/api/forum.ts b/src/api/forum.ts
+index 9926904..4ce5411 100644
+--- a/src/api/forum.ts
++++ b/src/api/forum.ts
+@@ -2,7 +2,7 @@ import { request } from './request';
+ import type { ForumCategory, ForumComment, ForumPage, ForumPost, ForumPostPayload } from '../types';
+ 
+ export const forumCategories: ForumCategory[] = ['备考', '新生', '宿舍', '学习', '生活'];
+-export async function getForumPosts(query: { keyword?: string; category?: string; page?: number; page_size?: number } = {}, signal?: AbortSignal) {
++export async function getForumPosts(query: { keyword?: string; category?: string; tag_id?: number; page?: number; page_size?: number } = {}, signal?: AbortSignal) {
+   const params = new URLSearchParams();
+   Object.entries(query).forEach(([key, value]) => { if (value !== undefined && value !== '') params.set(key, String(value)); });
+   return (await request<ForumPage<ForumPost>>(`/forum/posts?${params}`, { signal })).data;
+diff --git a/src/api/product.ts b/src/api/product.ts
+index 7e2742d..9d7d9c4 100644
+--- a/src/api/product.ts
++++ b/src/api/product.ts
+@@ -22,6 +22,8 @@ export function hasProductImage(product: Pick<Product, 'post_type' | 'image_url'
+ }
+ 
+ export interface ProductQueryParams {
++  campus?: string;
++  tag_id?: number;
+   post_type?: ProductType;
+   keyword?: string;
+   category?: string;
+diff --git a/src/api/tags.ts b/src/api/tags.ts
+new file mode 100644
+index 0000000..c3db050
+--- /dev/null
++++ b/src/api/tags.ts
+@@ -0,0 +1,6 @@
++import { request } from './request';
++import type { SharedTag } from '../types';
++
++export async function getTags(): Promise<SharedTag[]> {
++  return (await request<SharedTag[]>('/tags')).data;
++}
+diff --git a/src/components/common/TagFilter.vue b/src/components/common/TagFilter.vue
+new file mode 100644
+index 0000000..18e0df0
+--- /dev/null
++++ b/src/components/common/TagFilter.vue
+@@ -0,0 +1,24 @@
++<template>
++  <label class="tag-filter">主题标签
++    <select aria-label="按共享标签筛选" :value="modelValue" :disabled="loading" @change="change">
++      <option value="">全部标签</option><option v-for="tag in tags" :key="tag.id" :value="tag.id">{{ tag.name }}</option>
++    </select>
++    <button v-if="error" type="button" @click="load">标签加载失败，重试</button>
++  </label>
++</template>
++<script setup lang="ts">
++import { onMounted, ref } from 'vue';
++import { getTags } from '../../api/tags';
++import type { SharedTag } from '../../types';
++defineProps<{ modelValue: string }>();
++const emit = defineEmits<{ (e: 'update:modelValue', value: string): void }>();
++const tags = ref<SharedTag[]>([]), loading = ref(false), error = ref(false);
++async function load() { loading.value = true; error.value = false; try { tags.value = await getTags(); } catch { error.value = true; } finally { loading.value = false; } }
++function change(event: Event) { emit('update:modelValue', (event.target as HTMLSelectElement).value); }
++onMounted(load);
++</script>
++<style scoped>
++.tag-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #637268; margin: 8px 0; }
++.tag-filter select { min-width: 0; min-height: 36px; border: 1px solid #e6ece6; border-radius: 10px; background: #f7faf7; color: #276340; padding: 5px 9px; font: inherit; }
++.tag-filter button { color: #a13b35; font-size: 11px; }
++</style>
+diff --git a/src/components/common/TagList.vue b/src/components/common/TagList.vue
+new file mode 100644
+index 0000000..ccebec2
+--- /dev/null
++++ b/src/components/common/TagList.vue
+@@ -0,0 +1,13 @@
++<template>
++  <div v-if="tags?.length" class="shared-tags" aria-label="共享标签">
++    <span v-for="tag in tags" :key="tag.id"># {{ tag.name }}</span>
++  </div>
++</template>
++<script setup lang="ts">
++import type { SharedTag } from '../../types';
++defineProps<{ tags?: SharedTag[] }>();
++</script>
++<style scoped>
++.shared-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 9px; }
++.shared-tags span { font-size: 11px; line-height: 1.5; border-radius: 6px; padding: 3px 7px; color: #237e49; background: #f0f8f2; overflow-wrap: anywhere; }
++</style>
+diff --git a/src/components/common/TagPicker.vue b/src/components/common/TagPicker.vue
+new file mode 100644
+index 0000000..0840e08
+--- /dev/null
++++ b/src/components/common/TagPicker.vue
+@@ -0,0 +1,50 @@
++<template>
++  <section class="tag-picker" aria-label="共享标签选择">
++    <div class="picker-heading"><h2>共享标签 <span>选填</span></h2><span>{{ modelValue.length }}/3</span></div>
++    <p class="picker-hint">选择课程或校园主题，方便同学查找；标签与商品分类分别保存。</p>
++    <p v-if="loading" role="status">正在加载标签…</p>
++    <p v-else-if="error" class="picker-error" role="alert">{{ error }} <button type="button" @click="load">重试</button></p>
++    <div v-else class="picker-options">
++      <button v-for="tag in tags" :key="tag.id" type="button" :aria-pressed="modelValue.includes(tag.id)"
++        :disabled="disabled || (!modelValue.includes(tag.id) && modelValue.length >= 3)" @click="toggle(tag.id)">{{ tag.name }}</button>
++    </div>
++    <div class="picker-bottom"><span>{{ modelValue.length >= 3 ? '已选满 3 个，可取消后更换' : '最多选择 3 个，可再次点击取消' }}</span>
++      <button v-if="modelValue.length" type="button" :disabled="disabled" @click="$emit('update:modelValue', [])">清空标签</button></div>
++  </section>
++</template>
++
++<script setup lang="ts">
++import { onMounted, ref } from 'vue';
++import { getTags } from '../../api/tags';
++import { errorMessage } from '../../api/request';
++import type { SharedTag } from '../../types';
++const props = withDefaults(defineProps<{ modelValue: number[]; disabled?: boolean }>(), { disabled: false });
++const emit = defineEmits<{ (e: 'update:modelValue', value: number[]): void }>();
++const tags = ref<SharedTag[]>([]), loading = ref(false), error = ref('');
++async function load() {
++  loading.value = true; error.value = '';
++  try { tags.value = await getTags(); } catch (e) { error.value = errorMessage(e); }
++  finally { loading.value = false; }
++}
++function toggle(id: number) {
++  if (props.disabled) return;
++  if (props.modelValue.includes(id)) emit('update:modelValue', props.modelValue.filter(value => value !== id));
++  else if (props.modelValue.length < 3) emit('update:modelValue', [...props.modelValue, id]);
++}
++onMounted(load);
++</script>
++
++<style scoped>
++.tag-picker { background: #fff; border: 1px solid #edf1e9; border-radius: 16px; padding: 16px; margin: 0; }
++.picker-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: #819079; }
++.picker-heading h2 { font-size: 14px; color: #233125; margin: 0; }
++.picker-heading h2 span { font-size: 11px; font-weight: 400; color: #718270; margin-left: 6px; }
++.picker-hint, .picker-bottom { font-size: 11px; line-height: 1.6; color: #738273; margin: 8px 0 12px; }
++.picker-options { display: flex; gap: 8px; flex-wrap: wrap; }
++.picker-options button { min-height: 36px; padding: 7px 12px; border-radius: 18px; background: #f5f7f4; border: 1px solid #e5ebe2; color: #526552; font-size: 12px; }
++.picker-options button[aria-pressed="true"] { background: #edfaef; border-color: #48c46c; color: #15853e; }
++.picker-options button:disabled { opacity: .45; }
++.picker-bottom { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
++.picker-bottom button, .picker-error button { color: #168541; text-decoration: underline; }
++.picker-error { color: #b83a3a; font-size: 12px; }
++</style>
+diff --git a/src/components/forum/ForumPostCard.vue b/src/components/forum/ForumPostCard.vue
+index 7bedf78..f9bf84d 100644
+--- a/src/components/forum/ForumPostCard.vue
++++ b/src/components/forum/ForumPostCard.vue
+@@ -31,6 +31,7 @@
+       </p>
+ 
+       <!-- 底部作者与互动信息 -->
++      <TagList :tags="post.tags" />
+       <div class="post-footer">
+         <div class="author-info">
+           <img
+@@ -59,6 +60,7 @@
+ 
+ <script setup lang="ts">
+ import type { ForumPost } from '../../types';
++import TagList from '../common/TagList.vue';
+ 
+ interface Props {
+   post: ForumPost;
+diff --git a/src/components/product/ProductCard.vue b/src/components/product/ProductCard.vue
+index 422f37f..10897c2 100644
+--- a/src/components/product/ProductCard.vue
++++ b/src/components/product/ProductCard.vue
+@@ -35,6 +35,7 @@
+       <p v-if="!hasProductImage(product) && product.description" class="wanted-summary">{{ product.description }}</p>
+ 
+       <!-- 价格 -->
++      <TagList :tags="product.tags" />
+       <div class="price-row">
+         <span v-if="product.post_type !== 'WANTED'" class="currency-symbol">¥</span>
+         <span class="price-value">{{ product.post_type === 'WANTED' ? productPriceLabel(product) : formatPrice(product.price) }}</span>
+@@ -58,6 +59,7 @@
+ 
+ <script setup lang="ts">
+ import type { Product } from '../../types';
++import TagList from '../common/TagList.vue';
+ import { hasProductImage, productPriceLabel, productStatusLabel } from '../../api/product';
+ 
+ interface Props {
+diff --git a/src/types/index.ts b/src/types/index.ts
+index 74fd007..baf4af0 100644
+--- a/src/types/index.ts
++++ b/src/types/index.ts
+@@ -1,5 +1,6 @@
+ export type ProductStatus = 'AVAILABLE' | 'RESERVED' | 'SOLD' | 'OFFLINE';
+ export type ProductType = 'SELLING' | 'WANTED';
++export interface SharedTag { id: number; name: string }
+ 
+ export interface SellerInfo {
+   id: number;
+@@ -8,6 +9,7 @@ export interface SellerInfo {
+ }
+ 
+ export interface Product {
++  tags?: SharedTag[];
+   id: number;
+   post_type?: ProductType;
+   title: string;
+@@ -25,6 +27,7 @@ export interface Product {
+ export type ForumTagType = 'blue' | 'green' | 'orange' | 'purple';
+ 
+ export interface ForumPost {
++  tags?: SharedTag[];
+   id: number;
+   title: string;
+   summary: string;
+@@ -47,6 +50,7 @@ export interface ForumPost {
+ 
+ export type ForumCategory = '备考' | '新生' | '宿舍' | '学习' | '生活';
+ export interface ForumPostPayload {
++  tag_ids?: number[];
+   title: string;
+   content: string;
+   category: ForumCategory;
+@@ -90,6 +94,7 @@ export interface UserProfile {
+ }
+ 
+ export interface ProductPayload {
++  tag_ids?: number[];
+   post_type?: ProductType;
+   title: string;
+   description?: string;
+diff --git a/src/views/ForumList.vue b/src/views/ForumList.vue
+index 7657b67..6e96405 100644
+--- a/src/views/ForumList.vue
++++ b/src/views/ForumList.vue
+@@ -6,6 +6,7 @@
+     <div class="forum-actions"><RouterLink class="forum-button" :to="mine ? '/forum' : { path: '/my-posts', query: { from: route.fullPath } }">{{ mine ? '浏览全部帖子' : '我的帖子' }}</RouterLink></div>
+     <form v-if="!mine" class="forum-search" @submit.prevent="search"><input v-model="keyword" aria-label="搜索帖子" maxlength="120" placeholder="搜索标题或正文" /><button class="forum-button" type="submit">搜索</button></form>
+     <nav v-if="!mine" class="forum-tabs" aria-label="帖子分类"><button v-for="cat in ['全部', ...forumCategories]" :key="cat" :class="{ active: category === cat }" :aria-pressed="category === cat" @click="chooseCategory(cat)">{{ cat }}</button></nav>
++    <TagFilter v-if="!mine" :model-value="selectedTag" @update:model-value="chooseTag" />
+     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
+     <RequestState v-else-if="!posts.length" :empty-text="mine ? '还没有发布帖子，写下你的第一篇校园经验吧' : '没有找到帖子，试试其他关键词或分类'" />
+     <div v-else class="forum-posts"><article v-for="post in posts" :key="post.id"><ForumPostCard :post="post" @click="router.push(`/forum/${post.id}`)" /><div v-if="mine" class="forum-actions"><RouterLink :to="`/forum/${post.id}/edit`" class="forum-button">编辑帖子</RouterLink></div></article></div>
+@@ -20,6 +21,7 @@ import { errorMessage } from '../api/request';
+ import type { ForumPost } from '../types';
+ import ForumPostCard from '../components/forum/ForumPostCard.vue';
+ import RequestState from '../components/common/RequestState.vue';
++import TagFilter from '../components/common/TagFilter.vue';
+ import '../styles/forum.css';
+ const props = defineProps<{ mine?: boolean }>();
+ const route = useRoute(), router = useRouter();
+@@ -31,24 +33,27 @@ const returnTo = computed(() => {
+ });
+ const posts = ref<ForumPost[]>([]), keyword = ref(''), category = ref('全部');
+ const page = ref(1), total = ref(0), loading = ref(false), error = ref('');
++const selectedTag = computed(() => typeof route.query.tag_id === 'string' && /^[1-9]\d*$/.test(route.query.tag_id) ? route.query.tag_id : '');
+ let version = 0;
+ async function load() {
+   const current = ++version;
+   loading.value = true; error.value = ''; posts.value = [];
+   try {
+-    const data = props.mine ? await getMyForumPosts(page.value) : await getForumPosts({ keyword: keyword.value.trim(), category: category.value === '全部' ? undefined : category.value, page: page.value });
++    const data = props.mine ? await getMyForumPosts(page.value) : await getForumPosts({ keyword: keyword.value.trim(), category: category.value === '全部' ? undefined : category.value,
++      tag_id: selectedTag.value ? Number(selectedTag.value) : undefined, page: page.value });
+     if (current !== version) return;
+     posts.value = data.items; total.value = data.total;
+   } catch (e) { if (current === version) error.value = errorMessage(e); }
+   finally { if (current === version) loading.value = false; }
+ }
+ function navigate(nextPage: number, nextCategory = category.value) {
+-  void router.push({ path: props.mine ? '/my-posts' : '/forum', query: { from: props.mine ? returnTo.value : undefined, keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === '全部' || props.mine ? undefined : nextCategory, page: nextPage > 1 ? String(nextPage) : undefined } });
++  void router.push({ path: props.mine ? '/my-posts' : '/forum', query: { from: props.mine ? returnTo.value : undefined, keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === '全部' || props.mine ? undefined : nextCategory, tag_id: props.mine ? undefined : selectedTag.value || undefined, page: nextPage > 1 ? String(nextPage) : undefined } });
+ }
+ function search() { if (String(route.query.keyword || '') === keyword.value.trim() && page.value === 1) void load(); else navigate(1); }
+ function chooseCategory(cat: string) { navigate(1, cat); }
+ function changePage(next: number) { navigate(next); }
+-watch(() => [props.mine, route.query.keyword, route.query.category, route.query.page], () => {
++function chooseTag(value: string) { void router.push({ path: '/forum', query: { ...route.query, tag_id: value || undefined, page: undefined } }); }
++watch(() => [props.mine, route.query.keyword, route.query.category, route.query.page, route.query.tag_id], () => {
+   keyword.value = String(route.query.keyword || '');
+   const cat = String(route.query.category || '');
+   category.value = forumCategories.some(c => c === cat) ? cat : '全部';
+diff --git a/src/views/Home.vue b/src/views/Home.vue
+index cfb6503..3c6ae0f 100644
+--- a/src/views/Home.vue
++++ b/src/views/Home.vue
+@@ -62,7 +62,7 @@
+     <Teleport to="#app-mobile-frame">
+       <Transition name="fade">
+         <div v-if="isSearchActive" class="search-modal-backdrop" @click="isSearchActive = false">
+-          <div class="search-modal-content" @click.stop>
++          <div ref="modalPanel" class="search-modal-content" role="dialog" aria-modal="true" aria-label="搜索校园内容" @click.stop>
+             <div class="search-modal-header">
+               <div class="modal-search-box">
+                 <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+@@ -71,6 +71,8 @@
+                 </svg>
+                 <input
+                   v-model="modalSearchKeyword"
++                  ref="modalInput"
++                  aria-label="搜索校园内容"
+                   type="text"
+                   placeholder="搜索闲置商品、论坛攻略..."
+                   class="modal-input"
+@@ -79,6 +81,7 @@
+                 />
+                 <button
+                   v-if="modalSearchKeyword"
++                  aria-label="清空搜索"
+                   class="modal-clear-btn"
+                   @click="modalSearchKeyword = ''"
+                 >
+@@ -93,22 +96,21 @@
+               <div class="hot-searches">
+                 <div class="section-title-sm">热门搜索</div>
+                 <div class="hot-tags">
+-                  <span
++                  <button type="button"
+                     v-for="tag in hotKeywords"
+                     :key="tag"
+                     class="hot-tag"
+                     @click="selectKeyword(tag)"
+                   >
+                     {{ tag }}
+-                  </span>
++                  </button>
+                 </div>
+               </div>
+               <div class="history-searches">
+-                <div class="section-title-sm">历史搜索</div>
++                <div class="history-heading"><div class="section-title-sm">最近搜索</div><button v-if="historyKeywords.length" type="button" @click="clearHistory">清空</button></div>
+                 <div class="history-list">
+-                  <span class="history-item" @click="selectKeyword('高数教材')">高数教材</span>
+-                  <span class="history-item" @click="selectKeyword('自习室攻略')">自习室攻略</span>
+-                  <span class="history-item" @click="selectKeyword('台灯')">台灯</span>
++                  <button v-for="value in historyKeywords" :key="value" type="button" class="history-item" @click="selectKeyword(value)">{{ value }}</button>
++                  <p v-if="!historyKeywords.length" class="history-empty">搜索后会在这里保留最近记录</p>
+                 </div>
+               </div>
+             </div>
+@@ -116,8 +118,8 @@
+             <!-- 搜索结果预览列表 -->
+             <div class="search-results-list" v-else>
+               <RequestState v-if="searchLoading || searchError" :loading="searchLoading" :error="searchError" @retry="searchPreview(modalSearchKeyword)" />
+-              <button type="button" class="modal-cancel-btn" @click="performModalSearch">查看全部商品结果</button>
+-              <button type="button" class="modal-cancel-btn" @click="performForumSearch">查看全部帖子结果</button>
++              <div class="search-result-actions"><button type="button" @click="performModalSearch">查看闲置与求购结果</button>
++              <button type="button" @click="performForumSearch">查看全部帖子结果</button></div>
+               <div class="result-category" v-if="filteredProducts.length > 0">
+                 <div class="category-header">闲置商品 ({{ filteredProducts.length }})</div>
+                 <div
+@@ -142,7 +144,7 @@
+                   class="search-result-item"
+                   @click="navigateToPost(post.id)"
+                 >
+-                  <img :src="post.image_url" :alt="post.title" class="result-thumb" />
++                  <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="result-thumb" />
+                   <div class="result-details">
+                     <span class="result-title">{{ post.title }}</span>
+                     <span class="result-tag-badge">{{ post.tag }}</span>
+@@ -171,7 +173,7 @@
+ </template>
+ 
+ <script setup lang="ts">
+-import { ref, onMounted, onUnmounted, watch } from 'vue';
++import { ref, nextTick, onMounted, onUnmounted, watch } from 'vue';
+ import { useRouter } from 'vue-router';
+ import AppHeader from '../components/common/AppHeader.vue';
+ import SearchBar from '../components/common/SearchBar.vue';
+@@ -189,6 +191,28 @@ const router = useRouter();
+ const searchQuery = ref('');
+ const isSearchActive = ref(false);
+ const modalSearchKeyword = ref('');
++const modalInput = ref<HTMLInputElement | null>(null);
++const modalPanel = ref<HTMLElement | null>(null);
++const historyKeywords = ref<string[]>([]);
++const historyKey = 'campuslink:search-history';
++function rememberSearch() {
++  const value = modalSearchKeyword.value.trim();
++  if (!value) return;
++  historyKeywords.value = [value, ...historyKeywords.value.filter(item => item !== value)].slice(0, 8);
++  try { localStorage.setItem(historyKey, JSON.stringify(historyKeywords.value)); } catch { /* Search remains available without local storage. */ }
++}
++function clearHistory() { historyKeywords.value = []; try { localStorage.removeItem(historyKey); } catch { /* Keep this session usable. */ } }
++function handleSearchKeys(event: KeyboardEvent) {
++  if (!isSearchActive.value) return;
++  if (event.key === 'Escape') { event.preventDefault(); isSearchActive.value = false; return; }
++  if (event.key !== 'Tab' || !modalPanel.value) return;
++  const controls = [...modalPanel.value.querySelectorAll<HTMLElement>('input, button:not(:disabled), a[href], select')].filter(el => el.offsetParent !== null);
++  const first = controls[0], last = controls[controls.length - 1];
++  if (!first || !last) return;
++  const outside = !modalPanel.value.contains(document.activeElement);
++  if (event.shiftKey && (document.activeElement === first || outside)) { event.preventDefault(); last.focus(); }
++  else if (!event.shiftKey && (document.activeElement === last || outside)) { event.preventDefault(); first.focus(); }
++}
+ const toastMessage = ref('');
+ 
+ const products = ref<Product[]>([]);
+@@ -227,23 +251,28 @@ const handlePostDetail = (post: ForumPost) => {
+ 
+ const selectKeyword = (kw: string) => {
+   modalSearchKeyword.value = kw;
++  rememberSearch();
+ };
+ 
+ const performModalSearch = () => {
++  rememberSearch();
+   isSearchActive.value = false;
+   void router.push({ path: '/idle', query: { keyword: modalSearchKeyword.value.trim() } });
+ };
+ const performForumSearch = () => {
++  rememberSearch();
+   isSearchActive.value = false;
+   void router.push({ path: '/forum', query: { keyword: modalSearchKeyword.value.trim() } });
+ };
+ 
+ const navigateToProduct = (id: number) => {
++  rememberSearch();
+   isSearchActive.value = false;
+   router.push(`/product/${id}`);
+ };
+ 
+ const navigateToPost = (id: number) => {
++  rememberSearch();
+   isSearchActive.value = false;
+   router.push(`/forum/${id}`);
+ };
+@@ -286,8 +315,20 @@ function searchPreview(value: string) {
+   }, 300);
+ }
+ watch(modalSearchKeyword, searchPreview);
+-onMounted(() => { void loadProducts(); void loadForum(); });
+-onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
++watch(isSearchActive, async (open) => {
++  await nextTick();
++  if (open) modalInput.value?.focus();
++  else document.querySelector<HTMLInputElement>('.home-page .search-input')?.focus();
++});
++onMounted(() => {
++  window.addEventListener('keydown', handleSearchKeys);
++  void loadProducts(); void loadForum();
++  try {
++    const stored = JSON.parse(localStorage.getItem(historyKey) || '[]');
++    if (Array.isArray(stored)) historyKeywords.value = [...new Set(stored.filter((value: unknown) => typeof value === 'string' && value.trim() && value.length <= 120))].slice(0, 8) as string[];
++  } catch { /* An invalid local history does not prevent search. */ }
++});
++onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEventListener('keydown', handleSearchKeys); });
+ 
+ </script>
+ 
+@@ -329,11 +370,14 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+   justify-content: center;
+   align-items: flex-start;
+   overflow: hidden;
++  padding: 44px 12px 76px;
+ }
+ 
+ .search-modal-content {
+   width: 100%;
+-  height: 100%;
++  max-height: 100%;
++  min-height: 240px;
++  border-radius: 20px;
+   background-color: #FFFFFF;
+   display: flex;
+   flex-direction: column;
+@@ -344,9 +388,10 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+ .search-modal-header {
+   display: flex;
+   align-items: center;
+-  padding: 12px 16px;
++  padding: 10px 12px;
++  flex-shrink: 0;
+   border-bottom: 1px solid #F1F5F9;
+-  gap: 12px;
++  gap: 8px;
+   position: sticky;
+   top: 0;
+   background-color: #FFFFFF;
+@@ -354,6 +399,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+ }
+ 
+ .modal-search-box {
++  min-width: 0;
+   flex: 1;
+   display: flex;
+   align-items: center;
+@@ -371,6 +417,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+ }
+ 
+ .modal-input {
++  min-width: 0;
+   flex: 1;
+   border: none;
+   background: transparent;
+@@ -391,10 +438,10 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+ }
+ 
+ .search-suggestions {
+-  padding: 16px;
++  padding: 14px;
+   display: flex;
+   flex-direction: column;
+-  gap: 20px;
++  gap: 18px;
+ }
+ 
+ .section-title-sm {
+@@ -431,6 +478,11 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+ .search-results-list {
+   padding: 12px 16px;
+ }
++.history-heading { display: flex; align-items: baseline; justify-content: space-between; }
++.history-heading button { font-size: 11px; color: #6a7b70; }
++.history-empty { color: #94a096; font-size: 12px; margin: 0; }
++.search-result-actions { display: flex; gap: 8px; margin-bottom: 12px; }
++.search-result-actions button { flex: 1; border-radius: 10px; background: #f1f8f2; padding: 9px 6px; color: #297943; font-size: 11px; }
+ 
+ .category-header {
+   font-size: 12px;
+diff --git a/src/views/IdleMarket.vue b/src/views/IdleMarket.vue
+index 52a1962..c517ebe 100644
+--- a/src/views/IdleMarket.vue
++++ b/src/views/IdleMarket.vue
+@@ -4,9 +4,12 @@
+     <header class="page-top-bar">
+       <div class="top-title-row">
+         <h2 class="page-main-title">闲置与求购</h2>
+-        <span class="sub-location">福州大学 · 旗山校区</span>
++        <label class="campus-switch"><span>校区</span><select v-model="activeCampus" aria-label="校区筛选">
++          <option value="">全部校区</option><option v-for="campus in campusChoices" :key="campus" :value="campus">{{ campus }}</option>
++        </select></label>
+       </div>
+ 
++      <TagFilter :model-value="activeTag" @update:model-value="updateFilters({ tag_id: $event || undefined })" />
+       <form class="market-search" @submit.prevent="search">
+         <input v-model="keyword" aria-label="搜索闲置" placeholder="搜索商品名称或描述" maxlength="120" />
+         <button type="submit">搜索</button>
+@@ -65,8 +68,8 @@
+       </div>
+       <div v-else class="empty-state">
+         <div class="empty-icon">📦</div>
+-        <p>暂无该分类下的{{ activeType === 'WANTED' ? '求购信息' : '闲置商品或求购信息' }}</p>
+-        <button class="reset-btn" @click="activeCategory = '全部'">查看全部闲置</button>
++        <p>当前筛选下暂无{{ activeType === 'WANTED' ? '求购信息' : '闲置商品或求购信息' }}</p>
++        <button class="reset-btn" @click="router.replace('/idle')">清除筛选，查看全部信息</button>
+       </div>
+       <button v-if="hasMore && !loadError" type="button" class="load-more" :disabled="loading" @click="load(true)">加载更多</button>
+     </main>
+@@ -94,10 +97,12 @@
+ </template>
+ 
+ <script setup lang="ts">
+-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
++import { ref, computed, watch, onUnmounted } from 'vue';
+ import { useRouter, useRoute } from 'vue-router';
+ import ProductCard from '../components/product/ProductCard.vue';
+ import RequestState from '../components/common/RequestState.vue';
++import TagFilter from '../components/common/TagFilter.vue';
++import { campusChoices, validCampus } from '../api/campus';
+ import { getProductList, productCategories } from '../api/product';
+ import { errorMessage } from '../api/request';
+ import type { Product, ProductType } from '../types';
+@@ -107,7 +112,13 @@ const typeChoices = [{ value: '', label: '全部信息' }, { value: 'SELLING', l
+ const activeType = computed<ProductType | ''>(() => route.query.post_type === 'WANTED' ? 'WANTED' : route.query.post_type === 'SELLING' ? 'SELLING' : '');
+ function changeType(value: ProductType | '') { void router.replace({ path: '/idle', query: { ...route.query, post_type: value || undefined } }); }
+ const categories = ['全部', ...productCategories];
+-const activeCategory = ref('全部');
++function updateFilters(values: Record<string, string | undefined>) { void router.replace({ path: '/idle', query: { ...route.query, ...values } }); }
++const activeCategory = computed({
++  get: () => typeof route.query.category === 'string' && productCategories.includes(route.query.category) ? route.query.category : '全部',
++  set: value => updateFilters({ category: value === '全部' ? undefined : value }),
++});
++const activeCampus = computed({ get: () => validCampus(route.query.campus), set: value => updateFilters({ campus: value || undefined }) });
++const activeTag = computed(() => typeof route.query.tag_id === 'string' && /^[1-9]\d*$/.test(route.query.tag_id) ? route.query.tag_id : '');
+ const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
+ const sortBy = ref<'latest' | 'price-asc'>('latest');
+ const toastMessage = ref('');
+@@ -129,7 +140,8 @@ async function load(append = false) {
+   if (!append) allProducts.value = [];
+   const requestedPage = append ? page + 1 : 1;
+   try {
+-    const items = await getProductList({ post_type: activeType.value || undefined, keyword: keyword.value.trim(), category: activeCategory.value, page: requestedPage, page_size: 20 }, controller.signal);
++    const items = await getProductList({ post_type: activeType.value || undefined, keyword: String(route.query.keyword || '').trim(), category: activeCategory.value,
++      campus: activeCampus.value || undefined, tag_id: activeTag.value ? Number(activeTag.value) : undefined, page: requestedPage, page_size: 20 }, controller.signal);
+     if (sequence !== current) return;
+     allProducts.value = append ? [...allProducts.value, ...items] : items;
+     page = requestedPage;
+@@ -137,16 +149,22 @@ async function load(append = false) {
+   } catch (error) { if (sequence === current) loadError.value = errorMessage(error); }
+   finally { if (sequence === current) loading.value = false; }
+ }
+-function search() { void router.replace({ path: '/idle', query: { ...route.query, keyword: keyword.value.trim() || undefined } }); void load(); }
+-watch(activeCategory, () => void load());
+-watch(activeType, () => void load());
+-onMounted(() => void load());
++function search() {
++  if (String(route.query.keyword || '') === keyword.value.trim()) void load();
++  else updateFilters({ keyword: keyword.value.trim() || undefined });
++}
++watch(() => [route.query.post_type, route.query.category, route.query.campus, route.query.tag_id, route.query.keyword], () => {
++  keyword.value = typeof route.query.keyword === 'string' ? route.query.keyword : '';
++  void load();
++}, { immediate: true });
+ onUnmounted(() => { sequence++; controller?.abort(); });
+-function handleProductClick(product: Product) { void router.push(`/product/${product.id}`); }
+-function handlePublish() { void router.push({ path: '/publish', query: activeType.value === 'WANTED' ? { post_type: 'WANTED' } : {} }); }
++function handleProductClick(product: Product) { void router.push({ path: `/product/${product.id}`, query: { from: route.fullPath } }); }
++function handlePublish() { void router.push({ path: '/publish', query: { post_type: activeType.value === 'WANTED' ? 'WANTED' : undefined, campus: activeCampus.value || undefined } }); }
+ </script>
+ 
+ <style scoped>
++.campus-switch { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #768578; }
++.campus-switch select { font: inherit; max-width: 130px; min-height: 34px; padding: 5px 8px; color: #237142; border: 1px solid #dfece1; border-radius: 17px; background: #f4faf5; }
+ .post-type-tabs { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-base); }
+ .post-type-tabs button { min-height: 44px; flex: 1; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); color: var(--color-text-regular); background: var(--color-bg-card); }
+ .post-type-tabs button[aria-pressed="true"] { color: var(--color-primary-dark); border-color: var(--color-primary); background: var(--color-primary-light); }
+diff --git a/src/views/PostDetail.vue b/src/views/PostDetail.vue
+index 30c54fe..1501247 100644
+--- a/src/views/PostDetail.vue
++++ b/src/views/PostDetail.vue
+@@ -9,6 +9,7 @@
+         <div v-if="isOwner" class="forum-actions"><RouterLink class="forum-button" :to="`/forum/${post.id}/edit`">编辑帖子</RouterLink><button class="forum-button danger" @click="confirmDelete = { kind: 'post', id: post.id }">删除帖子</button></div>
+         <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="forum-cover" />
+         <div class="forum-body">{{ post.content }}</div>
++        <TagList :tags="post.tags" />
+         <LikeButton :key="post.id" kind="post" :id="post.id" />
+       </article>
+       <section class="forum-panel" aria-label="讨论区">
+@@ -42,6 +43,7 @@ import type { ForumPost, ForumComment } from '../types';
+ import RequestState from '../components/common/RequestState.vue';
+ import AppDialog from '../components/common/AppDialog.vue';
+ import LikeButton from '../components/common/LikeButton.vue';
++import TagList from '../components/common/TagList.vue';
+ import '../styles/forum.css';
+ const route = useRoute(), router = useRouter(), session = useUserStore();
+ const post = ref<ForumPost | null>(null), loading = ref(false), error = ref('');
+diff --git a/src/views/PostEditor.vue b/src/views/PostEditor.vue
+index 0754542..5359a8d 100644
+--- a/src/views/PostEditor.vue
++++ b/src/views/PostEditor.vue
+@@ -8,6 +8,7 @@
+         <label class="forum-field">分类<select v-model="form.category" aria-label="帖子分类"><option v-for="cat in forumCategories" :key="cat">{{ cat }}</option></select></label>
+         <label class="forum-field">正文<textarea v-model="form.content" aria-label="帖子正文" maxlength="10000" rows="12" required placeholder="写下具体的经验、地点或实用建议…" /></label>
+         <p class="forum-count">{{ form.content.length }} / 10000</p>
++        <TagPicker v-model="selectedTags" :disabled="saving || uploading" />
+         <label class="forum-field">封面（可选）<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="帖子封面" @change="chooseImage" /></label>
+         <p class="forum-subtitle">支持一张 JPEG、PNG 或 WebP 图片，大小不超过 5 MB。正文以纯文本保存。</p>
+         <img v-if="form.image_url" :src="form.image_url" alt="帖子封面预览" class="forum-cover" />
+@@ -28,27 +29,32 @@ import { uploadImage } from '../api/product';
+ import { errorMessage } from '../api/request';
+ import type { ForumPostPayload } from '../types';
+ import RequestState from '../components/common/RequestState.vue';
++import TagPicker from '../components/common/TagPicker.vue';
+ import '../styles/forum.css';
+ const route = useRoute(), router = useRouter(), session = useUserStore();
+ const id = computed(() => route.params.id ? String(route.params.id) : undefined);
+ const draftKey = computed(() => `campuslink:forum-draft:${session.user?.id}`);
+ const form = reactive<ForumPostPayload>({ title: '', content: '', category: '生活', image_url: '' });
++const selectedTags = ref<number[]>([]);
+ const loading = ref(false), loadError = ref(''), saving = ref(false), uploading = ref(false), error = ref(''), message = ref('');
+ let version = 0;
+ async function load() {
+   const current = ++version; loadError.value = ''; error.value = ''; message.value = ''; loading.value = true;
+   Object.assign(form, { title: '', content: '', category: '生活', image_url: '' });
++  selectedTags.value = [];
+   try {
+     if (id.value) {
+       const post = await getForumPost(id.value);
+       if (current !== version) return;
+       if (post.author.id !== session.user?.id) throw new Error('只能编辑自己发布的帖子');
+       Object.assign(form, { title: post.title, content: post.content || '', category: post.category, image_url: post.image_url });
++      selectedTags.value = (post.tags || []).map(tag => tag.id);
+     } else {
+       const draft = JSON.parse(localStorage.getItem(draftKey.value) || 'null');
+       if (draft && typeof draft.title === 'string' && typeof draft.content === 'string' && forumCategories.includes(draft.category)) {
+         Object.assign(form, { title: draft.title.slice(0, 120), content: draft.content.slice(0, 10000), category: draft.category, image_url: typeof draft.image_url === 'string' && /^\/api\/uploads\/[a-f0-9]{32}\.webp$/.test(draft.image_url) ? draft.image_url : '' });
+         message.value = '已恢复本机草稿';
++        selectedTags.value = Array.isArray(draft.tag_ids) ? [...new Set(draft.tag_ids.filter((id: unknown) => typeof id === 'number' && Number.isInteger(id) && id > 0))].slice(0, 3) as number[] : [];
+       }
+     }
+   } catch (e) { if (current === version) { if (id.value) loadError.value = errorMessage(e); else error.value = '无法读取本机草稿，可以直接写新帖子'; } }
+@@ -56,7 +62,7 @@ async function load() {
+ }
+ function saveDraft() {
+   error.value = '';
+-  try { localStorage.setItem(draftKey.value, JSON.stringify(form)); message.value = '草稿已保存'; }
++  try { localStorage.setItem(draftKey.value, JSON.stringify({ ...form, tag_ids: selectedTags.value })); message.value = '草稿已保存'; }
+   catch { error.value = '浏览器存储不可用，草稿未保存'; }
+ }
+ async function chooseImage(event: Event) {
+@@ -73,7 +79,7 @@ async function submit() {
+   if (saving.value || uploading.value || !form.title.trim() || !form.content.trim()) return;
+   saving.value = true; error.value = ''; message.value = '';
+   try {
+-    const post = await saveForumPost({ ...form, title: form.title.trim(), content: form.content.trim() }, id.value);
++    const post = await saveForumPost({ ...form, title: form.title.trim(), content: form.content.trim(), tag_ids: selectedTags.value }, id.value);
+     if (!id.value) { try { localStorage.removeItem(draftKey.value); } catch { /* The server save already succeeded. */ } }
+     await router.replace(`/forum/${post.id}`);
+   } catch (e) { error.value = errorMessage(e); }
+diff --git a/src/views/ProductDetail.vue b/src/views/ProductDetail.vue
+index c62907d..766baa3 100644
+--- a/src/views/ProductDetail.vue
++++ b/src/views/ProductDetail.vue
+@@ -48,6 +48,7 @@
+ 
+         <h1 class="item-title">{{ product.title }}</h1>
+         <p class="item-desc">{{ product.description }}</p>
++        <TagList :tags="product.tags" />
+         <LikeButton :key="product.id" kind="product" :id="product.id" />
+ 
+         <div class="meta-tags">
+@@ -160,6 +161,7 @@ import { useUserStore } from '../stores/user';
+ import RequestState from '../components/common/RequestState.vue';
+ import AppDialog from '../components/common/AppDialog.vue';
+ import LikeButton from '../components/common/LikeButton.vue';
++import TagList from '../components/common/TagList.vue';
+ import type { Product } from '../types';
+ const route = useRoute();
+ const router = useRouter();
+@@ -203,7 +205,10 @@ async function toggleFavorite() {
+   catch (error) { showToast(errorMessage(error)); } finally { busy.value = false; }
+ }
+ async function handleShareTip() { try { await navigator.clipboard.writeText(window.location.href); showToast('商品链接已复制'); } catch { showToast('无法复制，请从地址栏复制商品链接'); } }
+-function handleBack() { void router.push('/idle'); }
++function handleBack() {
++  const from = route.query.from;
++  void router.push(typeof from === 'string' && (from === '/idle' || from.startsWith('/idle?')) ? from : '/idle');
++}
+ async function handleChatTip() {
+   if (!product.value || busy.value || !requireLogin()) return;
+   busy.value = true;
+diff --git a/src/views/Publish.vue b/src/views/Publish.vue
+index b4f2c95..7f02416 100644
+--- a/src/views/Publish.vue
++++ b/src/views/Publish.vue
+@@ -220,6 +220,7 @@
+       </section>
+ 
+       <!-- 4. 交易信息区域 -->
++      <TagPicker v-model="selectedTags" :disabled="uploading || isSubmitting" />
+       <section class="form-section" id="secTrade">
+         <h2 class="section-title">交易信息</h2>
+ 
+@@ -309,6 +310,8 @@ import { createProduct, updateProduct, getProductDetail, hasProductImage, produc
+ import { errorMessage } from '../api/request';
+ import { useUserStore } from '../stores/user';
+ import RequestState from '../components/common/RequestState.vue';
++import TagPicker from '../components/common/TagPicker.vue';
++import { campusChoices, validCampus } from '../api/campus';
+ import { useProductCover } from '../composables/useProductCover';
+ import type { ProductType } from '../types';
+ const router = useRouter();
+@@ -326,12 +329,13 @@ const titleLengthError = computed(() => normalizedTitle.value.length > 30
+ const description = ref('');
+ const price = ref('');
+ const selectedCategory = ref('');
+-const selectedCampus = ref('旗山校区');
++const selectedCampus = ref(validCampus(route.query.campus) || '旗山校区');
++const selectedTags = ref<number[]>([]);
+ const locationDetail = ref('');
+ const acceptBargain = ref(true);
+ const focusedField = ref('');
+ const categories = productCategories;
+-const campusList = ['旗山校区', '铜盘校区', '怡山校区'];
++const campusList = campusChoices;
+ const errors = reactive({ photos: '', title: '', price: '', category: '' });
+ const isSubmitting = ref(false);
+ const { photoList, uploading, triggerFileInput, onFilesSelected, removePhoto, setCover }
+@@ -352,7 +356,7 @@ function saveDraft() {
+   try {
+     localStorage.setItem(draftKey.value, JSON.stringify({ post_type: postType.value, title: title.value, description: description.value, price: price.value,
+       category: selectedCategory.value, campus: selectedCampus.value, location: locationDetail.value,
+-      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '' }));
++      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '', tag_ids: selectedTags.value }));
+     showToastMsg('草稿已保存到本机，下次发布时可继续编辑');
+   } catch { showToastMsg('草稿保存失败，请检查浏览器存储空间'); }
+ }
+@@ -369,6 +373,7 @@ async function loadExisting() {
+     description.value = item.description || '';
+     price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
+     selectedCategory.value = item.category;
++    selectedTags.value = (item.tags || []).map(tag => tag.id);
+     setCover(hasProductImage(item) ? item.image_url : null);
+     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
+     locationDetail.value = (item.location || '').replace(`福州大学${selectedCampus.value}`, '').trim();
+@@ -391,6 +396,7 @@ async function handleSubmit() {
+     const payload = {
+       title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
+       price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '',
++      tag_ids: selectedTags.value,
+       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
+     };
+     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
+@@ -410,6 +416,7 @@ onMounted(async () => {
+     price.value = typeof data.price === 'string' ? data.price : '';
+     selectedCategory.value = productCategories.includes(data.category) ? data.category : '';
+     selectedCampus.value = campusList.includes(data.campus) ? data.campus : '旗山校区';
++    selectedTags.value = Array.isArray(data.tag_ids) ? [...new Set(data.tag_ids.filter((id: unknown) => typeof id === 'number' && Number.isInteger(id) && id > 0))].slice(0, 3) as number[] : [];
+     locationDetail.value = typeof data.location === 'string' ? data.location : '';
+     acceptBargain.value = data.acceptBargain !== false;
+     setCover(typeof data.image === 'string' && data.image.startsWith('/api/uploads/') ? data.image : null);

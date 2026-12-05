@@ -48,6 +48,7 @@
 
         <h1 class="item-title">{{ product.title }}</h1>
         <p class="item-desc">{{ product.description }}</p>
+        <TagList :tags="product.tags" />
         <LikeButton :key="product.id" kind="product" :id="product.id" />
 
         <div class="meta-tags">
@@ -160,6 +161,7 @@ import { useUserStore } from '../stores/user';
 import RequestState from '../components/common/RequestState.vue';
 import AppDialog from '../components/common/AppDialog.vue';
 import LikeButton from '../components/common/LikeButton.vue';
+import TagList from '../components/common/TagList.vue';
 import type { Product } from '../types';
 const route = useRoute();
 const router = useRouter();
@@ -203,7 +205,10 @@ async function toggleFavorite() {
   catch (error) { showToast(errorMessage(error)); } finally { busy.value = false; }
 }
 async function handleShareTip() { try { await navigator.clipboard.writeText(window.location.href); showToast('商品链接已复制'); } catch { showToast('无法复制，请从地址栏复制商品链接'); } }
-function handleBack() { void router.push('/idle'); }
+function handleBack() {
+  const from = route.query.from;
+  void router.push(typeof from === 'string' && (from === '/idle' || from.startsWith('/idle?')) ? from : '/idle');
+}
 async function handleChatTip() {
   if (!product.value || busy.value || !requireLogin()) return;
   busy.value = true;

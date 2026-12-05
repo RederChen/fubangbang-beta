@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Query, status as http_status
+from typing import Literal
 
 from src.dependencies.auth import CurrentUser, DatabaseSession
 from src.models.product import ProductStatus, ProductType
@@ -32,6 +33,8 @@ def get_products(
     keyword: str | None = Query(default=None, max_length=120),
     category: str | None = Query(default=None, max_length=50),
     status: ProductStatus | None = None,
+    campus: Literal["旗山校区", "铜盘校区", "怡山校区"] | None = None,
+    tag_id: int | None = Query(default=None, gt=0),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
 ) -> ApiResponse[list[ProductRead]]:
@@ -41,6 +44,8 @@ def get_products(
         keyword=keyword,
         category=category,
         status=status,
+        campus=campus,
+        tag_id=tag_id,
         page=page,
         page_size=page_size,
     )

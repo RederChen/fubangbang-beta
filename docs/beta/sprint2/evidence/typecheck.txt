@@ -1,0 +1,1 @@
+PASS: vue-tsc --noEmit -p tsconfig.json; exit code 0.

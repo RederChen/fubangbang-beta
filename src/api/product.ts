@@ -22,6 +22,8 @@ export function hasProductImage(product: Pick<Product, 'post_type' | 'image_url'
 }
 
 export interface ProductQueryParams {
+  campus?: string;
+  tag_id?: number;
   post_type?: ProductType;
   keyword?: string;
   category?: string;

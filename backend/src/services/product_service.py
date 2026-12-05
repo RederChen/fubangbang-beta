@@ -7,6 +7,8 @@ from src.core.exceptions import AppError
 from src.models.product import Product, ProductStatus, ProductType
 from src.models.transaction import TransactionRequest, TransactionStatus
 from src.models.user import User
+from src.models.tag import Tag
+from src.services.tag_service import resolve_tags
 from src.schemas.product import ProductCreate, ProductRead, ProductUpdate
 from src.schemas.user import SellerInfo
 
@@ -28,6 +30,7 @@ def _relative_time(created_at: datetime) -> str:
 
 def serialize_product(product: Product) -> ProductRead:
     return ProductRead(
+        tags=product.tags,
         id=product.id,
         post_type=product.post_type,
         title=product.title,
@@ -55,6 +58,8 @@ def list_products(
     keyword: str | None = None,
     category: str | None = None,
     status: ProductStatus | None = None,
+    campus: str | None = None,
+    tag_id: int | None = None,
     page: int = 1,
     page_size: int = 20,
 ) -> list[Product]:
@@ -73,6 +78,10 @@ def list_products(
         statement = statement.where(Product.category == category)
     if status:
         statement = statement.where(Product.status == status)
+    if campus:
+        statement = statement.where(Product.location.contains(campus, autoescape=True))
+    if tag_id is not None:
+        statement = statement.where(Product.tags.any(Tag.id == tag_id))
 
     statement = (
         statement.order_by(Product.created_at.desc(), Product.id.desc())
@@ -94,7 +103,9 @@ def get_product(db: Session, product_id: int) -> Product:
 
 
 def create_product(db: Session, seller: User, payload: ProductCreate) -> Product:
-    product = Product(seller_id=seller.id, **payload.model_dump())
+    values = payload.model_dump()
+    tags = resolve_tags(db, values.pop("tag_ids"))
+    product = Product(seller_id=seller.id, tags=tags, **values)
     db.add(product)
     db.commit()
     return get_product(db, product.id)
@@ -117,7 +128,10 @@ def update_product(
         raise AppError(422, "出售商品的价格必须大于 0")
     if payload.status is not None:
         _ensure_status_editable(db, product, payload.status)
-    for field, value in payload.model_dump(exclude_unset=True).items():
+    values = payload.model_dump(exclude_unset=True)
+    if "tag_ids" in values:
+        product.tags = resolve_tags(db, values.pop("tag_ids"))
+    for field, value in values.items():
         setattr(product, field, value)
     db.commit()
     return get_product(db, product.id)

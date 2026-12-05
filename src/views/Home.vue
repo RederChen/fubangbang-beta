@@ -62,7 +62,7 @@
     <Teleport to="#app-mobile-frame">
       <Transition name="fade">
         <div v-if="isSearchActive" class="search-modal-backdrop" @click="isSearchActive = false">
-          <div class="search-modal-content" @click.stop>
+          <div ref="modalPanel" class="search-modal-content" role="dialog" aria-modal="true" aria-label="搜索校园内容" @click.stop>
             <div class="search-modal-header">
               <div class="modal-search-box">
                 <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor">
@@ -71,6 +71,8 @@
                 </svg>
                 <input
                   v-model="modalSearchKeyword"
+                  ref="modalInput"
+                  aria-label="搜索校园内容"
                   type="text"
                   placeholder="搜索闲置商品、论坛攻略..."
                   class="modal-input"
@@ -79,6 +81,7 @@
                 />
                 <button
                   v-if="modalSearchKeyword"
+                  aria-label="清空搜索"
                   class="modal-clear-btn"
                   @click="modalSearchKeyword = ''"
                 >
@@ -93,22 +96,21 @@
               <div class="hot-searches">
                 <div class="section-title-sm">热门搜索</div>
                 <div class="hot-tags">
-                  <span
+                  <button type="button"
                     v-for="tag in hotKeywords"
                     :key="tag"
                     class="hot-tag"
                     @click="selectKeyword(tag)"
                   >
                     {{ tag }}
-                  </span>
+                  </button>
                 </div>
               </div>
               <div class="history-searches">
-                <div class="section-title-sm">历史搜索</div>
+                <div class="history-heading"><div class="section-title-sm">最近搜索</div><button v-if="historyKeywords.length" type="button" @click="clearHistory">清空</button></div>
                 <div class="history-list">
-                  <span class="history-item" @click="selectKeyword('高数教材')">高数教材</span>
-                  <span class="history-item" @click="selectKeyword('自习室攻略')">自习室攻略</span>
-                  <span class="history-item" @click="selectKeyword('台灯')">台灯</span>
+                  <button v-for="value in historyKeywords" :key="value" type="button" class="history-item" @click="selectKeyword(value)">{{ value }}</button>
+                  <p v-if="!historyKeywords.length" class="history-empty">搜索后会在这里保留最近记录</p>
                 </div>
               </div>
             </div>
@@ -116,8 +118,8 @@
             <!-- 搜索结果预览列表 -->
             <div class="search-results-list" v-else>
               <RequestState v-if="searchLoading || searchError" :loading="searchLoading" :error="searchError" @retry="searchPreview(modalSearchKeyword)" />
-              <button type="button" class="modal-cancel-btn" @click="performModalSearch">查看全部商品结果</button>
-              <button type="button" class="modal-cancel-btn" @click="performForumSearch">查看全部帖子结果</button>
+              <div class="search-result-actions"><button type="button" @click="performModalSearch">查看闲置与求购结果</button>
+              <button type="button" @click="performForumSearch">查看全部帖子结果</button></div>
               <div class="result-category" v-if="filteredProducts.length > 0">
                 <div class="category-header">闲置商品 ({{ filteredProducts.length }})</div>
                 <div
@@ -142,7 +144,7 @@
                   class="search-result-item"
                   @click="navigateToPost(post.id)"
                 >
-                  <img :src="post.image_url" :alt="post.title" class="result-thumb" />
+                  <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="result-thumb" />
                   <div class="result-details">
                     <span class="result-title">{{ post.title }}</span>
                     <span class="result-tag-badge">{{ post.tag }}</span>
@@ -171,7 +173,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue';
+import { ref, nextTick, onMounted, onUnmounted, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import AppHeader from '../components/common/AppHeader.vue';
 import SearchBar from '../components/common/SearchBar.vue';
@@ -189,6 +191,28 @@ const router = useRouter();
 const searchQuery = ref('');
 const isSearchActive = ref(false);
 const modalSearchKeyword = ref('');
+const modalInput = ref<HTMLInputElement | null>(null);
+const modalPanel = ref<HTMLElement | null>(null);
+const historyKeywords = ref<string[]>([]);
+const historyKey = 'campuslink:search-history';
+function rememberSearch() {
+  const value = modalSearchKeyword.value.trim();
+  if (!value) return;
+  historyKeywords.value = [value, ...historyKeywords.value.filter(item => item !== value)].slice(0, 8);
+  try { localStorage.setItem(historyKey, JSON.stringify(historyKeywords.value)); } catch { /* Search remains available without local storage. */ }
+}
+function clearHistory() { historyKeywords.value = []; try { localStorage.removeItem(historyKey); } catch { /* Keep this session usable. */ } }
+function handleSearchKeys(event: KeyboardEvent) {
+  if (!isSearchActive.value) return;
+  if (event.key === 'Escape') { event.preventDefault(); isSearchActive.value = false; return; }
+  if (event.key !== 'Tab' || !modalPanel.value) return;
+  const controls = [...modalPanel.value.querySelectorAll<HTMLElement>('input, button:not(:disabled), a[href], select')].filter(el => el.offsetParent !== null);
+  const first = controls[0], last = controls[controls.length - 1];
+  if (!first || !last) return;
+  const outside = !modalPanel.value.contains(document.activeElement);
+  if (event.shiftKey && (document.activeElement === first || outside)) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && (document.activeElement === last || outside)) { event.preventDefault(); first.focus(); }
+}
 const toastMessage = ref('');
 
 const products = ref<Product[]>([]);
@@ -227,23 +251,28 @@ const handlePostDetail = (post: ForumPost) => {
 
 const selectKeyword = (kw: string) => {
   modalSearchKeyword.value = kw;
+  rememberSearch();
 };
 
 const performModalSearch = () => {
+  rememberSearch();
   isSearchActive.value = false;
   void router.push({ path: '/idle', query: { keyword: modalSearchKeyword.value.trim() } });
 };
 const performForumSearch = () => {
+  rememberSearch();
   isSearchActive.value = false;
   void router.push({ path: '/forum', query: { keyword: modalSearchKeyword.value.trim() } });
 };
 
 const navigateToProduct = (id: number) => {
+  rememberSearch();
   isSearchActive.value = false;
   router.push(`/product/${id}`);
 };
 
 const navigateToPost = (id: number) => {
+  rememberSearch();
   isSearchActive.value = false;
   router.push(`/forum/${id}`);
 };
@@ -286,8 +315,20 @@ function searchPreview(value: string) {
   }, 300);
 }
 watch(modalSearchKeyword, searchPreview);
-onMounted(() => { void loadProducts(); void loadForum(); });
-onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
+watch(isSearchActive, async (open) => {
+  await nextTick();
+  if (open) modalInput.value?.focus();
+  else document.querySelector<HTMLInputElement>('.home-page .search-input')?.focus();
+});
+onMounted(() => {
+  window.addEventListener('keydown', handleSearchKeys);
+  void loadProducts(); void loadForum();
+  try {
+    const stored = JSON.parse(localStorage.getItem(historyKey) || '[]');
+    if (Array.isArray(stored)) historyKeywords.value = [...new Set(stored.filter((value: unknown) => typeof value === 'string' && value.trim() && value.length <= 120))].slice(0, 8) as string[];
+  } catch { /* An invalid local history does not prevent search. */ }
+});
+onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEventListener('keydown', handleSearchKeys); });
 
 </script>
 
@@ -329,11 +370,14 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
   justify-content: center;
   align-items: flex-start;
   overflow: hidden;
+  padding: 44px 12px 76px;
 }
 
 .search-modal-content {
   width: 100%;
-  height: 100%;
+  max-height: 100%;
+  min-height: 240px;
+  border-radius: 20px;
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -344,9 +388,10 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
 .search-modal-header {
   display: flex;
   align-items: center;
-  padding: 12px 16px;
+  padding: 10px 12px;
+  flex-shrink: 0;
   border-bottom: 1px solid #F1F5F9;
-  gap: 12px;
+  gap: 8px;
   position: sticky;
   top: 0;
   background-color: #FFFFFF;
@@ -354,6 +399,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
 }
 
 .modal-search-box {
+  min-width: 0;
   flex: 1;
   display: flex;
   align-items: center;
@@ -371,6 +417,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
 }
 
 .modal-input {
+  min-width: 0;
   flex: 1;
   border: none;
   background: transparent;
@@ -391,10 +438,10 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
 }
 
 .search-suggestions {
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .section-title-sm {
@@ -431,6 +478,11 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); });
 .search-results-list {
   padding: 12px 16px;
 }
+.history-heading { display: flex; align-items: baseline; justify-content: space-between; }
+.history-heading button { font-size: 11px; color: #6a7b70; }
+.history-empty { color: #94a096; font-size: 12px; margin: 0; }
+.search-result-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+.search-result-actions button { flex: 1; border-radius: 10px; background: #f1f8f2; padding: 9px 6px; color: #297943; font-size: 11px; }
 
 .category-header {
   font-size: 12px;
