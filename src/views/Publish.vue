@@ -220,6 +220,7 @@
       </section>
 
       <!-- 4. 交易信息区域 -->
+      <TagPicker v-model="selectedTags" :disabled="uploading || isSubmitting" />
       <section class="form-section" id="secTrade">
         <h2 class="section-title">交易信息</h2>
 
@@ -309,6 +310,8 @@ import { createProduct, updateProduct, getProductDetail, hasProductImage, produc
 import { errorMessage } from '../api/request';
 import { useUserStore } from '../stores/user';
 import RequestState from '../components/common/RequestState.vue';
+import TagPicker from '../components/common/TagPicker.vue';
+import { campusChoices, validCampus } from '../api/campus';
 import { useProductCover } from '../composables/useProductCover';
 import type { ProductType } from '../types';
 const router = useRouter();
@@ -326,12 +329,13 @@ const titleLengthError = computed(() => normalizedTitle.value.length > 30
 const description = ref('');
 const price = ref('');
 const selectedCategory = ref('');
-const selectedCampus = ref('旗山校区');
+const selectedCampus = ref(validCampus(route.query.campus) || '旗山校区');
+const selectedTags = ref<number[]>([]);
 const locationDetail = ref('');
 const acceptBargain = ref(true);
 const focusedField = ref('');
 const categories = productCategories;
-const campusList = ['旗山校区', '铜盘校区', '怡山校区'];
+const campusList = campusChoices;
 const errors = reactive({ photos: '', title: '', price: '', category: '' });
 const isSubmitting = ref(false);
 const { photoList, uploading, triggerFileInput, onFilesSelected, removePhoto, setCover }
@@ -352,7 +356,7 @@ function saveDraft() {
   try {
     localStorage.setItem(draftKey.value, JSON.stringify({ post_type: postType.value, title: title.value, description: description.value, price: price.value,
       category: selectedCategory.value, campus: selectedCampus.value, location: locationDetail.value,
-      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '' }));
+      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '', tag_ids: selectedTags.value }));
     showToastMsg('草稿已保存到本机，下次发布时可继续编辑');
   } catch { showToastMsg('草稿保存失败，请检查浏览器存储空间'); }
 }
@@ -369,6 +373,7 @@ async function loadExisting() {
     description.value = item.description || '';
     price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
     selectedCategory.value = item.category;
+    selectedTags.value = (item.tags || []).map(tag => tag.id);
     setCover(hasProductImage(item) ? item.image_url : null);
     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
     locationDetail.value = (item.location || '').replace(`福州大学${selectedCampus.value}`, '').trim();
@@ -391,6 +396,7 @@ async function handleSubmit() {
     const payload = {
       title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
       price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '',
+      tag_ids: selectedTags.value,
       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
     };
     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
@@ -410,6 +416,7 @@ onMounted(async () => {
     price.value = typeof data.price === 'string' ? data.price : '';
     selectedCategory.value = productCategories.includes(data.category) ? data.category : '';
     selectedCampus.value = campusList.includes(data.campus) ? data.campus : '旗山校区';
+    selectedTags.value = Array.isArray(data.tag_ids) ? [...new Set(data.tag_ids.filter((id: unknown) => typeof id === 'number' && Number.isInteger(id) && id > 0))].slice(0, 3) as number[] : [];
     locationDetail.value = typeof data.location === 'string' ? data.location : '';
     acceptBargain.value = data.acceptBargain !== false;
     setCover(typeof data.image === 'string' && data.image.startsWith('/api/uploads/') ? data.image : null);

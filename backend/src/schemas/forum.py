@@ -5,11 +5,13 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from src.schemas.user import SellerInfo
+from src.schemas.tag import TagIds, TagRead
 
 ForumCategory = Literal["备考", "新生", "宿舍", "学习", "生活"]
 
 
 class PostWrite(BaseModel):
+    tag_ids: TagIds = Field(default_factory=list)
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     title: str = Field(min_length=1, max_length=120)
     content: str = Field(min_length=1, max_length=10000)
@@ -30,6 +32,7 @@ class CommentWrite(BaseModel):
 
 
 class PostRead(BaseModel):
+    tags: list[TagRead] = Field(default_factory=list)
     id: int
     title: str
     content: str

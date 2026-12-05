@@ -10,14 +10,16 @@ from src.schemas.common import ApiResponse, success
 from src.schemas.forum import CommentPage, CommentRead, CommentWrite, ForumCategory, PostPage, PostRead, PostWrite
 from src.services.forum_service import ensure_owner, get_post, list_posts, read_comment, read_post
 from src.services.activity_service import notify
+from src.services.tag_service import resolve_tags
 
 router = APIRouter(prefix="/forum", tags=["Forum"])
 
 
 @router.get("/posts", response_model=ApiResponse[PostPage])
 def posts(db: DatabaseSession, keyword: str | None = Query(None, max_length=120),
-          category: ForumCategory | None = None, page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
-    return success(list_posts(db, keyword=keyword, category=category, page=page, page_size=page_size))
+          category: ForumCategory | None = None, tag_id: int | None = Query(None, gt=0),
+          page: int = Query(1, ge=1), page_size: int = Query(20, ge=1, le=100)):
+    return success(list_posts(db, keyword=keyword, category=category, tag_id=tag_id, page=page, page_size=page_size))
 
 
 @router.get("/posts/mine", response_model=ApiResponse[PostPage])
@@ -27,7 +29,9 @@ def my_posts(db: DatabaseSession, user: CurrentUser, page: int = Query(1, ge=1),
 
 @router.post("/posts", response_model=ApiResponse[PostRead], status_code=201)
 def create_post(payload: PostWrite, db: DatabaseSession, user: CurrentUser):
-    post = ForumPost(author_id=user.id, **payload.model_dump())
+    values = payload.model_dump()
+    tags = resolve_tags(db, values.pop("tag_ids"))
+    post = ForumPost(author_id=user.id, tags=tags, **values)
     db.add(post)
     db.commit()
     return success(read_post(db, get_post(db, post.id)), code=201, message="帖子发布成功")
@@ -42,7 +46,10 @@ def post_detail(post_id: int, db: DatabaseSession):
 def update_post(post_id: int, payload: PostWrite, db: DatabaseSession, user: CurrentUser):
     post = get_post(db, post_id, lock=True)
     ensure_owner(post.author_id, user.id)
-    for key, value in payload.model_dump().items():
+    values = payload.model_dump(exclude={"tag_ids"})
+    if "tag_ids" in payload.model_fields_set:
+        post.tags = resolve_tags(db, payload.tag_ids)
+    for key, value in values.items():
         setattr(post, key, value)
     db.commit()
     return success(read_post(db, post), message="帖子已更新")

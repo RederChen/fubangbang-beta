@@ -6,6 +6,7 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_valida
 
 from src.models.product import ProductStatus, ProductType
 from src.schemas.user import SellerInfo
+from src.schemas.tag import TagIds, TagRead
 
 
 # ECMAScript WhiteSpace + LineTerminator, matching String.prototype.trim().
@@ -29,6 +30,7 @@ def normalize_product_title(value: object) -> str:
 
 
 class ProductCreate(BaseModel):
+    tag_ids: TagIds = Field(default_factory=list)
     model_config = ConfigDict(extra="forbid")
     post_type: ProductType = ProductType.SELLING
     title: Annotated[str, BeforeValidator(normalize_product_title)] = Field(
@@ -61,6 +63,7 @@ class ProductCreate(BaseModel):
 
 
 class ProductUpdate(BaseModel):
+    tag_ids: TagIds | None = None
     # Type is immutable after creation; unknown or misspelled fields are rejected.
     model_config = ConfigDict(extra="forbid")
     # The default represents omission only. A supplied null runs the validator
@@ -80,7 +83,7 @@ class ProductUpdate(BaseModel):
 
     @model_validator(mode="after")
     def reject_null_required_fields(self):
-        for field in ("price", "category", "image_url", "status"):
+        for field in ("price", "category", "image_url", "status", "tag_ids"):
             if field in self.model_fields_set and getattr(self, field) is None:
                 raise ValueError(f"{field} 不能为 null")
         if self.category is not None:
@@ -95,6 +98,7 @@ class ProductStatusUpdate(BaseModel):
 
 
 class ProductRead(BaseModel):
+    tags: list[TagRead] = Field(default_factory=list)
     id: int
     post_type: ProductType = ProductType.SELLING
     title: str

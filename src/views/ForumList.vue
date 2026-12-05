@@ -6,6 +6,7 @@
     <div class="forum-actions"><RouterLink class="forum-button" :to="mine ? '/forum' : { path: '/my-posts', query: { from: route.fullPath } }">{{ mine ? '浏览全部帖子' : '我的帖子' }}</RouterLink></div>
     <form v-if="!mine" class="forum-search" @submit.prevent="search"><input v-model="keyword" aria-label="搜索帖子" maxlength="120" placeholder="搜索标题或正文" /><button class="forum-button" type="submit">搜索</button></form>
     <nav v-if="!mine" class="forum-tabs" aria-label="帖子分类"><button v-for="cat in ['全部', ...forumCategories]" :key="cat" :class="{ active: category === cat }" :aria-pressed="category === cat" @click="chooseCategory(cat)">{{ cat }}</button></nav>
+    <TagFilter v-if="!mine" :model-value="selectedTag" @update:model-value="chooseTag" />
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <RequestState v-else-if="!posts.length" :empty-text="mine ? '还没有发布帖子，写下你的第一篇校园经验吧' : '没有找到帖子，试试其他关键词或分类'" />
     <div v-else class="forum-posts"><article v-for="post in posts" :key="post.id"><ForumPostCard :post="post" @click="router.push(`/forum/${post.id}`)" /><div v-if="mine" class="forum-actions"><RouterLink :to="`/forum/${post.id}/edit`" class="forum-button">编辑帖子</RouterLink></div></article></div>
@@ -20,6 +21,7 @@ import { errorMessage } from '../api/request';
 import type { ForumPost } from '../types';
 import ForumPostCard from '../components/forum/ForumPostCard.vue';
 import RequestState from '../components/common/RequestState.vue';
+import TagFilter from '../components/common/TagFilter.vue';
 import '../styles/forum.css';
 const props = defineProps<{ mine?: boolean }>();
 const route = useRoute(), router = useRouter();
@@ -31,24 +33,27 @@ const returnTo = computed(() => {
 });
 const posts = ref<ForumPost[]>([]), keyword = ref(''), category = ref('全部');
 const page = ref(1), total = ref(0), loading = ref(false), error = ref('');
+const selectedTag = computed(() => typeof route.query.tag_id === 'string' && /^[1-9]\d*$/.test(route.query.tag_id) ? route.query.tag_id : '');
 let version = 0;
 async function load() {
   const current = ++version;
   loading.value = true; error.value = ''; posts.value = [];
   try {
-    const data = props.mine ? await getMyForumPosts(page.value) : await getForumPosts({ keyword: keyword.value.trim(), category: category.value === '全部' ? undefined : category.value, page: page.value });
+    const data = props.mine ? await getMyForumPosts(page.value) : await getForumPosts({ keyword: keyword.value.trim(), category: category.value === '全部' ? undefined : category.value,
+      tag_id: selectedTag.value ? Number(selectedTag.value) : undefined, page: page.value });
     if (current !== version) return;
     posts.value = data.items; total.value = data.total;
   } catch (e) { if (current === version) error.value = errorMessage(e); }
   finally { if (current === version) loading.value = false; }
 }
 function navigate(nextPage: number, nextCategory = category.value) {
-  void router.push({ path: props.mine ? '/my-posts' : '/forum', query: { from: props.mine ? returnTo.value : undefined, keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === '全部' || props.mine ? undefined : nextCategory, page: nextPage > 1 ? String(nextPage) : undefined } });
+  void router.push({ path: props.mine ? '/my-posts' : '/forum', query: { from: props.mine ? returnTo.value : undefined, keyword: props.mine ? undefined : keyword.value.trim() || undefined, category: nextCategory === '全部' || props.mine ? undefined : nextCategory, tag_id: props.mine ? undefined : selectedTag.value || undefined, page: nextPage > 1 ? String(nextPage) : undefined } });
 }
 function search() { if (String(route.query.keyword || '') === keyword.value.trim() && page.value === 1) void load(); else navigate(1); }
 function chooseCategory(cat: string) { navigate(1, cat); }
 function changePage(next: number) { navigate(next); }
-watch(() => [props.mine, route.query.keyword, route.query.category, route.query.page], () => {
+function chooseTag(value: string) { void router.push({ path: '/forum', query: { ...route.query, tag_id: value || undefined, page: undefined } }); }
+watch(() => [props.mine, route.query.keyword, route.query.category, route.query.page, route.query.tag_id], () => {
   keyword.value = String(route.query.keyword || '');
   const cat = String(route.query.category || '');
   category.value = forumCategories.some(c => c === cat) ? cat : '全部';

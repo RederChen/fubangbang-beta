@@ -2,7 +2,7 @@ import { request } from './request';
 import type { ForumCategory, ForumComment, ForumPage, ForumPost, ForumPostPayload } from '../types';
 
 export const forumCategories: ForumCategory[] = ['备考', '新生', '宿舍', '学习', '生活'];
-export async function getForumPosts(query: { keyword?: string; category?: string; page?: number; page_size?: number } = {}, signal?: AbortSignal) {
+export async function getForumPosts(query: { keyword?: string; category?: string; tag_id?: number; page?: number; page_size?: number } = {}, signal?: AbortSignal) {
   const params = new URLSearchParams();
   Object.entries(query).forEach(([key, value]) => { if (value !== undefined && value !== '') params.set(key, String(value)); });
   return (await request<ForumPage<ForumPost>>(`/forum/posts?${params}`, { signal })).data;

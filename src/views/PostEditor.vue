@@ -8,6 +8,7 @@
         <label class="forum-field">分类<select v-model="form.category" aria-label="帖子分类"><option v-for="cat in forumCategories" :key="cat">{{ cat }}</option></select></label>
         <label class="forum-field">正文<textarea v-model="form.content" aria-label="帖子正文" maxlength="10000" rows="12" required placeholder="写下具体的经验、地点或实用建议…" /></label>
         <p class="forum-count">{{ form.content.length }} / 10000</p>
+        <TagPicker v-model="selectedTags" :disabled="saving || uploading" />
         <label class="forum-field">封面（可选）<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="帖子封面" @change="chooseImage" /></label>
         <p class="forum-subtitle">支持一张 JPEG、PNG 或 WebP 图片，大小不超过 5 MB。正文以纯文本保存。</p>
         <img v-if="form.image_url" :src="form.image_url" alt="帖子封面预览" class="forum-cover" />
@@ -28,27 +29,32 @@ import { uploadImage } from '../api/product';
 import { errorMessage } from '../api/request';
 import type { ForumPostPayload } from '../types';
 import RequestState from '../components/common/RequestState.vue';
+import TagPicker from '../components/common/TagPicker.vue';
 import '../styles/forum.css';
 const route = useRoute(), router = useRouter(), session = useUserStore();
 const id = computed(() => route.params.id ? String(route.params.id) : undefined);
 const draftKey = computed(() => `campuslink:forum-draft:${session.user?.id}`);
 const form = reactive<ForumPostPayload>({ title: '', content: '', category: '生活', image_url: '' });
+const selectedTags = ref<number[]>([]);
 const loading = ref(false), loadError = ref(''), saving = ref(false), uploading = ref(false), error = ref(''), message = ref('');
 let version = 0;
 async function load() {
   const current = ++version; loadError.value = ''; error.value = ''; message.value = ''; loading.value = true;
   Object.assign(form, { title: '', content: '', category: '生活', image_url: '' });
+  selectedTags.value = [];
   try {
     if (id.value) {
       const post = await getForumPost(id.value);
       if (current !== version) return;
       if (post.author.id !== session.user?.id) throw new Error('只能编辑自己发布的帖子');
       Object.assign(form, { title: post.title, content: post.content || '', category: post.category, image_url: post.image_url });
+      selectedTags.value = (post.tags || []).map(tag => tag.id);
     } else {
       const draft = JSON.parse(localStorage.getItem(draftKey.value) || 'null');
       if (draft && typeof draft.title === 'string' && typeof draft.content === 'string' && forumCategories.includes(draft.category)) {
         Object.assign(form, { title: draft.title.slice(0, 120), content: draft.content.slice(0, 10000), category: draft.category, image_url: typeof draft.image_url === 'string' && /^\/api\/uploads\/[a-f0-9]{32}\.webp$/.test(draft.image_url) ? draft.image_url : '' });
         message.value = '已恢复本机草稿';
+        selectedTags.value = Array.isArray(draft.tag_ids) ? [...new Set(draft.tag_ids.filter((id: unknown) => typeof id === 'number' && Number.isInteger(id) && id > 0))].slice(0, 3) as number[] : [];
       }
     }
   } catch (e) { if (current === version) { if (id.value) loadError.value = errorMessage(e); else error.value = '无法读取本机草稿，可以直接写新帖子'; } }
@@ -56,7 +62,7 @@ async function load() {
 }
 function saveDraft() {
   error.value = '';
-  try { localStorage.setItem(draftKey.value, JSON.stringify(form)); message.value = '草稿已保存'; }
+  try { localStorage.setItem(draftKey.value, JSON.stringify({ ...form, tag_ids: selectedTags.value })); message.value = '草稿已保存'; }
   catch { error.value = '浏览器存储不可用，草稿未保存'; }
 }
 async function chooseImage(event: Event) {
@@ -73,7 +79,7 @@ async function submit() {
   if (saving.value || uploading.value || !form.title.trim() || !form.content.trim()) return;
   saving.value = true; error.value = ''; message.value = '';
   try {
-    const post = await saveForumPost({ ...form, title: form.title.trim(), content: form.content.trim() }, id.value);
+    const post = await saveForumPost({ ...form, title: form.title.trim(), content: form.content.trim(), tag_ids: selectedTags.value }, id.value);
     if (!id.value) { try { localStorage.removeItem(draftKey.value); } catch { /* The server save already succeeded. */ } }
     await router.replace(`/forum/${post.id}`);
   } catch (e) { error.value = errorMessage(e); }

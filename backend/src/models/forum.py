@@ -5,6 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.database.base import Base
 from src.models.user import User
+from src.models.tag import Tag
 
 
 class ForumPost(Base):
@@ -20,6 +21,9 @@ class ForumPost(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     author: Mapped[User] = relationship()
+    tags: Mapped[list[Tag]] = relationship(
+        secondary="forum_post_tags", lazy="selectin", order_by="Tag.id", passive_deletes=True,
+    )
     comments: Mapped[list["ForumComment"]] = relationship(back_populates="post", cascade="all, delete-orphan", passive_deletes=True)
 
 

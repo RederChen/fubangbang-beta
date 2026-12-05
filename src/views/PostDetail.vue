@@ -9,6 +9,7 @@
         <div v-if="isOwner" class="forum-actions"><RouterLink class="forum-button" :to="`/forum/${post.id}/edit`">编辑帖子</RouterLink><button class="forum-button danger" @click="confirmDelete = { kind: 'post', id: post.id }">删除帖子</button></div>
         <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="forum-cover" />
         <div class="forum-body">{{ post.content }}</div>
+        <TagList :tags="post.tags" />
         <LikeButton :key="post.id" kind="post" :id="post.id" />
       </article>
       <section class="forum-panel" aria-label="讨论区">
@@ -42,6 +43,7 @@ import type { ForumPost, ForumComment } from '../types';
 import RequestState from '../components/common/RequestState.vue';
 import AppDialog from '../components/common/AppDialog.vue';
 import LikeButton from '../components/common/LikeButton.vue';
+import TagList from '../components/common/TagList.vue';
 import '../styles/forum.css';
 const route = useRoute(), router = useRouter(), session = useUserStore();
 const post = ref<ForumPost | null>(null), loading = ref(false), error = ref('');

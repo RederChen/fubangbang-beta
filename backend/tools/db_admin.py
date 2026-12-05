@@ -46,7 +46,7 @@ def table_rows(connection, table, *, include_post_type=None):
     columns = [c for c in table.columns if not (
         table.name == 'products' and c.name == 'post_type' and
         (include_post_type is False or c.name not in available))]
-    return connection.execute(select(*columns).order_by(table.c.id)).mappings().all()
+    return connection.execute(select(*columns).order_by(*table.primary_key.columns)).mappings().all()
 
 
 def snapshot(connection, *, missing_as_empty=False, include_post_type=None):
@@ -68,7 +68,7 @@ def ensure_empty(connection):
         raise RuntimeError('Destination contains unrelated tables; refusing to change it')
     for name in names:
         table = Base.metadata.tables[name]
-        if connection.execute(select(table.c.id).limit(1)).first():
+        if connection.execute(select(*table.primary_key.columns).limit(1)).first():
             raise RuntimeError('Destination database contains data; refusing to overwrite it')
 
 
@@ -99,11 +99,12 @@ def sqlite_migrate(source, backup_root):
                      for key, value in row.items()}
                     for row in table_rows(source_connection, table)] if table.name in source_tables else []
             if rows: destination.execute(table.insert(), rows)
-            quoted = destination.dialect.identifier_preparer.quote(table.name)
-            destination.execute(text(
-                f"SELECT setval(pg_get_serial_sequence(:table, 'id'), "
-                f"COALESCE((SELECT MAX(id) FROM {quoted}), 1), EXISTS(SELECT 1 FROM {quoted}))"
-            ), {'table': table.name})
+            if 'id' in table.c:
+                quoted = destination.dialect.identifier_preparer.quote(table.name)
+                destination.execute(text(
+                    f"SELECT setval(pg_get_serial_sequence(:table, 'id'), "
+                    f"COALESCE((SELECT MAX(id) FROM {quoted}), 1), EXISTS(SELECT 1 FROM {quoted}))"
+                ), {'table': table.name})
         if snapshot(destination, include_post_type=include_type) != before:
             raise RuntimeError('Migrated data verification failed; destination transaction rolled back')
     copied.dispose(); target.dispose()
