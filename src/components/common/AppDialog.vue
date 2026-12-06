@@ -22,7 +22,7 @@ onUnmounted(() => dialog.value?.close());
 </script>
 
 <style scoped>
-.app-dialog { margin: auto; width: min(400px, calc(100vw - 32px)); max-height: 80vh; padding: var(--space-lg); border: 1px solid var(--color-border-regular); border-radius: var(--radius-xl); background: var(--color-bg-card); color: var(--color-text-main); line-height: 1.8; }
+.app-dialog { margin: auto; width: min(400px, calc(100vw - 32px)); max-height: 80vh; overflow-y: auto; overflow-x: hidden; overflow-wrap: anywhere; padding: var(--space-lg); border: 1px solid var(--color-border-regular); border-radius: var(--radius-xl); background: var(--color-bg-card); color: var(--color-text-main); line-height: 1.8; }
 .app-dialog::backdrop { background: var(--color-dialog-backdrop); }
 header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-base); }
 h2 { font-size: var(--font-size-lg); }

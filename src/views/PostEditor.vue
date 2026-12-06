@@ -1,23 +1,30 @@
 <template>
   <div class="forum-page forum-editor-page">
     <header class="forum-heading"><RouterLink :to="id ? `/forum/${id}` : '/forum'">返回</RouterLink><h1>{{ id ? '编辑帖子' : '写帖子' }}</h1></header>
+    <div class="forum-editor-body">
     <RequestState v-if="loading || loadError" :loading="loading" :error="loadError" @retry="load" />
-    <form v-else class="forum-panel" @submit.prevent="submit">
+    <form v-else id="forum-post-editor-form" class="forum-panel" :aria-busy="saving" @submit.prevent="submit">
       <fieldset :disabled="saving || uploading">
         <label class="forum-field">标题<input v-model="form.title" aria-label="帖子标题" maxlength="120" required placeholder="你想分享什么校园经验？" /></label>
         <label class="forum-field">分类<select v-model="form.category" aria-label="帖子分类"><option v-for="cat in forumCategories" :key="cat">{{ cat }}</option></select></label>
-        <label class="forum-field">正文<textarea v-model="form.content" aria-label="帖子正文" maxlength="10000" rows="12" required placeholder="写下具体的经验、地点或实用建议…" /></label>
+        <label class="forum-field">正文<textarea v-model="form.content" aria-label="帖子正文" maxlength="10000" rows="6" required placeholder="写下具体的经验、地点或实用建议…" /></label>
         <p class="forum-count">{{ form.content.length }} / 10000</p>
         <TagPicker v-model="selectedTags" :disabled="saving || uploading" />
         <label class="forum-field">封面（可选）<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="帖子封面" @change="chooseImage" /></label>
         <p class="forum-subtitle">支持一张 JPEG、PNG 或 WebP 图片，大小不超过 5 MB。正文以纯文本保存。</p>
         <img v-if="form.image_url" :src="form.image_url" alt="帖子封面预览" class="forum-cover" />
         <button v-if="form.image_url" class="forum-button" type="button" @click="form.image_url = ''">移除封面</button>
-        <div class="forum-actions"><button v-if="!id" class="forum-button" type="button" @click="saveDraft">存草稿</button><button class="forum-button primary" type="submit" :disabled="!form.title.trim() || !form.content.trim()">{{ saving ? '保存中…' : id ? '保存修改' : '发布帖子' }}</button></div>
       </fieldset>
-      <p v-if="uploading" role="status">封面上传中…</p><p v-if="error" class="forum-error" role="alert">{{ error }}</p><p v-if="message" class="forum-success" role="status">{{ message }}</p>
       <p v-if="!id" class="forum-subtitle">草稿只保存在当前浏览器中，发布成功后清除。离开前可先存草稿。</p>
     </form>
+    </div>
+    <div v-if="uploading || error || message" class="forum-editor-feedback">
+      <p v-if="uploading" role="status">封面上传中…</p><p v-if="error" class="forum-error" role="alert">{{ error }}</p><p v-if="message" class="forum-success" role="status">{{ message }}</p>
+    </div>
+    <footer v-if="!loading && !loadError" class="forum-editor-footer">
+      <button v-if="!id" class="forum-button" type="button" :disabled="saving || uploading" @click="saveDraft">存草稿</button>
+      <button class="forum-button primary" form="forum-post-editor-form" type="submit" :disabled="saving || uploading || !form.title.trim() || !form.content.trim()">{{ saving ? '保存中…' : id ? '保存修改' : '发布帖子' }}</button>
+    </footer>
   </div>
 </template>
 <script setup lang="ts">
@@ -88,4 +95,15 @@ async function submit() {
 watch(id, () => void load(), { immediate: true });
 onUnmounted(() => version++);
 </script>
-<style scoped>fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }</style>
+<style scoped>
+.forum-editor-page { height: 100%; min-height: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+.forum-editor-page > .forum-heading { flex-shrink: 0; margin: 0; padding: 10px 16px; min-height: 56px; }
+.forum-editor-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 12px 16px; overscroll-behavior: contain; }
+.forum-editor-body .forum-panel { margin-bottom: 0; }
+.forum-editor-body textarea { min-height: 160px; max-height: 320px; }
+.forum-editor-footer { flex-shrink: 0; display: flex; gap: 12px; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); border-top: 1px solid #e6ece6; background: #fff; }
+.forum-editor-footer button { min-height: 44px; }
+.forum-editor-footer .primary { flex: 1; }
+.forum-editor-feedback { flex-shrink: 0; max-height: 88px; overflow-y: auto; padding: 8px 16px; font-size: 13px; }
+fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+</style>

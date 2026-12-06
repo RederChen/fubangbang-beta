@@ -4,9 +4,7 @@
     <header class="page-top-bar">
       <div class="top-title-row">
         <h2 class="page-main-title">闲置与求购</h2>
-        <label class="campus-switch"><span>校区</span><select v-model="activeCampus" aria-label="校区筛选">
-          <option value="">全部校区</option><option v-for="campus in campusChoices" :key="campus" :value="campus">{{ campus }}</option>
-        </select></label>
+        <div class="campus-switch"><span>校区</span><FilterSelect v-model="activeCampus" :options="campusOptions" label="校区筛选" title="选择校区" /></div>
       </div>
 
       <TagFilter :model-value="activeTag" @update:model-value="updateFilters({ tag_id: $event || undefined })" />
@@ -102,12 +100,14 @@ import { useRouter, useRoute } from 'vue-router';
 import ProductCard from '../components/product/ProductCard.vue';
 import RequestState from '../components/common/RequestState.vue';
 import TagFilter from '../components/common/TagFilter.vue';
+import FilterSelect from '../components/common/FilterSelect.vue';
 import { campusChoices, validCampus } from '../api/campus';
 import { getProductList, productCategories } from '../api/product';
 import { errorMessage } from '../api/request';
 import type { Product, ProductType } from '../types';
 const router = useRouter();
 const route = useRoute();
+const campusOptions = [{ value: '', label: '全部校区' }, ...campusChoices.map(campus => ({ value: campus, label: campus }))];
 const typeChoices = [{ value: '', label: '全部信息' }, { value: 'SELLING', label: '出售' }, { value: 'WANTED', label: '求购' }] as const;
 const activeType = computed<ProductType | ''>(() => route.query.post_type === 'WANTED' ? 'WANTED' : route.query.post_type === 'SELLING' ? 'SELLING' : '');
 function changeType(value: ProductType | '') { void router.replace({ path: '/idle', query: { ...route.query, post_type: value || undefined } }); }

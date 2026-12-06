@@ -50,6 +50,13 @@ async function api(route, method = 'GET', data, token) {
   return body.data;
 }
 async function go(route) { await page.goto(base + route, { waitUntil: 'networkidle0' }); }
+async function chooseFilter(selector, value) {
+  await page.click(selector);
+  await page.waitForSelector('.filter-select-sheet', { visible: true });
+  const options = await page.$$('.filter-select-option');
+  for (const option of options) if (await option.evaluate((el, expected) => el.dataset.value === expected, value)) { await option.click(); return; }
+  throw new Error(`Missing filter value: ${value}`);
+}
 async function fill(selector, value) {
   await page.waitForSelector(selector, { visible: true });
   await page.$eval(selector, el => { el.value = ''; el.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -160,36 +167,36 @@ try {
   const old = await api('/products', 'POST', { title: '旧版无标签信息', category: '教材', price: 8, location: '图书馆' }, owner);
   await go('/idle');
   for (const campus of ['旗山校区', '铜盘校区', '怡山校区']) {
-    await page.select('[aria-label="校区筛选"]', campus);
+    await chooseFilter('[aria-label="校区筛选"]', campus);
     await page.waitForFunction(c => document.querySelector('.result-count') && !document.body.textContent.includes('正在加载') && [...document.querySelectorAll('.product-title')].some(el => el.textContent.includes(c)), {}, campus);
     const titles = await page.$$eval('.product-title', els => els.map(el => el.textContent.trim()));
     for (const item of campusItems) assert.equal(titles.includes(item.title), item.location.includes(campus));
     assert(!titles.includes(old.title));
   }
   await record('S2-10', 'Switch the market through Qishan, Tongpan and Yishan.', 'Each campus shows matching posts and excludes the other campus fixtures.', 'All three campus choices changed the actual results; unknown-location legacy content was not assigned a guessed campus.');
-  await page.select('[aria-label="校区筛选"]', ''); await page.waitForFunction(() => [...document.querySelectorAll('.product-title')].some(el => el.textContent.includes('旧版无标签信息')));
+  await chooseFilter('[aria-label="校区筛选"]', ''); await page.waitForFunction(() => [...document.querySelectorAll('.product-title')].some(el => el.textContent.includes('旧版无标签信息')));
   await record('S2-11', 'Switch back to All Campuses.', 'Legacy content without an explicit campus remains available.', 'The original untagged, unspecified-campus record remained visible under All Campuses.');
 
-  await page.select('[aria-label="校区筛选"]', '旗山校区'); await click('.post-type-tabs button', '求购');
-  await click('.cat-tab-pill', '教材'); await page.select('[aria-label="按共享标签筛选"]', String(math.id));
+  await chooseFilter('[aria-label="校区筛选"]', '旗山校区'); await click('.post-type-tabs button', '求购');
+  await click('.cat-tab-pill', '教材'); await chooseFilter('[aria-label="按共享标签筛选"]', String(math.id));
   await fill('[aria-label="搜索闲置"]', '校区验收'); await page.click('.market-search button');
   await waitCards([campusItems[0].title]); const filteredUrl = new URL(page.url()).pathname + new URL(page.url()).search;
   await record('S2-12', 'Combine campus, wanted type, category, keyword and shared tag.', 'Only the fixture satisfying all five filters is listed.', 'The combined filter returned exactly the Qishan wanted textbook fixture.');
   await page.reload({ waitUntil: 'networkidle0' }); await waitCards([campusItems[0].title]);
-  assert.equal(await page.$eval('[aria-label="校区筛选"]', el => el.value), '旗山校区');
+  assert.equal(await page.$eval('[aria-label="校区筛选"]', el => el.dataset.value), '旗山校区');
   await page.click('.product-card'); await page.waitForSelector('.item-title'); await page.click('[aria-label="返回"]');
   await waitCards([campusItems[0].title]); assert.equal(new URL(page.url()).pathname + new URL(page.url()).search, filteredUrl);
   await record('S2-13', 'Refresh filtered results, open a detail and use its return button.', 'The URL and all selected filters survive refresh and return.', 'Returning from detail restored the exact filtered market URL and result.');
-  await page.select('[aria-label="校区筛选"]', '怡山校区');
+  await chooseFilter('[aria-label="校区筛选"]', '怡山校区');
   await fill('[aria-label="搜索闲置"]', '不存在的资源'); await page.click('.market-search button'); await text('当前筛选下暂无');
   await click('.reset-btn', '清除筛选，查看全部信息');
   await page.waitForFunction(() => location.pathname === '/idle' && !location.search); await page.waitForSelector('.product-card');
   await record('S2-14', 'Search for an absent result and clear filters.', 'A useful empty state resets all filters.', 'The empty-state action restored the unfiltered market list.');
 
-  await go('/forum'); await page.select('[aria-label="按共享标签筛选"]', String(english.id));
+  await go('/forum'); await chooseFilter('[aria-label="按共享标签筛选"]', String(english.id));
   await page.waitForSelector('.forum-post-card'); await text('高数复习经验');
   assert.equal(new URL(page.url()).searchParams.get('tag_id'), String(english.id));
-  await page.select('[aria-label="按共享标签筛选"]', String(math.id)); await text('没有找到帖子');
+  await chooseFilter('[aria-label="按共享标签筛选"]', String(math.id)); await text('没有找到帖子');
   await record('S2-15', 'Filter the forum by English, then by Math after editing the guide.', 'Filtering follows the current saved associations.', 'The guide appeared under its replacement English tag and disappeared from the old Math filter.');
 
   await go('/'); await page.click('.search-bar'); await page.waitForSelector('[role="dialog"][aria-label="搜索校园内容"]');
