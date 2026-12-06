@@ -1,0 +1,11 @@
+.........s................................s............................. [ 34%]
+........................................................................ [ 68%]
+.......................................s...........................      [100%]
+============================== warnings summary ===============================
+backend\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\hp\Documents\Codex\2026-12-02\https-bbs-csdn-net-topics-620628430-5\work\fubangbang-beta-git\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\hp\Documents\Codex\2026-12-02\https-bbs-csdn-net-topics-620628430-5\work\fubangbang-beta-git\docs\beta\sprint2-layout-fix\checks\backend.xml -
+208 passed, 3 skipped, 1 warning in 54.58s
