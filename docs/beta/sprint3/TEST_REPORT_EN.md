@@ -86,3 +86,14 @@ Fresh extracted-ZIP startup, version/port-collision handling and restart checks 
 ## Remaining scope
 
 This is local technical acceptance. Human tryout, main-branch integration, PostgreSQL-specific execution, public deployment and B05 reporting remain separate work. Issues #10/#11/#12 remain open pending integration review.
+
+## Final extracted-package verification
+
+The runnable ZIP from source commit `c415eee` passed all six fresh browser cases through `START_BETA_SPRINT3.bat`, first-time dependency installation, deliberately occupied-port fallback, exact compiled-version identification and one actual service restart. The published post and related-content associations survived restart.
+
+- [Final delivery result and source/archive identity](../sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json).
+- [Fresh browser steps, expected/actual outcomes and screenshots](../sprint3-delivery/ui/RESULTS_EN.json).
+- [Windows launcher log](../sprint3-delivery/STARTUP_LOG_EN.txt).
+- [Artifact SHA-256 checksums](../sprint3-delivery/ARTIFACTS_EN.json).
+
+Historical duplicate teammate-upload folders remain in Git but are excluded from the runnable export to avoid excessive Windows extraction paths. A dedicated integrity regression and complete native extraction verify this correction. Feature source is unchanged after the tested delivery commit; this section records its resulting evidence.
