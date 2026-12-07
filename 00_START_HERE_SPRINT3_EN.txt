@@ -1,6 +1,6 @@
 FUBANGBANG - BETA SPRINT 3
 
-1. Extract the entire runnable ZIP into a new folder.
+1. Extract the entire runnable ZIP into a new, short-path folder.
 2. Double-click START_BETA_SPRINT3.bat.
 3. Open the exact URL printed when startup finishes. The default port is 8083;
    an occupied port is skipped automatically. The URL includes:

@@ -60,6 +60,16 @@ def test_private_settings_are_rejected_from_git_source_selection():
     assert not delivery.included('.releases/old/site/index.html')
 
 
+def test_historical_nested_uploads_do_not_break_verified_runtime_export(exported):
+    root, source = exported
+    for name in ['Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/case.txt',
+                 'issue-fix-chen-haoyang/issue-09/source/copied-source.txt']:
+        file = root / name
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text('Historical evidence remains outside the runtime export.', encoding='utf-8')
+    assert delivery.source_snapshot(root)['files'] == source['files']
+
+
 def test_export_manifest_inconsistency_is_rejected(exported):
     root, source = exported
     source['files']['package.json'] = '0' * 64

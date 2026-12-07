@@ -17,7 +17,7 @@ Technical automation, execution and evidence preparation used Codex assistance. 
 | Suite | Result | Evidence |
 | --- | --- | --- |
 | Backend regression | 226 passed, 3 PostgreSQL-only tests skipped; includes 18 new related-content cases | [Full log](checks/backend.txt) |
-| Source/export/build integrity | 12 passed | [Log](checks/delivery.txt) |
+| Source/export/build integrity | 13 passed | [Log](checks/delivery.txt) |
 | Sprint 3 real-input acceptance | 33 passed; includes one actual service restart | [Structured results](browser/RESULTS_EN.json) |
 | Market category matrix | Nine categories × six viewports, included within six of the 33 acceptance records | [Matrix and outcomes](browser/RESULTS_EN.json) |
 | Prior Sprint 2 behavior | 23 passed; two actual service restarts | [Regression results](regression/BROWSER_RESULTS_EN.json) |
