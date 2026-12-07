@@ -8,10 +8,13 @@ Beta development and technical acceptance repository for the Fubangbang campus r
 - Wanted type filtering, keyword/category discovery, optional budgets and reference images, close/reopen/delete.
 - Unpictured wanted posts use text layouts. Actual reference images remain supported.
 - Existing selling reservations, forum/comment workflows, favorites, likes and notifications are retained.
+- Sprint 2 adds shared persisted tags for selling/wanted posts and guides, composable campus/tag filters, and a compact search panel with genuine local history.
 
-The current code is the tested **4 December 2026 no-placeholder revision**. This repository has not been deployed to the public application.
+This branch contains the locally verified **Beta Sprint 2 candidate prepared on 5 December 2026**. It has not been deployed to the public application. See [Sprint 2 contract and operation](docs/BETA_SPRINT2_TAGS.md).
 
 ## Run locally
+
+For the compiled Sprint 2 delivery ZIP, extract the entire archive and run `START_BETA_SPRINT2.bat`. It prepares the backend on first use and serves the included site at `http://127.0.0.1:8080/`. Node.js 24+ and Python 3.11+ are required; first-time dependency setup needs Internet access.
 
 Use Node.js 24 and Python 3.11 or newer. From this repository folder:
 
@@ -31,6 +34,15 @@ npm run start:delivery
 Open http://127.0.0.1:8080/ after startup. Register a local account. Backend data and uploads remain local under `backend/data`. Initial dependency installation requires Internet access. Private environment files, dependencies, databases, build output and user uploads are excluded from Git.
 
 ## Evidence and remaining work
+
+- [Sprint 2 test report and screenshots](docs/beta/sprint2/TEST_REPORT_EN.md)
+- [Sprint 2 acceptance results](docs/beta/sprint2/BROWSER_RESULTS_EN.json)
+- [Sprint 2 scope, Issues and source evidence](docs/beta/sprint2/ISSUES_EN.md)
+- [Sprint 2 API and compatibility contract](docs/BETA_SPRINT2_TAGS.md)
+
+Sprint 2 validation: **208 backend passes; 3 PostgreSQL-only skips; 16 delivery/startup passes; 23 focused browser cases with two service restarts; 12 repeated My Posts navigation cases; zero browser runtime errors in both browser runs**. Type checking and compilation passed. These are technical acceptance records; public release and structured target-user research remain separate work.
+
+### Preserved Sprint 1 records
 
 - [Consolidated test proof, steps, results and screenshots](docs/beta/sprint1-proof/TEST_REPORT_EN.md)
 - [Standalone visual evidence report](docs/beta/sprint1-proof/REPORT_EN.html)

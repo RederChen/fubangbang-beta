@@ -242,7 +242,8 @@ onUnmounted(() => {
 
 /* 二级页面将独立滚动委托给内部组件容器 */
 .app-scroll-viewport.is-subpage {
-  overflow: hidden;
+  /* Natural-height detail pages need the same scroll fallback as main pages. */
+  overflow-y: auto;
 }
 
 /* 页面切换淡入淡出动效 */

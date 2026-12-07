@@ -35,6 +35,7 @@
       <p v-if="!hasProductImage(product) && product.description" class="wanted-summary">{{ product.description }}</p>
 
       <!-- 价格 -->
+      <TagList :tags="product.tags" />
       <div class="price-row">
         <span v-if="product.post_type !== 'WANTED'" class="currency-symbol">¥</span>
         <span class="price-value">{{ product.post_type === 'WANTED' ? productPriceLabel(product) : formatPrice(product.price) }}</span>
@@ -58,6 +59,7 @@
 
 <script setup lang="ts">
 import type { Product } from '../../types';
+import TagList from '../common/TagList.vue';
 import { hasProductImage, productPriceLabel, productStatusLabel } from '../../api/product';
 
 interface Props {

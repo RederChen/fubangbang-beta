@@ -31,6 +31,7 @@
       </p>
 
       <!-- 底部作者与互动信息 -->
+      <TagList :tags="post.tags" />
       <div class="post-footer">
         <div class="author-info">
           <img
@@ -59,6 +60,7 @@
 
 <script setup lang="ts">
 import type { ForumPost } from '../../types';
+import TagList from '../common/TagList.vue';
 
 interface Props {
   post: ForumPost;

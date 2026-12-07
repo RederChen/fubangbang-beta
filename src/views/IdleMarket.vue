@@ -4,9 +4,10 @@
     <header class="page-top-bar">
       <div class="top-title-row">
         <h2 class="page-main-title">闲置与求购</h2>
-        <span class="sub-location">福州大学 · 旗山校区</span>
+        <div class="campus-switch"><span>校区</span><FilterSelect v-model="activeCampus" :options="campusOptions" label="校区筛选" title="选择校区" /></div>
       </div>
 
+      <TagFilter :model-value="activeTag" @update:model-value="updateFilters({ tag_id: $event || undefined })" />
       <form class="market-search" @submit.prevent="search">
         <input v-model="keyword" aria-label="搜索闲置" placeholder="搜索商品名称或描述" maxlength="120" />
         <button type="submit">搜索</button>
@@ -65,8 +66,8 @@
       </div>
       <div v-else class="empty-state">
         <div class="empty-icon">📦</div>
-        <p>暂无该分类下的{{ activeType === 'WANTED' ? '求购信息' : '闲置商品或求购信息' }}</p>
-        <button class="reset-btn" @click="activeCategory = '全部'">查看全部闲置</button>
+        <p>当前筛选下暂无{{ activeType === 'WANTED' ? '求购信息' : '闲置商品或求购信息' }}</p>
+        <button class="reset-btn" @click="router.replace('/idle')">清除筛选，查看全部信息</button>
       </div>
       <button v-if="hasMore && !loadError" type="button" class="load-more" :disabled="loading" @click="load(true)">加载更多</button>
     </main>
@@ -94,20 +95,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onUnmounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import ProductCard from '../components/product/ProductCard.vue';
 import RequestState from '../components/common/RequestState.vue';
+import TagFilter from '../components/common/TagFilter.vue';
+import FilterSelect from '../components/common/FilterSelect.vue';
+import { campusChoices, validCampus } from '../api/campus';
 import { getProductList, productCategories } from '../api/product';
 import { errorMessage } from '../api/request';
 import type { Product, ProductType } from '../types';
 const router = useRouter();
 const route = useRoute();
+const campusOptions = [{ value: '', label: '全部校区' }, ...campusChoices.map(campus => ({ value: campus, label: campus }))];
 const typeChoices = [{ value: '', label: '全部信息' }, { value: 'SELLING', label: '出售' }, { value: 'WANTED', label: '求购' }] as const;
 const activeType = computed<ProductType | ''>(() => route.query.post_type === 'WANTED' ? 'WANTED' : route.query.post_type === 'SELLING' ? 'SELLING' : '');
 function changeType(value: ProductType | '') { void router.replace({ path: '/idle', query: { ...route.query, post_type: value || undefined } }); }
 const categories = ['全部', ...productCategories];
-const activeCategory = ref('全部');
+function updateFilters(values: Record<string, string | undefined>) { void router.replace({ path: '/idle', query: { ...route.query, ...values } }); }
+const activeCategory = computed({
+  get: () => typeof route.query.category === 'string' && productCategories.includes(route.query.category) ? route.query.category : '全部',
+  set: value => updateFilters({ category: value === '全部' ? undefined : value }),
+});
+const activeCampus = computed({ get: () => validCampus(route.query.campus), set: value => updateFilters({ campus: value || undefined }) });
+const activeTag = computed(() => typeof route.query.tag_id === 'string' && /^[1-9]\d*$/.test(route.query.tag_id) ? route.query.tag_id : '');
 const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
 const sortBy = ref<'latest' | 'price-asc'>('latest');
 const toastMessage = ref('');
@@ -129,7 +140,8 @@ async function load(append = false) {
   if (!append) allProducts.value = [];
   const requestedPage = append ? page + 1 : 1;
   try {
-    const items = await getProductList({ post_type: activeType.value || undefined, keyword: keyword.value.trim(), category: activeCategory.value, page: requestedPage, page_size: 20 }, controller.signal);
+    const items = await getProductList({ post_type: activeType.value || undefined, keyword: String(route.query.keyword || '').trim(), category: activeCategory.value,
+      campus: activeCampus.value || undefined, tag_id: activeTag.value ? Number(activeTag.value) : undefined, page: requestedPage, page_size: 20 }, controller.signal);
     if (sequence !== current) return;
     allProducts.value = append ? [...allProducts.value, ...items] : items;
     page = requestedPage;
@@ -137,16 +149,22 @@ async function load(append = false) {
   } catch (error) { if (sequence === current) loadError.value = errorMessage(error); }
   finally { if (sequence === current) loading.value = false; }
 }
-function search() { void router.replace({ path: '/idle', query: { ...route.query, keyword: keyword.value.trim() || undefined } }); void load(); }
-watch(activeCategory, () => void load());
-watch(activeType, () => void load());
-onMounted(() => void load());
+function search() {
+  if (String(route.query.keyword || '') === keyword.value.trim()) void load();
+  else updateFilters({ keyword: keyword.value.trim() || undefined });
+}
+watch(() => [route.query.post_type, route.query.category, route.query.campus, route.query.tag_id, route.query.keyword], () => {
+  keyword.value = typeof route.query.keyword === 'string' ? route.query.keyword : '';
+  void load();
+}, { immediate: true });
 onUnmounted(() => { sequence++; controller?.abort(); });
-function handleProductClick(product: Product) { void router.push(`/product/${product.id}`); }
-function handlePublish() { void router.push({ path: '/publish', query: activeType.value === 'WANTED' ? { post_type: 'WANTED' } : {} }); }
+function handleProductClick(product: Product) { void router.push({ path: `/product/${product.id}`, query: { from: route.fullPath } }); }
+function handlePublish() { void router.push({ path: '/publish', query: { post_type: activeType.value === 'WANTED' ? 'WANTED' : undefined, campus: activeCampus.value || undefined } }); }
 </script>
 
 <style scoped>
+.campus-switch { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #768578; }
+.campus-switch select { font: inherit; max-width: 130px; min-height: 34px; padding: 5px 8px; color: #237142; border: 1px solid #dfece1; border-radius: 17px; background: #f4faf5; }
 .post-type-tabs { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-base); }
 .post-type-tabs button { min-height: 44px; flex: 1; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); color: var(--color-text-regular); background: var(--color-bg-card); }
 .post-type-tabs button[aria-pressed="true"] { color: var(--color-primary-dark); border-color: var(--color-primary); background: var(--color-primary-light); }

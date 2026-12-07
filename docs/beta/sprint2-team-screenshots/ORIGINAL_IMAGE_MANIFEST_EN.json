@@ -1,0 +1,41 @@
+{
+  "original_user_images_unchanged": true,
+  "images": [
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/01-wanted-detail-initial.png",
+      "sha256": "9817de851ee7d7404bd294e1a0e4b013d00a2c9341f6e670b4837f4d73d1fe67"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/02-wanted-tag-editor.png",
+      "sha256": "eb28e6db79762dac229a864c0217512cc64a9449410b182c583d70066217dc75"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/03-wanted-detail-updated.png",
+      "sha256": "6804e8610a3cc5011b74d385f7e735985211384ab9fd1937280c0fe4f5727f63"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/04-market-tag-filter.png",
+      "sha256": "180ec793a5e87e927eb1b2e1eba772c35db2a21bad023093eea3b150196a6ee5"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/05-post-editor-fixed-footer.png",
+      "sha256": "8b4963da42ffa4fed1e57d4e3159576088fbeb289822cb92da7c9e6f2440498e"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/06-published-post-and-comment.png",
+      "sha256": "21522821915f18f7e531b2ea3eab3840bc2ddb4090fc4e2bdf1875ffeb79ba91"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/07-category-row-right.png",
+      "sha256": "93c93ae68b7141a54d2abb849c90d99d7f864be2c263a2e340cbeafc4683e5ef"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/08-category-row-left.png",
+      "sha256": "3e8ee6fa78885643d6be9d53965bf8272066402a5dbca6089221df1f66de685c"
+    },
+    {
+      "asset": "docs/beta/sprint2-team-screenshots/09-home-shared-tags.png",
+      "sha256": "7326c7baa3ae997622cdfb64d6290512851050ea7c6db961bccf4d13f5eb717b"
+    }
+  ]
+}

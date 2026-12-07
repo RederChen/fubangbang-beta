@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-12-06T13:06:19.826089+00:00",
+  "result": "PASS",
+  "archive": "Fubangbang_Beta_Sprint2_LayoutFix_Runnable_20261206.zip",
+  "sha256": "77061d2d76c2d3436d4f5228a5ad66d0a60e585a8fc9f65e9bc43b011e3aaa90",
+  "release": "release-20261206T130310087Z",
+  "source_commit": "62e843837ca3fb747c20a13e0ad61a62d8e4f15c",
+  "source_export_verified": true,
+  "fresh_dependency_setup": true,
+  "windows_launcher_verified": true,
+  "fresh_restart_verified": true,
+  "shared_tags_and_campus_api_verified": true,
+  "extracted_frontend_real_wheel_and_publication_verified": true,
+  "existing_user_data_used": false,
+  "note": "Initial setup used installed Python and network access; dependencies are not bundled in the delivery ZIP."
+}

@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from src.database.base import Base
 from src.database.session import get_db, configure_sqlite_engine
 from src.main import app
+from src.services.tag_service import seed_tags
 
 
 @pytest.fixture
@@ -45,6 +46,7 @@ def client(tmp_path) -> Generator[TestClient, None, None]:
         bind=test_engine, autoflush=False, expire_on_commit=False
     )
     Base.metadata.create_all(bind=test_engine)
+    seed_tags(test_engine)
 
     def override_get_db() -> Generator[Session, None, None]:
         db = testing_session()

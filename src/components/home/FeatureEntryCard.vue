@@ -118,6 +118,7 @@ const handleClick = () => {
   align-items: center;
   gap: 3px;
   margin-bottom: 2px;
+  min-width: 0;
 }
 
 .card-title {
@@ -125,7 +126,8 @@ const handleClick = () => {
   font-weight: 700;
   color: #1E293B;
   letter-spacing: -0.2px;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .arrow-icon {
@@ -138,8 +140,13 @@ const handleClick = () => {
 .card-subtitle {
   font-size: 11px;
   color: #64748B;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
   letter-spacing: -0.2px;
   font-weight: 400;
+}
+@media (max-width: 360px) {
+  .icon-wrapper { width: 32px; height: 32px; margin-right: 6px; }
+  .feature-entry-card { padding: 10px 8px; }
 }
 </style>

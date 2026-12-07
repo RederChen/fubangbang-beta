@@ -1,0 +1,1 @@
+PASS: Vue/TypeScript checking

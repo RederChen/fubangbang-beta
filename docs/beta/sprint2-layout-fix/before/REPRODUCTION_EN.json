@@ -1,0 +1,44 @@
+{
+  "method": "Actual mouse wheel; no scrollIntoView or scripted scrolling.",
+  "release": "release-20261205T092919977Z",
+  "observed": [
+    {
+      "page": "post-editor",
+      "initial": {
+        "top": 0,
+        "height": 911,
+        "content": 1237,
+        "overflow": "hidden"
+      },
+      "after": {
+        "top": 0,
+        "height": 911,
+        "content": 1237,
+        "overflow": "hidden"
+      },
+      "submit": {
+        "visibleInFrame": false,
+        "top": 1034.72802734375,
+        "bottom": 1071.548095703125,
+        "frameBottom": 850
+      },
+      "screenshot": "post-editor.png"
+    },
+    {
+      "page": "long-post-detail",
+      "initial": {
+        "top": 0,
+        "height": 911,
+        "content": 4696,
+        "overflow": "hidden"
+      },
+      "after": {
+        "top": 0,
+        "height": 911,
+        "content": 4696,
+        "overflow": "hidden"
+      },
+      "screenshot": "long-post-detail.png"
+    }
+  ]
+}
