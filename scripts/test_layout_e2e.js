@@ -7,7 +7,7 @@ import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 import { root, backend, python, stop, waitFor } from './local_runtime.js';
 
-const output = path.join(root, 'docs/beta/sprint2-layout-fix/layout');
+const output = path.resolve(process.env.LAYOUT_TEST_OUTPUT || path.join(root, 'docs/beta/sprint2-layout-fix/layout'));
 const isolated = path.join(root, '.cache', `layout-${Date.now()}`);
 await mkdir(path.join(output, 'images'), { recursive: true }); await mkdir(isolated, { recursive: true });
 const port = await new Promise(resolve => { const server = createServer(); server.listen(0, '127.0.0.1', () => { const p = server.address().port; server.close(() => resolve(p)); }); });
@@ -15,7 +15,7 @@ const base = `http://127.0.0.1:${port}`;
 const service = spawn(python, ['-m', 'uvicorn', 'src.main:app', '--host', '127.0.0.1', '--port', String(port)], { cwd: backend, windowsHide: true, stdio: 'ignore', env: {
   ...process.env, CAMPUSLINK_APP_ENV: 'test', CAMPUSLINK_DEBUG: 'false', CAMPUSLINK_AUTO_CREATE_TABLES: 'true', CAMPUSLINK_SEED_DEMO_DATA: 'false',
   CAMPUSLINK_DATABASE_URL: `sqlite:///${path.join(isolated, 'layout.db').replaceAll('\\', '/')}`,
-  CAMPUSLINK_FRONTEND_DIST: path.join(root, '.cache/sprint2-site'), CAMPUSLINK_UPLOAD_STORAGE: 'local', CAMPUSLINK_UPLOAD_DIR: path.join(isolated, 'uploads'),
+  CAMPUSLINK_FRONTEND_DIST: path.resolve(process.env.LAYOUT_TEST_SITE || path.join(root, '.cache/sprint2-site')), CAMPUSLINK_UPLOAD_STORAGE: 'local', CAMPUSLINK_UPLOAD_DIR: path.join(isolated, 'uploads'),
 } });
 const records = [], errors = [];
 let browser, page, failure;

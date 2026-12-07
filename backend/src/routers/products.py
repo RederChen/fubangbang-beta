@@ -11,6 +11,8 @@ from src.schemas.product import (
     ProductUpdate,
 )
 from src.schemas.user import SellerContact
+from src.schemas.forum import PostRead
+from src.services.related_service import related_guides
 from src.services.product_service import (
     create_product,
     delete_product,
@@ -58,6 +60,12 @@ def get_product_detail(
     db: DatabaseSession,
 ) -> ApiResponse[ProductRead]:
     return success(serialize_product(get_product(db, product_id)))
+
+
+@router.get("/{product_id}/related-guides", response_model=ApiResponse[list[PostRead]])
+def get_related_guides(product_id: int, db: DatabaseSession,
+                       limit: int = Query(default=6, ge=1, le=12)):
+    return success(related_guides(db, product_id, limit))
 
 
 @router.post(

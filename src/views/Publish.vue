@@ -313,6 +313,7 @@ import RequestState from '../components/common/RequestState.vue';
 import TagPicker from '../components/common/TagPicker.vue';
 import { campusChoices, validCampus } from '../api/campus';
 import { useProductCover } from '../composables/useProductCover';
+import { detailContext, listReturn } from '../composables/detailNavigation';
 import type { ProductType } from '../types';
 const router = useRouter();
 const route = useRoute();
@@ -349,7 +350,7 @@ let timer: ReturnType<typeof setTimeout>;
 function showToastMsg(message: string) { toastMessage.value = message; clearTimeout(timer); timer = setTimeout(() => toastMessage.value = '', 2400); }
 function onPriceInput() { errors.price = ''; }
 function selectCategory(category: string) { selectedCategory.value = category; errors.category = ''; }
-function handleBack() { void router.push('/idle'); }
+function handleBack() { void router.push(isEdit.value ? { path: `/product/${route.params.id}`, query: detailContext(route.query) } : listReturn(route.query.from) || '/idle'); }
 const draftKey = computed(() => `campuslink:draft:${session.user?.id}${isWanted.value ? ':wanted' : ''}`);
 function saveDraft() {
   if (uploading.value || isSubmitting.value) return;
@@ -402,7 +403,7 @@ async function handleSubmit() {
     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
     if (!isEdit.value) localStorage.removeItem(draftKey.value);
     publishedSuccess.value = true;
-    await router.replace(`/product/${saved.id}`);
+    await router.replace({ path: `/product/${saved.id}`, query: detailContext(route.query) });
   } catch (error) { submitError.value = errorMessage(error); }
   finally { isSubmitting.value = false; }
 }

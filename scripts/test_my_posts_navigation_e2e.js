@@ -102,7 +102,8 @@ try {
   await go('/my-posts'); await mine('/forum');
   await page.reload({ waitUntil: 'networkidle0' }); await mine('/forum');
   assert((await page.$eval('body', el => el.textContent)).includes(title));
-  assert(await page.$(`a[href="/forum/${postId}/edit"]`));
+  assert(await page.$(`a[href^="/forum/${postId}/edit"]`));
+  assert.equal(await page.$eval(`a[href^="/forum/${postId}/edit"]`, el => new URL(el.href).searchParams.get('from')), '/my-posts');
   await record('NAV-07', 'Directly open and refresh populated My Posts.', 'Keep saved posts, owner edit controls, return fallback and Forum selection.', 'The saved post and owner edit link remained visible after refresh.', '07-populated-refresh.png');
 
   await go(forum); await clickText('.forum-actions a', '我的帖子'); await mine(forum);
@@ -116,14 +117,15 @@ try {
   await page.click('.forum-back'); await at('/profile');
 
   await go('/my-posts'); await mine('/forum');
-  await page.click(`a[href="/forum/${postId}/edit"]`);
+  await page.click(`a[href^="/forum/${postId}/edit"]`);
   await page.waitForSelector('[aria-label="帖子标题"]');
   const edited = title + ' edited';
   await page.$eval('[aria-label="帖子标题"]', (el, value) => { el.value = value; el.dispatchEvent(new Event('input', { bubbles: true })); }, edited);
   await clickText('button', '保存修改');
   await page.waitForFunction(() => /^\/forum\/\d+$/.test(location.pathname));
   assert.equal((await api(`/forum/posts/${postId}`)).title, edited);
-  await go('/my-posts'); await mine('/forum');
+  await page.waitForSelector('.post-detail-page .forum-heading a[href="/my-posts"]');
+  await page.click('.post-detail-page .forum-heading a[href="/my-posts"]'); await mine('/forum');
   assert((await page.$eval('body', el => el.textContent)).includes(edited));
   await record('NAV-10', 'Use the My Posts owner edit link; save a changed title.', 'Owner editing continues to save successfully.', 'The edited title was saved by the backend and displayed in My Posts.', '10-owner-edit-preserved.png');
 

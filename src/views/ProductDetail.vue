@@ -69,6 +69,8 @@
         </div>
       </div>
 
+      <RelatedContent kind="product" :source-id="product.id" :tags="product.tags" />
+
       <!-- 卖家卡片 -->
       <div class="seller-card">
         <img :src="product.seller.avatar" :alt="product.seller.name" class="seller-big-avatar" />
@@ -117,7 +119,7 @@
 
     <!-- 底部操作栏（固定在 App 容器底部） -->
     <footer v-if="product" class="action-footer-bar">
-      <template v-if="isOwner"><router-link class="sub-btn" to="/my-products">我的发布</router-link><router-link class="primary-buy-btn" :to="`/product/${product.id}/edit`">{{ isWanted ? '编辑求购' : '编辑商品' }}</router-link></template>
+      <template v-if="isOwner"><router-link class="sub-btn" to="/my-products">我的发布</router-link><router-link class="primary-buy-btn" :to="{ path: `/product/${product.id}/edit`, query: detailContext(route.query) }">{{ isWanted ? '编辑求购' : '编辑商品' }}</router-link></template>
       <template v-else>
       <button class="sub-btn" :disabled="busy" @click="handleChatTip">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="btn-icon">
@@ -162,6 +164,8 @@ import RequestState from '../components/common/RequestState.vue';
 import AppDialog from '../components/common/AppDialog.vue';
 import LikeButton from '../components/common/LikeButton.vue';
 import TagList from '../components/common/TagList.vue';
+import RelatedContent from '../components/common/RelatedContent.vue';
+import { detailContext, detailReturn } from '../composables/detailNavigation';
 import type { Product } from '../types';
 const route = useRoute();
 const router = useRouter();
@@ -206,8 +210,7 @@ async function toggleFavorite() {
 }
 async function handleShareTip() { try { await navigator.clipboard.writeText(window.location.href); showToast('商品链接已复制'); } catch { showToast('无法复制，请从地址栏复制商品链接'); } }
 function handleBack() {
-  const from = route.query.from;
-  void router.push(typeof from === 'string' && (from === '/idle' || from.startsWith('/idle?')) ? from : '/idle');
+  void router.push(detailReturn(route, '/idle'));
 }
 async function handleChatTip() {
   if (!product.value || busy.value || !requireLogin()) return;

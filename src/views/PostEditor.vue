@@ -1,6 +1,6 @@
 <template>
   <div class="forum-page forum-editor-page">
-    <header class="forum-heading"><RouterLink :to="id ? `/forum/${id}` : '/forum'">返回</RouterLink><h1>{{ id ? '编辑帖子' : '写帖子' }}</h1></header>
+    <header class="forum-heading"><RouterLink :to="id ? { path: `/forum/${id}`, query: detailContext(route.query) } : listReturn(route.query.from) || '/forum'">返回</RouterLink><h1>{{ id ? '编辑帖子' : '写帖子' }}</h1></header>
     <div class="forum-editor-body">
     <RequestState v-if="loading || loadError" :loading="loading" :error="loadError" @retry="load" />
     <form v-else id="forum-post-editor-form" class="forum-panel" :aria-busy="saving" @submit.prevent="submit">
@@ -37,6 +37,7 @@ import { errorMessage } from '../api/request';
 import type { ForumPostPayload } from '../types';
 import RequestState from '../components/common/RequestState.vue';
 import TagPicker from '../components/common/TagPicker.vue';
+import { detailContext, listReturn } from '../composables/detailNavigation';
 import '../styles/forum.css';
 const route = useRoute(), router = useRouter(), session = useUserStore();
 const id = computed(() => route.params.id ? String(route.params.id) : undefined);
@@ -88,7 +89,7 @@ async function submit() {
   try {
     const post = await saveForumPost({ ...form, title: form.title.trim(), content: form.content.trim(), tag_ids: selectedTags.value }, id.value);
     if (!id.value) { try { localStorage.removeItem(draftKey.value); } catch { /* The server save already succeeded. */ } }
-    await router.replace(`/forum/${post.id}`);
+    await router.replace({ path: `/forum/${post.id}`, query: detailContext(route.query) });
   } catch (e) { error.value = errorMessage(e); }
   finally { saving.value = false; }
 }

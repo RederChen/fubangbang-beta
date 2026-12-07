@@ -4,8 +4,9 @@
     <header class="page-top-bar">
       <div class="top-title-row">
         <h2 class="page-main-title">闲置与求购</h2>
-        <div class="campus-switch"><span>校区</span><FilterSelect v-model="activeCampus" :options="campusOptions" label="校区筛选" title="选择校区" /></div>
+        <div class="campus-switch"><span>交易校区</span><FilterSelect v-model="activeCampus" :options="campusOptions" label="校区筛选" title="选择交易校区" /></div>
       </div>
+      <p class="campus-scope">校区仅筛选物品的交易地点，攻略面向全校共享。</p>
 
       <TagFilter :model-value="activeTag" @update:model-value="updateFilters({ tag_id: $event || undefined })" />
       <form class="market-search" @submit.prevent="search">
@@ -15,19 +16,19 @@
       <div class="post-type-tabs" aria-label="信息类型筛选">
         <button v-for="choice in typeChoices" :key="choice.value" type="button" :aria-pressed="activeType === choice.value" @click="changeType(choice.value)">{{ choice.label }}</button>
       </div>
-      <!-- 分类筛选横向滑动栏 -->
-      <div class="category-tabs-wrapper">
+      <nav class="category-tabs-wrapper" aria-label="商品分类">
         <button
           v-for="cat in categories"
           :key="cat"
           type="button"
           class="cat-tab-pill"
           :class="{ 'is-active': activeCategory === cat }"
+          :aria-pressed="activeCategory === cat"
           @click="activeCategory = cat"
         >
           {{ cat }}
         </button>
-      </div>
+      </nav>
 
       <!-- 排序过滤条 -->
       <div class="filter-bar">
@@ -159,7 +160,7 @@ watch(() => [route.query.post_type, route.query.category, route.query.campus, ro
 }, { immediate: true });
 onUnmounted(() => { sequence++; controller?.abort(); });
 function handleProductClick(product: Product) { void router.push({ path: `/product/${product.id}`, query: { from: route.fullPath } }); }
-function handlePublish() { void router.push({ path: '/publish', query: { post_type: activeType.value === 'WANTED' ? 'WANTED' : undefined, campus: activeCampus.value || undefined } }); }
+function handlePublish() { void router.push({ path: '/publish', query: { from: route.fullPath, post_type: activeType.value === 'WANTED' ? 'WANTED' : undefined, campus: activeCampus.value || undefined } }); }
 </script>
 
 <style scoped>
@@ -214,19 +215,16 @@ function handlePublish() { void router.push({ path: '/publish', query: { post_ty
 }
 
 .category-tabs-wrapper {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
   padding-bottom: 4px;
 }
 
-.category-tabs-wrapper::-webkit-scrollbar {
-  display: none;
-}
-
 .cat-tab-pill {
-  padding: 6px 14px;
+  min-height: 44px;
+  min-width: 0;
+  padding: 8px 4px;
   border-radius: 18px;
   background-color: #F8FAFC;
   color: #64748B;
@@ -243,6 +241,8 @@ function handlePublish() { void router.push({ path: '/publish', query: { post_ty
   border-color: rgba(16, 185, 88, 0.3);
   font-weight: 600;
 }
+.cat-tab-pill:focus-visible { outline: 2px solid #168642; outline-offset: 2px; }
+.campus-scope { margin: -4px 0 10px; font-size: 11px; line-height: 1.6; color: #64748b; }
 
 .filter-bar {
   display: flex;

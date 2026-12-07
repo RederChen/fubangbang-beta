@@ -1,15 +1,15 @@
 <template>
   <div class="forum-page forum-list-page">
     <RouterLink v-if="mine" class="forum-back forum-link" :to="returnTo">‹ {{ returnTo === '/profile' ? '返回我的' : '返回论坛' }}</RouterLink>
-    <header class="forum-heading"><h1>{{ mine ? '我的帖子' : '校园论坛' }}</h1><RouterLink to="/forum/new">写帖子</RouterLink></header>
-    <p class="forum-subtitle">分享学习经验与校园生活，交流真实有用的信息。</p>
+    <header class="forum-heading"><h1>{{ mine ? '我的帖子' : '校园论坛' }}</h1><RouterLink :to="{ path: '/forum/new', query: { from: route.fullPath } }">写帖子</RouterLink></header>
+    <p class="forum-subtitle">攻略与校园经验面向全校共享，不按交易校区筛选。</p>
     <div class="forum-actions"><RouterLink class="forum-button" :to="mine ? '/forum' : { path: '/my-posts', query: { from: route.fullPath } }">{{ mine ? '浏览全部帖子' : '我的帖子' }}</RouterLink></div>
     <form v-if="!mine" class="forum-search" @submit.prevent="search"><input v-model="keyword" aria-label="搜索帖子" maxlength="120" placeholder="搜索标题或正文" /><button class="forum-button" type="submit">搜索</button></form>
     <nav v-if="!mine" class="forum-tabs" aria-label="帖子分类"><button v-for="cat in ['全部', ...forumCategories]" :key="cat" :class="{ active: category === cat }" :aria-pressed="category === cat" @click="chooseCategory(cat)">{{ cat }}</button></nav>
     <TagFilter v-if="!mine" :model-value="selectedTag" @update:model-value="chooseTag" />
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <RequestState v-else-if="!posts.length" :empty-text="mine ? '还没有发布帖子，写下你的第一篇校园经验吧' : '没有找到帖子，试试其他关键词或分类'" />
-    <div v-else class="forum-posts"><article v-for="post in posts" :key="post.id"><ForumPostCard :post="post" @click="router.push(`/forum/${post.id}`)" /><div v-if="mine" class="forum-actions"><RouterLink :to="`/forum/${post.id}/edit`" class="forum-button">编辑帖子</RouterLink></div></article></div>
+    <div v-else class="forum-posts"><article v-for="post in posts" :key="post.id"><ForumPostCard :post="post" @click="router.push({ path: `/forum/${post.id}`, query: { from: route.fullPath } })" /><div v-if="mine" class="forum-actions"><RouterLink :to="{ path: `/forum/${post.id}/edit`, query: { from: route.fullPath } }" class="forum-button">编辑帖子</RouterLink></div></article></div>
     <nav v-if="total" class="forum-pagination" aria-label="帖子分页"><button class="forum-button" :disabled="loading || page <= 1" @click="changePage(page - 1)">上一页</button><span>第 {{ page }} / {{ Math.max(1, Math.ceil(total / 20)) }} 页 · 共 {{ total }} 篇</span><button class="forum-button" :disabled="loading || page * 20 >= total" @click="changePage(page + 1)">下一页</button></nav>
   </div>
 </template>
