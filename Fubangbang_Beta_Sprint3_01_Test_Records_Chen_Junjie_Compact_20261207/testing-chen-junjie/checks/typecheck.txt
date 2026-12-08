@@ -1,1 +1,0 @@
-PASS: vue-tsc type check.

@@ -71,3 +71,9 @@ __pycache__/
 # Generated source exports and test caches stay local.
 /SOURCE-MANIFEST.json
 .pytest_cache/
+
+# Upload evidence directly to docs/; avoid repeated outer archive folders.
+/Beta_Sprint2Test_ChenJunjie/
+/issue-fix-chen-haoyang/
+/Fubangbang_Beta_Sprint*_Compact_*/
+/issue-fixes-chen-haoyang/

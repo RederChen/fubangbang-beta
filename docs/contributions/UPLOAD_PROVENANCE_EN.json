@@ -1,0 +1,828 @@
+{
+  "verified_on": "2026-12-08",
+  "source_commit": "98d692d3799c41485046051b6e360c7873214f16",
+  "history_preserved": true,
+  "removed_wrapper_files": 99,
+  "identical_files_already_canonical": 82,
+  "files": [
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/README.md",
+      "git_blob": "be36c4960d3d2976d5a6a9fb83a44149318755e1",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/README.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/SCOPE_CONTRACT_EN.md",
+      "git_blob": "a96e230ba72771940cdd3e3f150d636b532475e7",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/SCOPE_CONTRACT_EN.md",
+      "identical_canonical_paths": [
+        "docs/BETA_SPRINT2_TAGS.md"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/FEEDBACK_EN.md",
+      "git_blob": "470911d91f4518bde38276c1dc0646cbf4470bb1",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/FEEDBACK_EN.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/ISSUES_EN.json",
+      "git_blob": "a9d87978142a962f505016c54d685a8e8c214b9e",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/ISSUES_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-charts/DEFERRED_ISSUES_EN.json",
+        "docs/beta/sprint2-feedback/ISSUES_EN.json"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/01-post-editor.png",
+      "git_blob": "ff45f397b75a53c64cb3a09b5aacd0bedf17a500",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/01-post-editor.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/05-post-editor-fixed-footer.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/02-published-post-comments.png",
+      "git_blob": "9e878a51caab8c606a03772cd4ed1539f3bbeabc",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/02-published-post-comments.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/06-published-post-and-comment.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/03-category-row-right.png",
+      "git_blob": "db1012600cac7c822cb626b52730fe0431114873",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/03-category-row-right.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/07-category-row-right.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/04-category-row-left.png",
+      "git_blob": "72a24456e7bbee6991af6a76adda9b98ce1bb7fd",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/04-category-row-left.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/08-category-row-left.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/05-home-shared-tags.png",
+      "git_blob": "2f64a8e9cdd175856aa721548c68e79c480d145f",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/deferred/images/05-home-shared-tags.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/09-home-shared-tags.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/MANUAL_TEST_RECORD_EN.md",
+      "git_blob": "252bd2d9286023b1ca8eb5c0e8daed347964b936",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/MANUAL_TEST_RECORD_EN.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/01-wanted-detail-initial.png",
+      "git_blob": "75dc4083e5e00bff522c7fc4313c70d23aaad923",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/01-wanted-detail-initial.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/01-wanted-detail-initial.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/02-wanted-tag-editor.png",
+      "git_blob": "d9db9947df19c50752afff861a40aadce59fb4c7",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/02-wanted-tag-editor.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/02-wanted-tag-editor.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/03-wanted-detail-updated.png",
+      "git_blob": "e8c3547539dd36a7c5f1756aebf9318419a51eae",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/03-wanted-detail-updated.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/03-wanted-detail-updated.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/04-market-tag-filter.png",
+      "git_blob": "4bd67623adcb6421b715bfefd6762396e07d6037",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/04-market-tag-filter.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/04-market-tag-filter.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/05-post-editor-fixed-footer.png",
+      "git_blob": "ff45f397b75a53c64cb3a09b5aacd0bedf17a500",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/05-post-editor-fixed-footer.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/05-post-editor-fixed-footer.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/06-published-post-and-comment.png",
+      "git_blob": "9e878a51caab8c606a03772cd4ed1539f3bbeabc",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/06-published-post-and-comment.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/06-published-post-and-comment.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/07-category-row-right.png",
+      "git_blob": "db1012600cac7c822cb626b52730fe0431114873",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/07-category-row-right.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/07-category-row-right.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/08-category-row-left.png",
+      "git_blob": "72a24456e7bbee6991af6a76adda9b98ce1bb7fd",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/08-category-row-left.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/08-category-row-left.png"
+      ]
+    },
+    {
+      "original_path": "Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/09-home-shared-tags.png",
+      "git_blob": "2f64a8e9cdd175856aa721548c68e79c480d145f",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Beta_Sprint2Test_ChenJunjie/docs/beta/sprint2-team-submissions/testing-chen-junjie/manual/images/09-home-shared-tags.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-team-screenshots/09-home-shared-tags.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/FINAL_DELIVERY_CHECK_EN.json",
+      "git_blob": "f5957d68490e121f98b3df3a1ee959c34db531f9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/FINAL_DELIVERY_CHECK_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/README.md",
+      "git_blob": "e8f254517eb19e4fac9bef97e9d3cace4184bea5",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/README.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/SCREENSHOT_ARCHIVE_EN.md",
+      "git_blob": "ed78a693253b9daf6d8778da2d0f94b048d68f1a",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/SCREENSHOT_ARCHIVE_EN.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/SHA256SUMS.txt",
+      "git_blob": "fdb7d1c84a38f3ce54b5bc362dc95702afcf7dc7",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/SHA256SUMS.txt",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/SUMMARY_EN.json",
+      "git_blob": "ecabaf64c446eef256beef5520d977195254fba9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/SUMMARY_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/SUMMARY_EN.json"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/TEST_REPORT_EN.md",
+      "git_blob": "924005d5d071ab82a917a55c8e760ff559123ebf",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/TEST_REPORT_EN.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/RESULTS_EN.json",
+      "git_blob": "bc1202a323021b7de1d26afb06d6d06c07f1403a",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/RESULTS_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/RESULTS_EN.json"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-01-guide-matches.png",
+      "git_blob": "51a64412ac74040abbc9b1aa82e612cfb6d1b056",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-01-guide-matches.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-01-guide-matches.png",
+        "docs/beta/sprint3/browser/images/S3-03-guide-return.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-02-product-matches.png",
+      "git_blob": "7b79057afef164e7f51c5004dafde13502398e82",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-02-product-matches.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-02-product-matches.png",
+        "docs/beta/sprint3/browser/images/S3-08-retry.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-03-guide-return.png",
+      "git_blob": "51a64412ac74040abbc9b1aa82e612cfb6d1b056",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-03-guide-return.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-01-guide-matches.png",
+        "docs/beta/sprint3/browser/images/S3-03-guide-return.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-04-filtered-roundtrip.png",
+      "git_blob": "349beea2b8d1a310fb776328472506aed230aa86",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-04-filtered-roundtrip.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-04-filtered-roundtrip.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-05-forum-roundtrip.png",
+      "git_blob": "67787f67054ec571be4045d1006242eceeee62c2",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-05-forum-roundtrip.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-05-forum-roundtrip.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-06-untagged.png",
+      "git_blob": "ca9ab8781b4dd831042d6b969b43ed7930a05411",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-06-untagged.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-06-untagged.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-07-no-match.png",
+      "git_blob": "a37ad47309ea580ecacc1b710b2b199dc6059477",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-07-no-match.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-07-no-match.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-08-retry.png",
+      "git_blob": "7b79057afef164e7f51c5004dafde13502398e82",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-08-retry.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-02-product-matches.png",
+        "docs/beta/sprint3/browser/images/S3-08-retry.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-desktop.png",
+      "git_blob": "20d4873095ddd9af5e0f0f36da8dc757ac3d66bf",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-desktop.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-09-categories-desktop.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-landscape.png",
+      "git_blob": "81497ff94840dbb68efc6dded814ee0efb0980b7",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-landscape.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-09-categories-landscape.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-mobile-320.png",
+      "git_blob": "dc42a60756aa2ee1c76bc4dc18423f95306c2eda",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-mobile-320.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-09-categories-mobile-320.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-mobile-390.png",
+      "git_blob": "633b884a6def47d0c575f6510af8349119cb4bb0",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-mobile-390.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-09-categories-mobile-390.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-mobile-440.png",
+      "git_blob": "69ea24bba69dae14355b43d931371326d68eb5e8",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-mobile-440.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-09-categories-mobile-440.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-short-height.png",
+      "git_blob": "0a140f33acf52643dc14d625c5f0eab80aa9e144",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-09-categories-short-height.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-09-categories-short-height.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-desktop.png",
+      "git_blob": "ec17c80f376cd684d19cb73bcadd0e7b634d7c78",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-desktop.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-10-related-desktop.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-landscape.png",
+      "git_blob": "84b7cc35e2b20504f3772f9cf8fa91c1a92f130d",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-landscape.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-10-related-landscape.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-mobile-320.png",
+      "git_blob": "b6fc8713f71878e7011ca3dcff3ab6e41dc4201f",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-mobile-320.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-10-related-mobile-320.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-mobile-390.png",
+      "git_blob": "289f45e5de0259a7b47be0c6d1c38ed19d6e74c4",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-mobile-390.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-10-related-mobile-390.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-mobile-440.png",
+      "git_blob": "27f05fc7a3297407efaefa0f4d857588d159f058",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-mobile-440.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-10-related-mobile-440.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-short-height.png",
+      "git_blob": "cea2d435341dd0ebff8baea5eb2863bb5db4578f",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-10-related-short-height.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-10-related-short-height.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-11-guide-tag-edit.png",
+      "git_blob": "6934cbfa6fa85f17d0a50426fc48772c1d4e6708",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-11-guide-tag-edit.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-11-guide-tag-edit.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-12-editor-cancel-context.png",
+      "git_blob": "b6fde76b492b7184bcd9df370d62998f320caab7",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-12-editor-cancel-context.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-12-editor-cancel-context.png",
+        "docs/beta/sprint3/browser/images/S3-13-status-available.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-13-status-available.png",
+      "git_blob": "b6fde76b492b7184bcd9df370d62998f320caab7",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-13-status-available.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-12-editor-cancel-context.png",
+        "docs/beta/sprint3/browser/images/S3-13-status-available.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-13-status-offline.png",
+      "git_blob": "7c01f9b7ada6530efec22ac920e7f27e707b5725",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-13-status-offline.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-13-status-offline.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-14-guide-delete.png",
+      "git_blob": "2c551fbbb261fabf8f2bc0371ef76d267b0e94f0",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-14-guide-delete.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-14-guide-delete.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-15-product-delete.png",
+      "git_blob": "5117b7e69ded78c60a558005de23d67ff299b0a9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-15-product-delete.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-15-product-delete.png",
+        "docs/beta/sprint3/browser/images/S3-16-restart.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-16-restart.png",
+      "git_blob": "5117b7e69ded78c60a558005de23d67ff299b0a9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-16-restart.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-15-product-delete.png",
+        "docs/beta/sprint3/browser/images/S3-16-restart.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-17-campus-scope.png",
+      "git_blob": "871d1e4e12b2b09c9bd8832f03f752aff284f561",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-17-campus-scope.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-17-campus-scope.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-18-invalid-return.png",
+      "git_blob": "e8196a93a7612a2f079b456c61f68182351d1b9d",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-18-invalid-return.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-18-invalid-return.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-19-keyboard-categories.png",
+      "git_blob": "330871f2095c6675d5d363a9e6c78f2f8356a6c3",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-19-keyboard-categories.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-19-keyboard-categories.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-20-product-tag-edit.png",
+      "git_blob": "b55fc7d7450c06132b2d3e644da5701062d6acbd",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-20-product-tag-edit.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-20-product-tag-edit.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-21-long-guide-cards.png",
+      "git_blob": "d4ae096a98b4140ca4d159ce7553fbef4ab348e8",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-21-long-guide-cards.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-21-long-guide-cards.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-22-long-product-cards.png",
+      "git_blob": "4ae336118542a3270826738987e93cb041cbe916",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/browser/images/S3-22-long-product-cards.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/browser/images/S3-22-long-product-cards.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/backend.txt",
+      "git_blob": "9b3b2d0a33bb144ec95276674261f1c65a1deec9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/backend.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/backend.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/browser.txt",
+      "git_blob": "62d0da9d0603ad55bfcccb7e763582a08e628850",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/browser.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/browser.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/build.txt",
+      "git_blob": "65e49d47269ac7cf6bd65bedcb0e7c567a76aeb9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/build.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/build.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/delivery.txt",
+      "git_blob": "c53eb072f7adbd54beddd04dacdc34b5d362ed9b",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/delivery.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/delivery.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/layout.txt",
+      "git_blob": "59be17a80970f962f9a831fba9bdf6a0b9e06a39",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/layout.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/layout.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/navigation.txt",
+      "git_blob": "44c96e8fbfadd57ad215bf788c55950c499a8aff",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/navigation.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/navigation.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/regression.txt",
+      "git_blob": "8e95b49456656eefa9cb2d297c7c299c98103249",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/regression.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-layout-fix/checks/sprint2.txt",
+        "docs/beta/sprint2/evidence/browser.txt",
+        "docs/beta/sprint3/checks/regression.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/typecheck.txt",
+      "git_blob": "fa35f0ed4443ce3e11e1d1ca1da2aecf049d0072",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/checks/typecheck.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/checks/typecheck.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/FINAL_DELIVERY_CHECK_EN.json",
+      "git_blob": "f5957d68490e121f98b3df3a1ee959c34db531f9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/FINAL_DELIVERY_CHECK_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/STARTUP_LOG_EN.txt",
+      "git_blob": "1ff18befb4a3798d9b0810e7531d22565c9b2c88",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/STARTUP_LOG_EN.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/STARTUP_LOG_EN.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/UI_LOG_EN.txt",
+      "git_blob": "32941a56a518690a31791ad70b924e54ef7322fa",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/UI_LOG_EN.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/UI_LOG_EN.txt"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/RESULTS_EN.json",
+      "git_blob": "e11d1840bade27a84a40427611b959353f4066b4",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/RESULTS_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/RESULTS_EN.json"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-01-version-market.png",
+      "git_blob": "3a247f0262c377666733d40fab88a9c9ae03f47a",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-01-version-market.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/images/ZIP-01-version-market.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-02-category.png",
+      "git_blob": "3ab82b178f45c56855d073d93c52f60c567956cf",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-02-category.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/images/ZIP-02-category.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-03-guide-to-wanted.png",
+      "git_blob": "40eaa99fd1ecb362d22433cd0e5300018f6cfd23",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-03-guide-to-wanted.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/images/ZIP-03-guide-to-wanted.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-04-wanted-to-guide.png",
+      "git_blob": "0548454a09def353aa522144e3947a1fc7c64fe8",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-04-wanted-to-guide.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/images/ZIP-04-wanted-to-guide.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-05-editor-scroll.png",
+      "git_blob": "2a918952481b570584d15e1a85e896b97e2e0772",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-05-editor-scroll.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/images/ZIP-05-editor-scroll.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-06-editor-publish.png",
+      "git_blob": "a288d20a60ddd609ee007f4301789e38b34b4f0e",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/fresh-delivery/ui/images/ZIP-06-editor-publish.png",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3-delivery/ui/images/ZIP-06-editor-publish.png"
+      ]
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/layout/RESULTS_EN.json",
+      "git_blob": "a9bdc0a11dc3332e94554d4159858f90289aa0a3",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/layout/RESULTS_EN.json",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/navigation/NAVIGATION_RESULTS_EN.json",
+      "git_blob": "81f7888d26328425e39c5c7e01de46ace1ca446e",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/navigation/NAVIGATION_RESULTS_EN.json",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/regression/BROWSER_RESULTS_EN.json",
+      "git_blob": "07226a9d6b4d52477ade94efc70aad006254b84f",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/regression/BROWSER_RESULTS_EN.json",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/regression/evidence/service.txt",
+      "git_blob": "63e8893a6087e376bf0e592db46a3b112321d996",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/Fubangbang_Beta_Sprint3_01_Test_Records_Chen_Junjie_Compact_20261207/testing-chen-junjie/regression/evidence/service.txt",
+      "identical_canonical_paths": [
+        "docs/beta/sprint3/regression/evidence/service.txt"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/DEFERRED_FEEDBACK_EN.md",
+      "git_blob": "f998606cec15932125dbcb6779e2847ecbe4e7fe",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/DEFERRED_FEEDBACK_EN.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/DEFERRED_ISSUES_EN.json",
+      "git_blob": "a9d87978142a962f505016c54d685a8e8c214b9e",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/DEFERRED_ISSUES_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-charts/DEFERRED_ISSUES_EN.json",
+        "docs/beta/sprint2-feedback/ISSUES_EN.json"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/FINAL_DELIVERY_CHECK_EN.json",
+      "git_blob": "cc3f670a1cc25862c13348740cf95ee1a1a21c6c",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/FINAL_DELIVERY_CHECK_EN.json",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/README.md",
+      "git_blob": "4a70ff55d2cdf965caca35ecf0127bc77a28c3c9",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/README.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/CODE_CHANGES_EN.md",
+      "git_blob": "9d0b091e8bdbc017f805c8ea8a87d79e4859ba0e",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/CODE_CHANGES_EN.md",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-layout-fix/CODE_CHANGES_EN.md"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/RESULTS_EN.json",
+      "git_blob": "62626abdfa37e762ec3b64757772cc6c9ce2b890",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/RESULTS_EN.json",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-charts/LAYOUT_ACCEPTANCE_SUMMARY_EN.json",
+        "docs/beta/sprint2-layout-fix/RESULTS_EN.json"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/TEST_REPORT_EN.md",
+      "git_blob": "e93ce5a11798086afc7426dfb759ee900edfa051",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/TEST_REPORT_EN.md",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/layout-fix.patch",
+      "git_blob": "06c79a990eb73faa60c8fe730d583aaaef2338d2",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/layout-fix.patch",
+      "identical_canonical_paths": [
+        "docs/beta/sprint2-layout-fix/layout-fix.patch"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/scripts/test_layout_e2e.js",
+      "git_blob": "aacded00a3e644570f5cd010ea3a9cf8753fde65",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/scripts/test_layout_e2e.js",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/scripts/test_layout_reproduction.js",
+      "git_blob": "e4c18e57b0c874ff9b056b2ba5f12bc2b52b0f23",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/scripts/test_layout_reproduction.js",
+      "identical_canonical_paths": [
+        "scripts/test_layout_reproduction.js"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/scripts/test_sprint2_e2e.js",
+      "git_blob": "95a90b4784126ab0e4055b956abdf62fda7c87e6",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/scripts/test_sprint2_e2e.js",
+      "identical_canonical_paths": [
+        "scripts/test_sprint2_e2e.js"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/App.vue",
+      "git_blob": "7f6f6607f42c56c0394f97c1afb0d9451f5997d1",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/App.vue",
+      "identical_canonical_paths": [
+        "src/App.vue"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/components/common/AppDialog.vue",
+      "git_blob": "b4d42429a257b33505ca6d1e2b9335269b449a2d",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/components/common/AppDialog.vue",
+      "identical_canonical_paths": [
+        "src/components/common/AppDialog.vue"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/components/common/FilterSelect.vue",
+      "git_blob": "f5df98c4b31db8dd1901eeeecc32401295b8023c",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/components/common/FilterSelect.vue",
+      "identical_canonical_paths": [
+        "src/components/common/FilterSelect.vue"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/components/common/TagFilter.vue",
+      "git_blob": "03472835174e9a8b96cc60d342465a5c218b356d",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/components/common/TagFilter.vue",
+      "identical_canonical_paths": [
+        "src/components/common/TagFilter.vue"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/components/home/FeatureEntryCard.vue",
+      "git_blob": "a831589e8c499b6aeb1b65c0270852d3d75bbd41",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/components/home/FeatureEntryCard.vue",
+      "identical_canonical_paths": [
+        "src/components/home/FeatureEntryCard.vue"
+      ]
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/views/IdleMarket.vue",
+      "git_blob": "7a21c1de6e7c3a8b710a8e11aaa3e3812cb162bd",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/views/IdleMarket.vue",
+      "identical_canonical_paths": []
+    },
+    {
+      "original_path": "issue-fix-chen-haoyang/issue-09/source/src/views/PostEditor.vue",
+      "git_blob": "69e0838d779bbf73547f062fb65008d026ddad0b",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/98d692d3799c41485046051b6e360c7873214f16/issue-fix-chen-haoyang/issue-09/source/src/views/PostEditor.vue",
+      "identical_canonical_paths": []
+    }
+  ],
+  "latest_verified_upload_commit": "189da6b5b4fa2a9e65c9eb085bb21a45e9acc944",
+  "relocated_corrective_files": [
+    {
+      "original_path": "issue-fixes-chen-haoyang/CODE_CHANGES_EN.md",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/CODE_CHANGES_EN.md",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/CODE_CHANGES_EN.md"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/FINAL_DELIVERY_CHECK_EN.json",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/FINAL_DELIVERY_CHECK_EN.json",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/FINAL_DELIVERY_CHECK_EN.json"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/issue-fixes.patch",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/issue-fixes.patch",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/issue-fixes.patch"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/README.md",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/README.md",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/README.md"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/SHA256SUMS.txt",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/SHA256SUMS.txt",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/SHA256SUMS.txt"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/VALIDATION_EN.json",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/VALIDATION_EN.json",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/VALIDATION_EN.json"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/source/src/styles/forum.css",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/source/src/styles/forum.css",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/source/src/styles/forum.css"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/source/src/views/ForumList.vue",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/source/src/views/ForumList.vue",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/source/src/views/ForumList.vue"
+    },
+    {
+      "original_path": "issue-fixes-chen-haoyang/source/src/views/IdleMarket.vue",
+      "current_path": "docs/contributions/sprint3/issue-fixes-chen-haoyang/source/src/views/IdleMarket.vue",
+      "original_url": "https://github.com/RederChen/fubangbang-beta/blob/189da6b5b4fa2a9e65c9eb085bb21a45e9acc944/issue-fixes-chen-haoyang/source/src/views/IdleMarket.vue"
+    }
+  ]
+}
