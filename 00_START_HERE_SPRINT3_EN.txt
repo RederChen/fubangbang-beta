@@ -1,0 +1,22 @@
+FUBANGBANG - BETA SPRINT 3
+
+1. Extract the entire runnable ZIP into a new, short-path folder.
+2. Double-click START_BETA_SPRINT3.bat.
+3. Open the exact URL printed when startup finishes. The default port is 8083;
+   an occupied port is skipped automatically. The URL includes:
+   ?version=beta-sprint3-20261207
+4. Node.js 24+ and Python 3.11+ must be installed. First launch installs Python
+   dependencies and requires Internet access. The compiled frontend is included.
+5. Keep the launcher window open while using the application. Ctrl+C stops it.
+
+To retain old accounts, content and uploaded images, stop the old service,
+back up its backend/data folder, then copy that complete folder into this
+package at backend/data. Preserve backend/.env to retain the session key.
+Do not copy an old Python virtual environment. Keep the old installation
+until the copied data has been verified.
+
+Changes: related guide/resource cards, directly visible market categories,
+transaction-only campus scope, and retained cross-module return context.
+
+Technical evidence: docs/beta/sprint3/TEST_REPORT_EN.md
+Feature and operation contract: docs/BETA_SPRINT3_ASSOCIATION.md

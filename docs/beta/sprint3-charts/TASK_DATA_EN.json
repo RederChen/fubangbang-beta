@@ -1,0 +1,143 @@
+{
+  "snapshot_date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "sprint_scope": [
+    {
+      "id": "S3-E01",
+      "task": "Discover and open related selling/wanted items and guides in both directions using persisted shared tags",
+      "mapping": "B04 / Issue #12",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/12"
+    },
+    {
+      "id": "S3-E02",
+      "task": "Replace hidden horizontal category switching with nine visible accessible category buttons",
+      "mapping": "Bounded B06 slice / Issue #10",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/10"
+    },
+    {
+      "id": "S3-E03",
+      "task": "Clarify transaction-campus filtering and university-wide guide sharing",
+      "mapping": "Bounded B06 slice / Issue #11",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/11"
+    },
+    {
+      "id": "S3-E04",
+      "task": "Verify association/navigation/layout regressions and an extracted Windows runnable delivery with a real restart",
+      "mapping": "B07/B08 technical slices",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json"
+    }
+  ],
+  "beta_scope": [
+    {
+      "id": "B01",
+      "task": "Requirements table, Alpha baseline check and initial user trial",
+      "estimate_hours": 6,
+      "status": "Partial",
+      "remaining": "Baseline/SRS audit exists; a separately documented initial target-user trial remains unestablished."
+    },
+    {
+      "id": "B02",
+      "task": "Wanted-item publication, discovery and owner management",
+      "estimate_hours": 16,
+      "status": "Accepted",
+      "remaining": "Wanted-information lifecycle accepted in Sprint 1; retained by current regression."
+    },
+    {
+      "id": "B03",
+      "task": "Shared tag storage, APIs and selection controls",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Shared persisted tag catalog, selection/editing/clearing and separate tag-filtered lists are accepted. Cross-content discovery is B04."
+    },
+    {
+      "id": "B04",
+      "task": "Related-resource display and navigation from guides",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Bidirectional guide/resource discovery, ranking, live state changes, return paths and persistence passed local technical acceptance."
+    },
+    {
+      "id": "B05",
+      "task": "Product and guide report submission and persistence",
+      "estimate_hours": 12,
+      "status": "Pending",
+      "remaining": "Product/guide report submission, persistence and initial workflow still require implementation and acceptance."
+    },
+    {
+      "id": "B06",
+      "task": "Full SRS audit and corrections to existing flows, fields and feedback",
+      "estimate_hours": 12,
+      "status": "Partial",
+      "remaining": "Category-grid and campus-scope corrections are technically accepted; the full SRS audit/corrections package remains incomplete."
+    },
+    {
+      "id": "B07",
+      "task": "Target-user trials, focused tests and full regression",
+      "estimate_hours": 16,
+      "status": "Partial",
+      "remaining": "Technical regression and four user-supplied screenshots exist; final integrated target-user acceptance remains incomplete."
+    },
+    {
+      "id": "B08",
+      "task": "Migration/release verification, documentation and demonstration materials",
+      "estimate_hours": 10,
+      "status": "Partial",
+      "remaining": "Fresh Windows extraction, startup, port fallback and restart verified; final integration, release/public acceptance and submission closure remain."
+    }
+  ],
+  "sprint_completed": 4,
+  "sprint_total": 4,
+  "beta_completed": 3,
+  "beta_total": 8,
+  "planned_effort_hours": 96,
+  "accepted_package_planned_effort_hours": 40,
+  "sprint_checkpoints": [
+    {
+      "date": "2026-12-07",
+      "label": "Sprint 3 opening",
+      "completed": 0,
+      "scope": 4
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Technical acceptance",
+      "completed": 4,
+      "scope": 4
+    }
+  ],
+  "beta_checkpoints": [
+    {
+      "date": "2026-12-03",
+      "label": "Beta opening",
+      "completed": 0,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-04",
+      "label": "Sprint 1 balance",
+      "completed": 1,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-06",
+      "label": "Sprint 2 balance",
+      "completed": 2,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Sprint 3 balance",
+      "completed": 3,
+      "scope": 8
+    }
+  ],
+  "counting_rule": "Local: equal-weight technical tasks. Overall: fully accepted B01-B08 packages. The two levels must not be added together.",
+  "date_rule": "Sprint 3 shows two ordered checkpoints on the same day, not elapsed-time measurements. Overall x positions preserve calendar-day spacing. Lines connect recorded balances without inventing intermediate daily progress.",
+  "closure_rule": "Technical acceptance on beta-sprint3 does not mean final human usability acceptance, integration into main, public deployment or all sprint submission materials are complete.",
+  "scope_rule": "Four local tasks group the delivered technical scope. Only B04 adds a fully accepted Beta package; bounded B06/B07/B08 improvements do not close those packages.",
+  "style": "Approved paired Alpha/Sprint 1/Sprint 2 template; Mono; F2 Hairline Line structure."
+}

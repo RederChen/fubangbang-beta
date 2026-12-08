@@ -1,0 +1,15 @@
+{
+  "backend_passed": 226,
+  "postgresql_skipped": 3,
+  "related_backend_cases": 18,
+  "source_integrity_passed": 13,
+  "sprint3_browser_passed": 33,
+  "category_checks": 54,
+  "sprint2_regression_passed": 23,
+  "navigation_passed": 12,
+  "layout_passed": 144,
+  "baseline_commit": "92a88c085b4e75cd8a47750db18825126eaf421c",
+  "source_branch": "beta-sprint3",
+  "suite_counts_overlap": true,
+  "human_usability_study": false
+}

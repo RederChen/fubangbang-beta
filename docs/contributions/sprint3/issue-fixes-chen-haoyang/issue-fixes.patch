@@ -1,0 +1,117 @@
+diff --git a/src/styles/forum.css b/src/styles/forum.css
+index b4ccf1f..d6ff2f4 100644
+--- a/src/styles/forum.css
++++ b/src/styles/forum.css
+@@ -26,6 +26,7 @@
+ .forum-author img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+ .forum-meta { font-size: var(--font-size-sm); color: var(--color-text-secondary); line-height: 1.8; }
+ .forum-body { white-space: pre-wrap; line-height: 1.9; font-size: var(--font-size-md); overflow-wrap: anywhere; }
++.post-detail-page > .related-content { margin-left: 0; margin-right: 0; }
+ .forum-title { line-height: 1.5; font-size: var(--font-size-2xl); }
+ .forum-comment { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-border-light); }
+ .forum-comment p { white-space: pre-wrap; line-height: 1.8; overflow-wrap: anywhere; }
+diff --git a/src/views/ForumList.vue b/src/views/ForumList.vue
+index 6e96405..f58777f 100644
+--- a/src/views/ForumList.vue
++++ b/src/views/ForumList.vue
+@@ -1,15 +1,15 @@
+ <template>
+   <div class="forum-page forum-list-page">
+     <RouterLink v-if="mine" class="forum-back forum-link" :to="returnTo">‹ {{ returnTo === '/profile' ? '返回我的' : '返回论坛' }}</RouterLink>
+-    <header class="forum-heading"><h1>{{ mine ? '我的帖子' : '校园论坛' }}</h1><RouterLink to="/forum/new">写帖子</RouterLink></header>
+-    <p class="forum-subtitle">分享学习经验与校园生活，交流真实有用的信息。</p>
++    <header class="forum-heading"><h1>{{ mine ? '我的帖子' : '校园论坛' }}</h1><RouterLink :to="{ path: '/forum/new', query: { from: route.fullPath } }">写帖子</RouterLink></header>
++    <p class="forum-subtitle">攻略与校园经验面向全校共享，不按交易校区筛选。</p>
+     <div class="forum-actions"><RouterLink class="forum-button" :to="mine ? '/forum' : { path: '/my-posts', query: { from: route.fullPath } }">{{ mine ? '浏览全部帖子' : '我的帖子' }}</RouterLink></div>
+     <form v-if="!mine" class="forum-search" @submit.prevent="search"><input v-model="keyword" aria-label="搜索帖子" maxlength="120" placeholder="搜索标题或正文" /><button class="forum-button" type="submit">搜索</button></form>
+     <nav v-if="!mine" class="forum-tabs" aria-label="帖子分类"><button v-for="cat in ['全部', ...forumCategories]" :key="cat" :class="{ active: category === cat }" :aria-pressed="category === cat" @click="chooseCategory(cat)">{{ cat }}</button></nav>
+     <TagFilter v-if="!mine" :model-value="selectedTag" @update:model-value="chooseTag" />
+     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
+     <RequestState v-else-if="!posts.length" :empty-text="mine ? '还没有发布帖子，写下你的第一篇校园经验吧' : '没有找到帖子，试试其他关键词或分类'" />
+-    <div v-else class="forum-posts"><article v-for="post in posts" :key="post.id"><ForumPostCard :post="post" @click="router.push(`/forum/${post.id}`)" /><div v-if="mine" class="forum-actions"><RouterLink :to="`/forum/${post.id}/edit`" class="forum-button">编辑帖子</RouterLink></div></article></div>
++    <div v-else class="forum-posts"><article v-for="post in posts" :key="post.id"><ForumPostCard :post="post" @click="router.push({ path: `/forum/${post.id}`, query: { from: route.fullPath } })" /><div v-if="mine" class="forum-actions"><RouterLink :to="{ path: `/forum/${post.id}/edit`, query: { from: route.fullPath } }" class="forum-button">编辑帖子</RouterLink></div></article></div>
+     <nav v-if="total" class="forum-pagination" aria-label="帖子分页"><button class="forum-button" :disabled="loading || page <= 1" @click="changePage(page - 1)">上一页</button><span>第 {{ page }} / {{ Math.max(1, Math.ceil(total / 20)) }} 页 · 共 {{ total }} 篇</span><button class="forum-button" :disabled="loading || page * 20 >= total" @click="changePage(page + 1)">下一页</button></nav>
+   </div>
+ </template>
+diff --git a/src/views/IdleMarket.vue b/src/views/IdleMarket.vue
+index 7a21c1d..3102e3c 100644
+--- a/src/views/IdleMarket.vue
++++ b/src/views/IdleMarket.vue
+@@ -4,8 +4,9 @@
+     <header class="page-top-bar">
+       <div class="top-title-row">
+         <h2 class="page-main-title">闲置与求购</h2>
+-        <div class="campus-switch"><span>校区</span><FilterSelect v-model="activeCampus" :options="campusOptions" label="校区筛选" title="选择校区" /></div>
++        <div class="campus-switch"><span>交易校区</span><FilterSelect v-model="activeCampus" :options="campusOptions" label="校区筛选" title="选择交易校区" /></div>
+       </div>
++      <p class="campus-scope">校区仅筛选物品的交易地点，攻略面向全校共享。</p>
+ 
+       <TagFilter :model-value="activeTag" @update:model-value="updateFilters({ tag_id: $event || undefined })" />
+       <form class="market-search" @submit.prevent="search">
+@@ -15,19 +16,19 @@
+       <div class="post-type-tabs" aria-label="信息类型筛选">
+         <button v-for="choice in typeChoices" :key="choice.value" type="button" :aria-pressed="activeType === choice.value" @click="changeType(choice.value)">{{ choice.label }}</button>
+       </div>
+-      <!-- 分类筛选横向滑动栏 -->
+-      <div class="category-tabs-wrapper">
++      <nav class="category-tabs-wrapper" aria-label="商品分类">
+         <button
+           v-for="cat in categories"
+           :key="cat"
+           type="button"
+           class="cat-tab-pill"
+           :class="{ 'is-active': activeCategory === cat }"
++          :aria-pressed="activeCategory === cat"
+           @click="activeCategory = cat"
+         >
+           {{ cat }}
+         </button>
+-      </div>
++      </nav>
+ 
+       <!-- 排序过滤条 -->
+       <div class="filter-bar">
+@@ -159,7 +160,7 @@ watch(() => [route.query.post_type, route.query.category, route.query.campus, ro
+ }, { immediate: true });
+ onUnmounted(() => { sequence++; controller?.abort(); });
+ function handleProductClick(product: Product) { void router.push({ path: `/product/${product.id}`, query: { from: route.fullPath } }); }
+-function handlePublish() { void router.push({ path: '/publish', query: { post_type: activeType.value === 'WANTED' ? 'WANTED' : undefined, campus: activeCampus.value || undefined } }); }
++function handlePublish() { void router.push({ path: '/publish', query: { from: route.fullPath, post_type: activeType.value === 'WANTED' ? 'WANTED' : undefined, campus: activeCampus.value || undefined } }); }
+ </script>
+ 
+ <style scoped>
+@@ -214,19 +215,16 @@ function handlePublish() { void router.push({ path: '/publish', query: { post_ty
+ }
+ 
+ .category-tabs-wrapper {
+-  display: flex;
+-  gap: 8px;
+-  overflow-x: auto;
+-  scrollbar-width: none;
++  display: grid;
++  grid-template-columns: repeat(3, minmax(0, 1fr));
++  gap: 6px;
+   padding-bottom: 4px;
+ }
+ 
+-.category-tabs-wrapper::-webkit-scrollbar {
+-  display: none;
+-}
+-
+ .cat-tab-pill {
+-  padding: 6px 14px;
++  min-height: 44px;
++  min-width: 0;
++  padding: 8px 4px;
+   border-radius: 18px;
+   background-color: #F8FAFC;
+   color: #64748B;
+@@ -243,6 +241,8 @@ function handlePublish() { void router.push({ path: '/publish', query: { post_ty
+   border-color: rgba(16, 185, 88, 0.3);
+   font-weight: 600;
+ }
++.cat-tab-pill:focus-visible { outline: 2px solid #168642; outline-offset: 2px; }
++.campus-scope { margin: -4px 0 10px; font-size: 11px; line-height: 1.6; color: #64748b; }
+ 
+ .filter-bar {
+   display: flex;

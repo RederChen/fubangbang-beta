@@ -8,6 +8,8 @@ from src.dependencies.auth import CurrentUser, DatabaseSession
 from src.models.forum import ForumComment, ForumPost
 from src.schemas.common import ApiResponse, success
 from src.schemas.forum import CommentPage, CommentRead, CommentWrite, ForumCategory, PostPage, PostRead, PostWrite
+from src.schemas.product import ProductRead
+from src.services.related_service import related_products
 from src.services.forum_service import ensure_owner, get_post, list_posts, read_comment, read_post
 from src.services.activity_service import notify
 from src.services.tag_service import resolve_tags
@@ -40,6 +42,12 @@ def create_post(payload: PostWrite, db: DatabaseSession, user: CurrentUser):
 @router.get("/posts/{post_id}", response_model=ApiResponse[PostRead])
 def post_detail(post_id: int, db: DatabaseSession):
     return success(read_post(db, get_post(db, post_id)))
+
+
+@router.get("/posts/{post_id}/related-products", response_model=ApiResponse[list[ProductRead]])
+def post_related_products(post_id: int, db: DatabaseSession,
+                          limit: int = Query(default=6, ge=1, le=12)):
+    return success(related_products(db, post_id, limit))
 
 
 @router.put("/posts/{post_id}", response_model=ApiResponse[PostRead])

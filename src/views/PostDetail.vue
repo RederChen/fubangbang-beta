@@ -1,17 +1,18 @@
 <template>
   <div class="forum-page post-detail-page">
-    <header class="forum-heading"><RouterLink to="/forum">返回论坛</RouterLink><span>帖子详情</span><button @click="share">复制链接</button></header>
+    <header class="forum-heading"><RouterLink :to="detailReturn(route, '/forum')">{{ returnLabel }}</RouterLink><span>帖子详情</span><button @click="share">复制链接</button></header>
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <template v-else-if="post">
       <article class="forum-panel">
         <p class="forum-meta">{{ post.tag }} · {{ forumDate(post.created_at) }}</p><h1 class="forum-title">{{ post.title }}</h1>
         <div class="forum-author"><img :src="post.author.avatar" alt="" /><span>{{ post.author.name }}</span></div>
-        <div v-if="isOwner" class="forum-actions"><RouterLink class="forum-button" :to="`/forum/${post.id}/edit`">编辑帖子</RouterLink><button class="forum-button danger" @click="confirmDelete = { kind: 'post', id: post.id }">删除帖子</button></div>
+        <div v-if="isOwner" class="forum-actions"><RouterLink class="forum-button" :to="{ path: `/forum/${post.id}/edit`, query: detailContext(route.query) }">编辑帖子</RouterLink><button class="forum-button danger" @click="confirmDelete = { kind: 'post', id: post.id }">删除帖子</button></div>
         <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="forum-cover" />
         <div class="forum-body">{{ post.content }}</div>
         <TagList :tags="post.tags" />
         <LikeButton :key="post.id" kind="post" :id="post.id" />
       </article>
+      <RelatedContent kind="post" :source-id="post.id" :tags="post.tags" />
       <section class="forum-panel" aria-label="讨论区">
         <h2>讨论区（{{ totalComments }}）</h2><p class="forum-subtitle">文明发言，保护自己和他人的个人信息。</p>
         <form v-if="session.isLoggedIn" class="forum-comment-form" @submit.prevent="submitComment">
@@ -44,8 +45,17 @@ import RequestState from '../components/common/RequestState.vue';
 import AppDialog from '../components/common/AppDialog.vue';
 import LikeButton from '../components/common/LikeButton.vue';
 import TagList from '../components/common/TagList.vue';
+import RelatedContent from '../components/common/RelatedContent.vue';
+import { detailContext, detailReturn } from '../composables/detailNavigation';
 import '../styles/forum.css';
 const route = useRoute(), router = useRouter(), session = useUserStore();
+const returnLabel = computed(() => {
+  const from = String(route.query.from || '');
+  if (from.startsWith('/product/')) return '返回物品详情';
+  if (from.startsWith('/my-posts')) return '返回我的帖子';
+  if (from === '/') return '返回首页';
+  return '返回论坛';
+});
 const post = ref<ForumPost | null>(null), loading = ref(false), error = ref('');
 const comments = ref<ForumComment[]>([]), commentPage = ref(1), totalComments = ref(0), commentsLoading = ref(false), commentsError = ref('');
 const commentText = ref(''), sending = ref(false), actionError = ref(''), message = ref('');

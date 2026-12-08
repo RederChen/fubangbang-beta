@@ -11,12 +11,25 @@ if (path.dirname(folder) !== releaseRoot) throw new Error('Invalid release direc
 execFileSync(python, [path.join(root, 'scripts/delivery_source.py'), '--verify-release', folder], {
   cwd: root, stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true,
 });
-const port = Number(process.env.CAMPUSLINK_RELEASE_PORT || 8080);
+let port = Number(process.env.CAMPUSLINK_RELEASE_PORT || 8080);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid delivery port.');
-await new Promise((resolve, reject) => {
-  const check = createServer(); check.once('error', reject);
-  check.listen(port, '127.0.0.1', () => check.close(resolve));
-});
+for (let attempt = 0; ; attempt++) {
+  try {
+    await new Promise((resolve, reject) => {
+      const check = createServer(); check.once('error', reject);
+      check.listen(port, '127.0.0.1', () => check.close(resolve));
+    });
+    break;
+  } catch (error) {
+    if (error.code !== 'EADDRINUSE' || process.env.CAMPUSLINK_AUTO_PORT !== '1' || attempt >= 19 || port >= 65535) throw error;
+    console.log(`Port ${port} is already occupied. Selecting a separate port for this version.`);
+    port++;
+  }
+}
+let version;
+try { version = JSON.parse(await readFile(path.join(folder, 'site/version.json'), 'utf8')); }
+catch { if (process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('This build has no version identity. Rebuild Beta Sprint 3.'); }
+if (process.env.CAMPUSLINK_EXPECTED_VERSION && version?.version !== process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('The selected build is not the expected Sprint 3 version.');
 const database = process.env.CAMPUSLINK_DATABASE_URL || `sqlite:///${path.join(backend, 'data/campuslink.db').replaceAll('\\', '/')}`;
 if (!database.startsWith('sqlite:')) throw new Error('Local delivery uses SQLite; use start:release for PostgreSQL.');
 await ensureLocalSettings();
@@ -32,6 +45,6 @@ async function shutdown(code) { if (stopping) return; stopping = true; await sto
 process.once('SIGINT', () => void shutdown(0)); process.once('SIGTERM', () => void shutdown(0));
 try {
   await waitFor(`http://127.0.0.1:${port}/api/health`, api);
-  console.log(`Local compiled delivery + SQLite: http://127.0.0.1:${port}/ (Ctrl+C stops the service)`);
+  console.log(`${version?.name || 'Local compiled delivery + SQLite'}: http://127.0.0.1:${port}/${version?.version ? `?version=${encodeURIComponent(version.version)}` : ''} (Ctrl+C stops the service)`);
   api.once('exit', code => { if (!stopping) void shutdown(code || 1); });
 } catch (error) { console.error(error.message); await shutdown(1); }

@@ -1,0 +1,20 @@
+# Documentation and Evidence
+
+## Beta sprints
+
+| Sprint | Scope | Main evidence |
+| --- | --- | --- |
+| 1 | Wanted information, no-image details and navigation corrections | [Report](https://github.com/RederChen/fubangbang-beta/blob/main/docs/beta/sprint1-proof/TEST_REPORT_EN.md) · [Issue code and patches](https://github.com/RederChen/fubangbang-beta/blob/main/docs/beta/sprint1-proof/CODE_CHANGES_EN.md) |
+| 2 | Shared tags, campus filtering, compact search and responsive posting | [Report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint2/docs/beta/sprint2/TEST_REPORT_EN.md) · [Layout correction](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint2/docs/beta/sprint2-layout-fix/CODE_CHANGES_EN.md) · [Team screenshots](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint2/docs/beta/sprint2-team-screenshots) |
+| 3 | Related resources, usable categories and explicit campus scope | [Report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3/TEST_REPORT_EN.md) · [Code changes](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3/CODE_CHANGES_EN.md) · [Fresh delivery](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json) |
+
+## Supporting records
+
+- [Member submissions and original Commits](contributions/README.md)
+- [Initial team responsibility record](beta/TEAM_CONTRIBUTIONS.md)
+- [Sprint 1 Issue/Commit index](beta/ISSUES.md)
+- [Sprint 1 wanted-information contract](BETA_SPRINT1_WANTED.md)
+- [Deployment and demonstration guide](PUBLIC_DEMO.md)
+- [Earlier design and startup references](archive/alpha/README.md)
+
+The sprint links select their own source branches. Earlier acceptance records retain their original scope and dates. The current candidate is `beta-sprint3`; neither technical acceptance nor a member upload alone establishes a merged or publicly deployed release.
