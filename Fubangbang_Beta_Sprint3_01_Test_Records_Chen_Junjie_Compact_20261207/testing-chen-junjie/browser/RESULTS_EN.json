@@ -1,0 +1,871 @@
+{
+  "checked_at_utc": "2026-12-07T11:55:55.775Z",
+  "result": "PASS",
+  "passed": 33,
+  "failed": 0,
+  "records": [
+    {
+      "id": "S3-01-guide-matches",
+      "result": "PASS",
+      "steps": "Open a two-tag guide as a signed-out reader and scroll to related resources.",
+      "expected": "Wanted/selling matches are deduplicated and ranked; closed/unrelated items are absent.",
+      "actual": "Only the two matching available resources appeared, with the two-tag wanted post first.",
+      "screenshot": "images/S3-01-guide-matches.png"
+    },
+    {
+      "id": "S3-02-product-matches",
+      "result": "PASS",
+      "steps": "Follow a related wanted item and scroll to its related guides.",
+      "expected": "Show the matching guide first and no unrelated guide.",
+      "actual": "Both matching guides appeared in the defined rank order.",
+      "screenshot": "images/S3-02-product-matches.png"
+    },
+    {
+      "id": "S3-03-guide-return",
+      "result": "PASS",
+      "steps": "Use the product header return control after guide-to-product navigation.",
+      "expected": "Return to the originating guide.",
+      "actual": "The original guide was restored.",
+      "screenshot": "images/S3-03-guide-return.png"
+    },
+    {
+      "id": "S3-04-filtered-roundtrip",
+      "result": "PASS",
+      "steps": "Combine five market filters; follow product → guide; refresh; return twice.",
+      "expected": "Restore the exact market query and matching result.",
+      "actual": "Campus/type/category/tag/keyword and the original result survived cross-module navigation and refresh.",
+      "screenshot": "images/S3-04-filtered-roundtrip.png"
+    },
+    {
+      "id": "S3-05-forum-roundtrip",
+      "result": "PASS",
+      "steps": "Start from a filtered forum and follow guide → selling item → back twice.",
+      "expected": "Retain forum keyword/category/tag filters.",
+      "actual": "The original forum URL was restored exactly.",
+      "screenshot": "images/S3-05-forum-roundtrip.png"
+    },
+    {
+      "id": "S3-06-untagged",
+      "result": "PASS",
+      "steps": "Open a legacy-style untagged guide.",
+      "expected": "A useful empty message appears without invented recommendations.",
+      "actual": "No related card appeared; the empty message explained the missing tags.",
+      "screenshot": "images/S3-06-untagged.png"
+    },
+    {
+      "id": "S3-07-no-match",
+      "result": "PASS",
+      "steps": "Open a tagged guide with no matching resources.",
+      "expected": "Show the no-match state and preserve the guide.",
+      "actual": "The guide remained readable with an explicit no-match message.",
+      "screenshot": "images/S3-07-no-match.png"
+    },
+    {
+      "id": "S3-08-retry",
+      "result": "PASS",
+      "steps": "Fail only the related-content request; keep the main detail visible; retry with a real click.",
+      "expected": "An independent error and retry recover the cards.",
+      "actual": "The product remained readable and retry recovered both guides.",
+      "screenshot": "images/S3-08-retry.png"
+    },
+    {
+      "id": "S3-09-categories-mobile-320",
+      "result": "PASS",
+      "steps": "Select every category using real wheel input and coordinate mouse clicks (touch taps at 320px).",
+      "expected": "All categories are discoverable, selectable and change the actual result list.",
+      "actual": {
+        "viewport": {
+          "name": "mobile-320",
+          "width": 320,
+          "height": 568
+        },
+        "categories_checked": 9,
+        "touch_taps": true,
+        "no_horizontal_category_overflow": true
+      },
+      "screenshot": "images/S3-09-categories-mobile-320.png"
+    },
+    {
+      "id": "S3-10-related-mobile-320",
+      "result": "PASS",
+      "steps": "Scroll and physically follow related cards in both directions.",
+      "expected": "Cards remain within the phone frame and can be physically activated.",
+      "actual": {
+        "viewport": {
+          "name": "mobile-320",
+          "width": 320,
+          "height": 568
+        },
+        "cross_module_clicks": 2,
+        "contained": true
+      },
+      "screenshot": "images/S3-10-related-mobile-320.png"
+    },
+    {
+      "id": "S3-09-categories-mobile-390",
+      "result": "PASS",
+      "steps": "Select every category using real wheel input and coordinate mouse clicks (touch taps at 320px).",
+      "expected": "All categories are discoverable, selectable and change the actual result list.",
+      "actual": {
+        "viewport": {
+          "name": "mobile-390",
+          "width": 390,
+          "height": 844
+        },
+        "categories_checked": 9,
+        "touch_taps": false,
+        "no_horizontal_category_overflow": true
+      },
+      "screenshot": "images/S3-09-categories-mobile-390.png"
+    },
+    {
+      "id": "S3-10-related-mobile-390",
+      "result": "PASS",
+      "steps": "Scroll and physically follow related cards in both directions.",
+      "expected": "Cards remain within the phone frame and can be physically activated.",
+      "actual": {
+        "viewport": {
+          "name": "mobile-390",
+          "width": 390,
+          "height": 844
+        },
+        "cross_module_clicks": 2,
+        "contained": true
+      },
+      "screenshot": "images/S3-10-related-mobile-390.png"
+    },
+    {
+      "id": "S3-09-categories-mobile-440",
+      "result": "PASS",
+      "steps": "Select every category using real wheel input and coordinate mouse clicks (touch taps at 320px).",
+      "expected": "All categories are discoverable, selectable and change the actual result list.",
+      "actual": {
+        "viewport": {
+          "name": "mobile-440",
+          "width": 440,
+          "height": 956
+        },
+        "categories_checked": 9,
+        "touch_taps": false,
+        "no_horizontal_category_overflow": true
+      },
+      "screenshot": "images/S3-09-categories-mobile-440.png"
+    },
+    {
+      "id": "S3-10-related-mobile-440",
+      "result": "PASS",
+      "steps": "Scroll and physically follow related cards in both directions.",
+      "expected": "Cards remain within the phone frame and can be physically activated.",
+      "actual": {
+        "viewport": {
+          "name": "mobile-440",
+          "width": 440,
+          "height": 956
+        },
+        "cross_module_clicks": 2,
+        "contained": true
+      },
+      "screenshot": "images/S3-10-related-mobile-440.png"
+    },
+    {
+      "id": "S3-09-categories-short-height",
+      "result": "PASS",
+      "steps": "Select every category using real wheel input and coordinate mouse clicks (touch taps at 320px).",
+      "expected": "All categories are discoverable, selectable and change the actual result list.",
+      "actual": {
+        "viewport": {
+          "name": "short-height",
+          "width": 390,
+          "height": 420
+        },
+        "categories_checked": 9,
+        "touch_taps": false,
+        "no_horizontal_category_overflow": true
+      },
+      "screenshot": "images/S3-09-categories-short-height.png"
+    },
+    {
+      "id": "S3-10-related-short-height",
+      "result": "PASS",
+      "steps": "Scroll and physically follow related cards in both directions.",
+      "expected": "Cards remain within the phone frame and can be physically activated.",
+      "actual": {
+        "viewport": {
+          "name": "short-height",
+          "width": 390,
+          "height": 420
+        },
+        "cross_module_clicks": 2,
+        "contained": true
+      },
+      "screenshot": "images/S3-10-related-short-height.png"
+    },
+    {
+      "id": "S3-09-categories-desktop",
+      "result": "PASS",
+      "steps": "Select every category using real wheel input and coordinate mouse clicks (touch taps at 320px).",
+      "expected": "All categories are discoverable, selectable and change the actual result list.",
+      "actual": {
+        "viewport": {
+          "name": "desktop",
+          "width": 1280,
+          "height": 900
+        },
+        "categories_checked": 9,
+        "touch_taps": false,
+        "no_horizontal_category_overflow": true
+      },
+      "screenshot": "images/S3-09-categories-desktop.png"
+    },
+    {
+      "id": "S3-10-related-desktop",
+      "result": "PASS",
+      "steps": "Scroll and physically follow related cards in both directions.",
+      "expected": "Cards remain within the phone frame and can be physically activated.",
+      "actual": {
+        "viewport": {
+          "name": "desktop",
+          "width": 1280,
+          "height": 900
+        },
+        "cross_module_clicks": 2,
+        "contained": true
+      },
+      "screenshot": "images/S3-10-related-desktop.png"
+    },
+    {
+      "id": "S3-09-categories-landscape",
+      "result": "PASS",
+      "steps": "Select every category using real wheel input and coordinate mouse clicks (touch taps at 320px).",
+      "expected": "All categories are discoverable, selectable and change the actual result list.",
+      "actual": {
+        "viewport": {
+          "name": "landscape",
+          "width": 844,
+          "height": 390
+        },
+        "categories_checked": 9,
+        "touch_taps": false,
+        "no_horizontal_category_overflow": true
+      },
+      "screenshot": "images/S3-09-categories-landscape.png"
+    },
+    {
+      "id": "S3-10-related-landscape",
+      "result": "PASS",
+      "steps": "Scroll and physically follow related cards in both directions.",
+      "expected": "Cards remain within the phone frame and can be physically activated.",
+      "actual": {
+        "viewport": {
+          "name": "landscape",
+          "width": 844,
+          "height": 390
+        },
+        "cross_module_clicks": 2,
+        "contained": true
+      },
+      "screenshot": "images/S3-10-related-landscape.png"
+    },
+    {
+      "id": "S3-19-keyboard-categories",
+      "result": "PASS",
+      "steps": "Tab through category buttons and activate each with Space.",
+      "expected": "Native keyboard navigation selects the intended category.",
+      "actual": "All eight non-default categories were keyboard selectable.",
+      "screenshot": "images/S3-19-keyboard-categories.png"
+    },
+    {
+      "id": "S3-11-guide-tag-edit",
+      "result": "PASS",
+      "steps": "Edit a guide through the UI, clear its tags and select Computer, then save.",
+      "expected": "The related cards update to Computer resources only.",
+      "actual": "The saved guide showed the Computer item and removed the old math matches.",
+      "screenshot": "images/S3-11-guide-tag-edit.png"
+    },
+    {
+      "id": "S3-12-editor-cancel-context",
+      "result": "PASS",
+      "steps": "Enter a related product editor; cancel; use the detail return action.",
+      "expected": "Cancellation retains the originating guide context.",
+      "actual": "Cancel returned to the product, and its return action restored the guide.",
+      "screenshot": "images/S3-12-editor-cancel-context.png"
+    },
+    {
+      "id": "S3-20-product-tag-edit",
+      "result": "PASS",
+      "steps": "Edit the wanted item through its form, change its shared tag to Computer and save.",
+      "expected": "The product detail shows only currently matched Computer guides.",
+      "actual": "The saved product removed math recommendations and displayed the Computer guide.",
+      "screenshot": "images/S3-20-product-tag-edit.png"
+    },
+    {
+      "id": "S3-13-status-offline",
+      "result": "PASS",
+      "steps": "Change the wanted item to OFFLINE and reload its related guide.",
+      "expected": "Closed wanted items disappear; reopening restores the match.",
+      "actual": {
+        "wanted_in_related": false,
+        "status": "OFFLINE"
+      },
+      "screenshot": "images/S3-13-status-offline.png"
+    },
+    {
+      "id": "S3-13-status-available",
+      "result": "PASS",
+      "steps": "Change the wanted item to AVAILABLE and reload its related guide.",
+      "expected": "Closed wanted items disappear; reopening restores the match.",
+      "actual": {
+        "wanted_in_related": true,
+        "status": "AVAILABLE"
+      },
+      "screenshot": "images/S3-13-status-available.png"
+    },
+    {
+      "id": "S3-14-guide-delete",
+      "result": "PASS",
+      "steps": "Delete a matched guide and refresh the product detail.",
+      "expected": "The deleted guide is absent from recommendations.",
+      "actual": "Only the surviving guide remained.",
+      "screenshot": "images/S3-14-guide-delete.png"
+    },
+    {
+      "id": "S3-15-product-delete",
+      "result": "PASS",
+      "steps": "Delete a matched selling item and refresh the guide.",
+      "expected": "The deleted resource is absent.",
+      "actual": "Only the available wanted item remained.",
+      "screenshot": "images/S3-15-product-delete.png"
+    },
+    {
+      "id": "S3-16-restart",
+      "result": "PASS",
+      "steps": "Stop and restart the isolated service, then reload the guide.",
+      "expected": "Stored tags, relations and the account persist.",
+      "actual": "The same guide/wanted match and user account survived the real service restart.",
+      "screenshot": "images/S3-16-restart.png"
+    },
+    {
+      "id": "S3-17-campus-scope",
+      "result": "PASS",
+      "steps": "Select a transaction campus, then browse the forum.",
+      "expected": "The selector is explicitly market-only and guides remain shared.",
+      "actual": "Market labeling and the forum scope explanation matched the implemented behavior.",
+      "screenshot": "images/S3-17-campus-scope.png"
+    },
+    {
+      "id": "S3-18-invalid-return",
+      "result": "PASS",
+      "steps": "Open a detail with an external-looking return query; use Back.",
+      "expected": "Fall back to the local market without leaving the app.",
+      "actual": "The return action stayed inside the application.",
+      "screenshot": "images/S3-18-invalid-return.png"
+    },
+    {
+      "id": "S3-21-long-guide-cards",
+      "result": "PASS",
+      "steps": "At 320px, open a guide with seven long-title matches and wheel to the last returned card.",
+      "expected": "Show the six-card limit, wrap long text and keep the last card reachable.",
+      "actual": "Six unique related resources fit the narrow frame; the final card was physically reachable.",
+      "screenshot": "images/S3-21-long-guide-cards.png"
+    },
+    {
+      "id": "S3-22-long-product-cards",
+      "result": "PASS",
+      "steps": "Follow a long-title related product and wheel through its six long guide cards.",
+      "expected": "The inner detail scroller keeps every card reachable without horizontal overflow.",
+      "actual": "The final long guide card remained within the frame and could be reached with a real wheel.",
+      "screenshot": "images/S3-22-long-product-cards.png"
+    }
+  ],
+  "category_matrix": [
+    {
+      "profile": {
+        "name": "mobile-320",
+        "width": 320,
+        "height": 568
+      },
+      "categories": [
+        {
+          "category": "全部",
+          "matching_count": 12,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "教材",
+          "matching_count": 4,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "数码",
+          "matching_count": 2,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "生活用品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "毕业季物品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "代步出行",
+          "matching_count": 1,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "服饰鞋包",
+          "matching_count": 1,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "文体乐器",
+          "matching_count": 1,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        },
+        {
+          "category": "其他",
+          "matching_count": 1,
+          "button_size": {
+            "width": 92,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "mobile-390",
+        "width": 390,
+        "height": 844
+      },
+      "categories": [
+        {
+          "category": "全部",
+          "matching_count": 12,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "教材",
+          "matching_count": 4,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "数码",
+          "matching_count": 2,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "生活用品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "毕业季物品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "代步出行",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "服饰鞋包",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "文体乐器",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "其他",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "mobile-440",
+        "width": 440,
+        "height": 956
+      },
+      "categories": [
+        {
+          "category": "全部",
+          "matching_count": 12,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "教材",
+          "matching_count": 4,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "数码",
+          "matching_count": 2,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "生活用品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "毕业季物品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "代步出行",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "服饰鞋包",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "文体乐器",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "其他",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "short-height",
+        "width": 390,
+        "height": 420
+      },
+      "categories": [
+        {
+          "category": "全部",
+          "matching_count": 12,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "教材",
+          "matching_count": 4,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "数码",
+          "matching_count": 2,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "生活用品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "毕业季物品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "代步出行",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "服饰鞋包",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "文体乐器",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        },
+        {
+          "category": "其他",
+          "matching_count": 1,
+          "button_size": {
+            "width": 115,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900
+      },
+      "categories": [
+        {
+          "category": "全部",
+          "matching_count": 12,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "教材",
+          "matching_count": 4,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "数码",
+          "matching_count": 2,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "生活用品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "毕业季物品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "代步出行",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "服饰鞋包",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "文体乐器",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "其他",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "name": "landscape",
+        "width": 844,
+        "height": 390
+      },
+      "categories": [
+        {
+          "category": "全部",
+          "matching_count": 12,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "教材",
+          "matching_count": 4,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "数码",
+          "matching_count": 2,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "生活用品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "毕业季物品",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "代步出行",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "服饰鞋包",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "文体乐器",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        },
+        {
+          "category": "其他",
+          "matching_count": 1,
+          "button_size": {
+            "width": 132,
+            "height": 44
+          }
+        }
+      ]
+    }
+  ],
+  "runtime_errors": [],
+  "actual_service_restarts": 1,
+  "environment": "Windows / isolated SQLite / Microsoft Edge; coordinate clicks and real wheel input; not a human usability study"
+}

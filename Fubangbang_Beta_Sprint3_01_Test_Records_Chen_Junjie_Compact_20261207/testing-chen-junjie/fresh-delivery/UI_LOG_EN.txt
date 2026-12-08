@@ -1,0 +1,6 @@
+PASS ZIP-01-version-market: Version identity matched and the new market layout was present.
+PASS ZIP-02-category: Other was selected without a hidden horizontal scroller.
+PASS ZIP-03-guide-to-wanted: Guide-to-wanted navigation, reverse recommendations and the no-image layout worked.
+PASS ZIP-04-wanted-to-guide: Bidirectional related-card navigation worked in the extracted package.
+PASS ZIP-05-editor-scroll: The bottom of the form and its fixed publish action were reachable.
+PASS ZIP-06-editor-publish: The newly published post was retrieved from the extracted backend.

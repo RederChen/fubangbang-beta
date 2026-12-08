@@ -1,0 +1,24 @@
+PASS S2-01: The picker loaded ten persisted tags and enforced the three-tag limit.
+PASS S2-02: The new wanted post saved both shared tags and retained the no-image layout.
+PASS S2-03: Tags survived detail refresh and were retrieved from the API.
+PASS S2-04: The saved detail and API returned the edited tag set.
+PASS S2-05: All tag associations were cleared without deleting the post.
+PASS S2-06: A selling post saved its uploaded cover, shared math tag and Tongpan location.
+PASS S2-07: The guide draft restored the shared math tag after refresh.
+PASS S2-08: The guide saved the same tag ID used by the selling post.
+PASS S2-09: The guide detail showed English and no longer retained the math association.
+PASS S2-10: All three campus choices changed the actual results; unknown-location legacy content was not assigned a guessed campus.
+PASS S2-11: The original untagged, unspecified-campus record remained visible under All Campuses.
+PASS S2-12: The combined filter returned exactly the Qishan wanted textbook fixture.
+PASS S2-13: Returning from detail restored the exact filtered market URL and result.
+PASS S2-14: The empty-state action restored the unfiltered market list.
+PASS S2-15: The guide appeared under its replacement English tag and disappeared from the old Math filter.
+PASS S2-16: Search opened as a 240-pixel-high panel with an empty real-history state.
+PASS S2-17: The compact preview showed the matching wanted/selling content and guide.
+PASS S2-18: Exactly one submitted keyword was restored after refresh.
+PASS S2-19: History was removed and Escape returned to the homepage.
+PASS S2-20: Cross-account editors were blocked; authenticated contact and the pending selling reservation succeeded.
+PASS S2-21: The first full restart preserved shared IDs, both content associations, authentication and the pending reservation.
+PASS S2-22: The second full restart retained the closed state; owner reopening preserved the shared tag.
+PASS S2-23: Both mobile widths passed horizontal-fit and search-panel bounds checks.
+Browser acceptance: 23/23 passed; service restarts: 2; runtime errors: 0
