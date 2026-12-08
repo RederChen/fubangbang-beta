@@ -1,52 +1,52 @@
 # Fubangbang — Beta
 
-Beta development and technical acceptance repository for the Fubangbang campus resource-sharing application.
+A campus platform for second-hand sales, wanted items and shared guides.
 
-## Current implementation
+**Latest candidate: [Beta Sprint 3](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint3).** The `main` branch retains the Sprint 1 implementation; Sprint 2 and Sprint 3 are under integration review. Select `beta-sprint3` to inspect or run the latest code.
 
-- Accounts, selling posts, wanted posts, authenticated contact and owner management.
-- Wanted type filtering, keyword/category discovery, optional budgets and reference images, close/reopen/delete.
-- Unpictured wanted posts use text layouts. Actual reference images remain supported.
-- Existing selling reservations, forum/comment workflows, favorites, likes and notifications are retained.
+## Start here
 
-The current code is the tested **4 December 2026 no-placeholder revision**. This repository has not been deployed to the public application.
+| What to review | Link |
+| --- | --- |
+| Latest source and operating instructions | [Sprint 3 branch](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint3) · [Run guide](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/BETA_SPRINT3_ASSOCIATION.md) |
+| Test steps, outcomes and screenshots | [Sprint 3 test report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3/TEST_REPORT_EN.md) |
+| Fresh Windows delivery verification | [Startup, version, port fallback and restart](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json) |
+| Member submissions and original Commits | [Contribution index](docs/contributions/README.md) |
+| All sprint evidence and earlier materials | [Documentation index](docs/README.md) |
+| Integration reviews | [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) · [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
 
-## Run locally
+## Current candidate
 
-Use Node.js 24 and Python 3.11 or newer. From this repository folder:
+- Selling and wanted publication, filtering, contact, reservations and owner management.
+- Shared tags, transaction-campus filters and compact search.
+- Related products/wanted items and guides linked in both directions.
+- Nine visible market categories, retained return context and university-shared guides.
+
+Sprint 3 technical records: **226 backend passes** (3 PostgreSQL-only skips), **13 source/export integrity passes**, **33 browser acceptance checks**, **23 earlier-feature regression checks**, **12 navigation checks**, and **144 layout checks**. Suites overlap and must not be added together. Fresh extracted-delivery checks are recorded separately. Human usability acceptance, integration into `main`, public release and B05 reporting remain separate work.
+
+## Run the latest source
+
+Use Node.js 24+ and Python 3.11+. First-time dependency setup needs Internet access.
 
 ```text
+git clone --branch beta-sprint3 https://github.com/RederChen/fubangbang-beta.git
+cd fubangbang-beta
 npm ci --no-audit --no-fund
 npm run setup:backend
 npm start
 ```
 
-Open the local address printed by the launcher. To build and run the compiled SQLite delivery instead:
+Open the exact address printed by the launcher. For the separately supplied compiled Sprint 3 ZIP, extract the whole archive and run `START_BETA_SPRINT3.bat`; use its printed versioned address. Private settings, dependencies, databases, user uploads and generated deliveries stay outside Git.
 
-```text
-npm run build:release
-npm run start:delivery
-```
+## Repository layout
 
-Open http://127.0.0.1:8080/ after startup. Register a local account. Backend data and uploads remain local under `backend/data`. Initial dependency installation requires Internet access. Private environment files, dependencies, databases, build output and user uploads are excluded from Git.
+| Directory | Contents |
+| --- | --- |
+| `src/`, `public/` | Frontend and application assets |
+| `backend/` | API, data models and backend tests |
+| `scripts/`, `deploy/` | Development, verification and delivery tools |
+| `docs/beta/` | Canonical sprint reports, screenshots and patches |
+| `docs/contributions/` | Member Commit links and upload provenance |
+| `docs/archive/alpha/`, `prototype/`, `resource/` | Earlier design and requirement references |
 
-## Evidence and remaining work
-
-- [Consolidated test proof, steps, results and screenshots](docs/beta/sprint1-proof/TEST_REPORT_EN.md)
-- [Standalone visual evidence report](docs/beta/sprint1-proof/REPORT_EN.html)
-- [Issue code excerpts and full patches](docs/beta/sprint1-proof/CODE_CHANGES_EN.md)
-- [Earlier no-image validation record](docs/beta/no-image-fix/TEST_RECORD_EN.txt)
-- [Earlier step-by-step acceptance record](docs/beta/manual-acceptance/TEST_RECORD_EN.txt)
-- [GitHub Issue and Commit index](docs/beta/ISSUES.md)
-- [Remaining work](docs/beta/REMAINING_WORK.md)
-- [Team responsibility mapping](docs/beta/TEAM_CONTRIBUTIONS.md)
-- [Imported source provenance](docs/beta/IMPORT_PROVENANCE.json)
-- [Wanted API and upgrade notes](docs/BETA_SPRINT1_WANTED.md)
-
-After the My Posts navigation correction: **183 backend tests passed, 3 PostgreSQL-only cases skipped; 16 delivery checks passed; 12 new navigation browser cases passed, with zero browser runtime errors**. Type checking and the compiled build passed. The **9 earlier no-image browser checks** remain preserved under their original source identity; they are separate from the navigation run. These are technical acceptance records, not a four-person student trial or team discussion evidence.
-
-## Commit history and contributors
-
-The first three commits import preserved Alpha, wanted-feature and no-placeholder source snapshots in order so their code differences can be reviewed. Their dates are the actual repository import dates. They do not reconstruct earlier Git activity. The later navigation correction is committed separately. Responsibility mapping supplied by Chen Jiayuan: **Chen Jiayuan** — main wanted feature and repository integration; **Chen Haoyang** — issue remediation/follow-up; **Chen Junjie** — testing and test documentation. Git integration uses RederChen; automated execution and evidence assembly were assisted by Codex. See the linked contribution record for scope.
-
-The application now lives at the repository root; the Alpha repository placed it under `source/CampusLink`.
+Team-reported responsibilities: **Chen Jiayuan** — main feature development and integration; **Chen Haoyang** — issue remediation; **Chen Junjie** — testing and test documentation. Commit authors and timestamps retain their actual Git identities. Automated execution and evidence preparation used Codex assistance.
