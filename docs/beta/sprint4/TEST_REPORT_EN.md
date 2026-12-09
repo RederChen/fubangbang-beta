@@ -6,7 +6,7 @@ Date: December 9, 2026. Branch: beta-sprint4, from Sprint 3 baseline 9c3a178.
 
 B05 / Issue #14 adds authenticated report intake and private receipts for products (selling/wanted) and guides. Issue #15 adds the shared report form and My Reports. Issue #16 records regressions, compatibility and delivery checks.
 
-Team-reported responsibility mapping: Chen Jiayuan — main reporting feature and integration; Chen Junjie — test-record coordination; Chen Haoyang — corrective review/materials. Actual code commits retain the maintainer's Git identity. Automated execution and evidence preparation used Codex assistance. Disposable accounts and SQLite are used throughout; this report is not a human usability study.
+Team-reported responsibility mapping: Chen Jiayuan — main reporting feature and integration; Chen Junjie — test-record coordination; Chen Haoyang — corrective review/materials. Actual code commits retain the maintainer's Git identity. Automated execution and evidence preparation used Codex assistance. Automated checks use disposable accounts and SQLite. The separately linked team manual section contains user-supplied evidence; neither section is a human usability study.
 
 ## Recorded checks
 
@@ -22,7 +22,7 @@ Team-reported responsibility mapping: Chen Jiayuan — main reporting feature an
 | Additive upgrade | All 12 legacy table fingerprints and uploaded files preserved; backup and repeat start verified | [Manifest](UPGRADE_CHECK_EN.json) |
 | Type checking and compiled build | Passed | [Type check](checks/typecheck.txt), [Build](checks/build.txt) |
 
-Suites overlap; their counts must not be added as independent total cases. PostgreSQL deployment, public deployment and final human acceptance remain separate work. Fresh extracted-package results are recorded under delivery/ after the Windows launcher check.
+Suites overlap; their counts must not be added as independent total cases. PostgreSQL deployment, public deployment and broader human trials remain separate work. Focused team manual acceptance is recorded below. Fresh extracted-package results are recorded under delivery/ after the Windows launcher check.
 
 ## Sprint 4 steps, expected results and observations
 
@@ -92,3 +92,7 @@ Tested source: [a07b8d9](https://github.com/RederChen/fubangbang-beta/commit/a07
 - [Final delivery result](delivery/FINAL_DELIVERY_CHECK_EN.json)
 - [Fresh browser steps and screenshots](delivery/ui/RESULTS_EN.json)
 - [Windows startup log](delivery/STARTUP_LOG_EN.txt)
+
+## User-supplied team manual acceptance
+
+The project owner supplied six original screenshots and confirmed all requested checks, explicitly including retained records after stopping/restarting. Four core illustrated checks passed; account isolation was reported as complete without a second-account screenshot. These records supplement, and do not increase, the automated suite counts. [Manual observations and six original images](team-manual/README.md); [structured record and image hashes](team-manual/RESULTS_EN.json). Administrator review remains planned work for Sprint 5.

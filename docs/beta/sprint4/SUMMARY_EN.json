@@ -23,5 +23,13 @@
   "windows_launcher_verified": true,
   "occupied_port_fallback_verified": true,
   "reports_preserved_after_restart": true,
-  "tested_source_commit": "a07b8d99d8d81b7e7933a0684a60612aa68178f2"
+  "tested_source_commit": "a07b8d99d8d81b7e7933a0684a60612aa68178f2",
+  "team_manual_acceptance": {
+    "date": "2026-12-09",
+    "original_screenshots": 6,
+    "illustrated_core_checks_passed": 4,
+    "cross_account_isolation": "USER_REPORTED_PASS",
+    "restart_persistence_user_confirmed": true,
+    "evidence": "team-manual/README.md"
+  }
 }
