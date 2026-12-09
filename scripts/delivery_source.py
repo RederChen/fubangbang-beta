@@ -11,6 +11,7 @@ EXPORT_MANIFEST = 'SOURCE-MANIFEST.json'
 # Historical teammate uploads remain in Git but are redundant in a runnable
 # source export. Their nested wrapper folders can exceed Windows path limits.
 HISTORICAL_UPLOADS = {'Beta_Sprint2Test_ChenJunjie', 'issue-fix-chen-haoyang'}
+HISTORICAL_LAUNCHERS = {'START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt'}
 EXCLUDED = {'.git', 'node_modules', '.venv', '.cache', '.pytest_cache', '__pycache__',
             '.releases', '.local', '.handoff-backups', '.integration', 'dist', 'dist-ssr',
             '.vite', 'coverage', '.nyc_output', '.idea', '.vscode', '.backups', 'htmlcov'}
@@ -30,6 +31,8 @@ def safe_path(root, name):
 
 def included(name):
     p = PurePosixPath(name)
+    if name in HISTORICAL_LAUNCHERS:
+        return False
     if p.parts and p.parts[0] in HISTORICAL_UPLOADS:
         return False
     if set(p.parts) & EXCLUDED or p.parts[:2] == ('backend', 'data'):

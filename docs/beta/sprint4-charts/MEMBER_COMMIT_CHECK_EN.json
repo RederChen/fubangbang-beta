@@ -1,0 +1,19 @@
+{
+  "checked_date": "2026-12-09",
+  "branch": "beta-sprint4",
+  "chen_haoyang": {
+    "account": "Aurowisp",
+    "commit": "43d650d83038b781b037a6229ac159b2cfd3403c",
+    "url": "https://github.com/RederChen/fubangbang-beta/commit/43d650d83038b781b037a6229ac159b2cfd3403c",
+    "files": 15,
+    "exact_package_match": true,
+    "submission_type": "Corrective review and source evidence; application integration retains its original source commit"
+  },
+  "chen_junjie": {
+    "account": "Chen-803",
+    "sprint4_commit_found": false,
+    "status": "Pending at checked remote snapshot",
+    "prepared_test_package_files": 81
+  },
+  "remote_snapshot_commit": "43d650d83038b781b037a6229ac159b2cfd3403c"
+}

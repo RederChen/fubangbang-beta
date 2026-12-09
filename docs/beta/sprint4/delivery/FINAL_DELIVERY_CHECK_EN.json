@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-12-09T04:47:14.713880+00:00",
+  "result": "PASS",
+  "archive": "Fubangbang_Beta_Sprint4_Runnable_20261209.zip",
+  "archive_sha256": "a97f387bd83f46d6eb6105e83e4c849b5127b0cee6b49affc4f334929f6d3c65",
+  "source_commit": "a07b8d99d8d81b7e7933a0684a60612aa68178f2",
+  "source_snapshot_sha256": "94c30d0be7dfecfb916c88cc89e81347b2d330d56c4e5773a33f4d26121f8fa6",
+  "source_export_verified": true,
+  "compiled_files_match_manifest": true,
+  "windows_launcher_verified": true,
+  "first_dependency_setup_verified": true,
+  "occupied_port_fallback_verified": true,
+  "requested_port": 64299,
+  "selected_port": 64300,
+  "compiled_version_identity": "beta-sprint4-20261209",
+  "fresh_browser_cases_passed": 8,
+  "fresh_service_restarts": 1,
+  "restart_relations_and_publication_preserved": true,
+  "restart_report_history_preserved": true,
+  "existing_session_survived_restart": true,
+  "historical_launchers_excluded": true,
+  "user_data_used": false,
+  "evidence": {
+    "startup": "STARTUP_LOG_EN.txt",
+    "browser": "ui/RESULTS_EN.json"
+  }
+}

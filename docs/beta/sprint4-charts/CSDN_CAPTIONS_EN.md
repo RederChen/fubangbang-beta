@@ -1,0 +1,3 @@
+**Figure 1.** Sprint 4 reaches 4/4 accepted technical task groups: reporting APIs, form/private history, upgrade and snapshot safety, and regression/runnable verification. Opening and local acceptance are ordered checkpoints on December 9, 2026. Administrator review and publication/integration closure are not included.
+
+**Figure 2.** Overall Beta reaches 4/8 accepted original work packages (50%): wanted information, shared tags, related resources and basic report submission/persistence. B01/B06/B07/B08 remain partial. Administrator review is planned for Sprint 5. The percentage counts equal-weight packages, not measured hours or complete SRS coverage.

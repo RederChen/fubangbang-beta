@@ -50,6 +50,7 @@
         <p class="item-desc">{{ product.description }}</p>
         <TagList :tags="product.tags" />
         <LikeButton :key="product.id" kind="product" :id="product.id" />
+        <ReportAction :key="`report-${product.id}`" kind="PRODUCT" :target-id="product.id" :title="product.title" :owner-id="product.seller.id" />
 
         <div class="meta-tags">
           <div class="meta-tag-item">
@@ -165,6 +166,7 @@ import AppDialog from '../components/common/AppDialog.vue';
 import LikeButton from '../components/common/LikeButton.vue';
 import TagList from '../components/common/TagList.vue';
 import RelatedContent from '../components/common/RelatedContent.vue';
+import ReportAction from '../components/common/ReportAction.vue';
 import { detailContext, detailReturn } from '../composables/detailNavigation';
 import type { Product } from '../types';
 const route = useRoute();

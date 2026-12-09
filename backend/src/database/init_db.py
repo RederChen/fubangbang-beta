@@ -7,12 +7,14 @@ from src.core.security import hash_password
 from src.database.base import Base
 from src.database.session import engine
 from src.database.wanted_migration import upgrade_wanted_schema
+from src.database.report_migration import backup_before_reporting
 from src.models import Product, User
 from src.services.tag_service import seed_tags
 
 
 def create_tables() -> None:
     upgrade_wanted_schema(engine)
+    backup_before_reporting(engine)
     Base.metadata.create_all(bind=engine)
     seed_tags(engine)
 

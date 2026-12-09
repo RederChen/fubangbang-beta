@@ -1,0 +1,430 @@
+diff --git a/START_BETA_SPRINT4.bat b/START_BETA_SPRINT4.bat
+new file mode 100644
+index 0000000..ae0844d
+--- /dev/null
++++ b/START_BETA_SPRINT4.bat
+@@ -0,0 +1,32 @@
++@echo off
++setlocal
++cd /d "%~dp0"
++title Fubangbang Beta Sprint 4 - Local Application
++where node >nul 2>nul
++if errorlevel 1 (
++  echo Install Node.js 24 or newer, then run this file again.
++  pause
++  exit /b 1
++)
++node -e "process.exit(Number(process.versions.node.split('.')[0]) >= 24 ? 0 : 1)"
++if errorlevel 1 (
++  echo Node.js 24 or newer is required.
++  pause
++  exit /b 1
++)
++if not exist "backend\.venv\Scripts\python.exe" (
++  echo First launch: preparing Python dependencies. Internet access is required.
++  echo Python 3.11 or newer must be installed and available as python.
++  node scripts\setup_backend.js
++  if errorlevel 1 (
++    pause
++    exit /b 1
++  )
++)
++if not defined CAMPUSLINK_RELEASE_PORT set CAMPUSLINK_RELEASE_PORT=8084
++set CAMPUSLINK_AUTO_PORT=1
++set CAMPUSLINK_EXPECTED_VERSION=beta-sprint4-20261209
++echo Starting Beta Sprint 4. Use the exact URL printed when the service is ready.
++echo Keep this window open. Press Ctrl+C to stop the application.
++node scripts\start_delivery.js
++pause
+diff --git a/backend/src/models/report.py b/backend/src/models/report.py
+new file mode 100644
+index 0000000..c2adf54
+--- /dev/null
++++ b/backend/src/models/report.py
+@@ -0,0 +1,31 @@
++"""Private content reports retain their snapshot when the target is deleted."""
++from datetime import datetime
++
++from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, String, Text, UniqueConstraint, func
++from sqlalchemy.orm import Mapped, mapped_column
++
++from src.database.base import Base
++
++
++class ContentReport(Base):
++    __tablename__ = "content_reports"
++    __table_args__ = (
++        UniqueConstraint("reporter_id", "product_id", name="uq_reporter_product"),
++        UniqueConstraint("reporter_id", "guide_id", name="uq_reporter_guide"),
++        CheckConstraint("target_type IN ('PRODUCT', 'GUIDE')", name="ck_report_target_type"),
++        CheckConstraint("status = 'PENDING'", name="ck_report_initial_status"),
++        CheckConstraint("target_id > 0", name="ck_report_target_positive"),
++        Index("ix_reports_owner_created", "reporter_id", "created_at", "id"),
++    )
++
++    id: Mapped[int] = mapped_column(primary_key=True)
++    reporter_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
++    target_type: Mapped[str] = mapped_column(String(7))
++    target_id: Mapped[int] = mapped_column()
++    product_id: Mapped[int | None] = mapped_column(ForeignKey("products.id", ondelete="SET NULL"), nullable=True)
++    guide_id: Mapped[int | None] = mapped_column(ForeignKey("forum_posts.id", ondelete="SET NULL"), nullable=True)
++    target_title: Mapped[str] = mapped_column(String(120))
++    reason: Mapped[str] = mapped_column(String(20))
++    description: Mapped[str] = mapped_column(Text, default="")
++    status: Mapped[str] = mapped_column(String(20), default="PENDING", server_default="PENDING")
++    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+diff --git a/backend/src/services/report_service.py b/backend/src/services/report_service.py
+new file mode 100644
+index 0000000..eea3a1f
+--- /dev/null
++++ b/backend/src/services/report_service.py
+@@ -0,0 +1,75 @@
++from sqlalchemy import func, select
++from sqlalchemy.exc import IntegrityError
++from sqlalchemy.orm import Session
++
++from src.core.exceptions import AppError
++from src.models.forum import ForumPost
++from src.models.product import Product
++from src.models.report import ContentReport
++from src.models.user import User
++from src.schemas.report import ReportRead, ReportWrite
++
++
++def target_model(kind):
++    return Product if kind == "PRODUCT" else ForumPost
++
++
++def read_report(db: Session, report: ContentReport, exists=None) -> ReportRead:
++    # SET NULL tombstones survive deletion and cannot point at a reused SQLite ID.
++    exists = report.product_id is not None if report.target_type == "PRODUCT" else report.guide_id is not None
++    return ReportRead(
++        id=report.id, target_type=report.target_type, target_id=report.target_id,
++        target_title=report.target_title, target_exists=exists, reason=report.reason,
++        description=report.description, status=report.status, created_at=report.created_at,
++    )
++
++
++def submit_report(db: Session, user: User, payload: ReportWrite):
++    model = target_model(payload.target_type)
++    owner = model.seller_id if payload.target_type == "PRODUCT" else model.author_id
++    target = db.execute(select(model.id, model.title, owner).where(model.id == payload.target_id).with_for_update()).first()
++    if target is None:
++        raise AppError(404, "举报对象不存在或已删除")
++    if target[2] == user.id:
++        raise AppError(400, "不能举报自己发布的内容，请使用编辑或删除功能")
++    live_column = ContentReport.product_id if payload.target_type == "PRODUCT" else ContentReport.guide_id
++    query = select(ContentReport).where(
++        ContentReport.reporter_id == user.id,
++        live_column == payload.target_id,
++    )
++    existing = db.scalar(query)
++    if existing:
++        return existing, False
++    report = ContentReport(reporter_id=user.id, target_type=payload.target_type,
++                           target_id=payload.target_id, target_title=target[1],
++                           product_id=payload.target_id if payload.target_type == "PRODUCT" else None,
++                           guide_id=payload.target_id if payload.target_type == "GUIDE" else None,
++                           reason=payload.reason, description=payload.description, status="PENDING")
++    db.add(report)
++    try:
++        db.commit()
++    except IntegrityError:
++        # Concurrent double-clicks converge on the original durable receipt.
++        db.rollback()
++        existing = db.scalar(query)
++        if existing is None:
++            raise
++        return existing, False
++    db.refresh(report)
++    return report, True
++
++
++def own_report(db: Session, user: User, report_id: int) -> ContentReport:
++    report = db.scalar(select(ContentReport).where(ContentReport.id == report_id, ContentReport.reporter_id == user.id))
++    if report is None:
++        raise AppError(404, "举报记录不存在")
++    return report
++
++
++def list_own_reports(db: Session, user: User, page: int, page_size: int):
++    condition = ContentReport.reporter_id == user.id
++    total = db.scalar(select(func.count()).select_from(ContentReport).where(condition))
++    rows = db.scalars(select(ContentReport).where(condition).order_by(ContentReport.created_at.desc(), ContentReport.id.desc())
++                      .offset((page - 1) * page_size).limit(page_size)).all()
++    return {"items": [read_report(db, row) for row in rows],
++            "total": total, "page": page, "page_size": page_size}
+diff --git a/scripts/delivery_source.py b/scripts/delivery_source.py
+index 8a5d823..d9c46e6 100644
+--- a/scripts/delivery_source.py
++++ b/scripts/delivery_source.py
+@@ -11,6 +11,7 @@ EXPORT_MANIFEST = 'SOURCE-MANIFEST.json'
+ # Historical teammate uploads remain in Git but are redundant in a runnable
+ # source export. Their nested wrapper folders can exceed Windows path limits.
+ HISTORICAL_UPLOADS = {'Beta_Sprint2Test_ChenJunjie', 'issue-fix-chen-haoyang'}
++HISTORICAL_LAUNCHERS = {'START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt'}
+ EXCLUDED = {'.git', 'node_modules', '.venv', '.cache', '.pytest_cache', '__pycache__',
+             '.releases', '.local', '.handoff-backups', '.integration', 'dist', 'dist-ssr',
+             '.vite', 'coverage', '.nyc_output', '.idea', '.vscode', '.backups', 'htmlcov'}
+@@ -30,6 +31,8 @@ def safe_path(root, name):
+ 
+ def included(name):
+     p = PurePosixPath(name)
++    if name in HISTORICAL_LAUNCHERS:
++        return False
+     if p.parts and p.parts[0] in HISTORICAL_UPLOADS:
+         return False
+     if set(p.parts) & EXCLUDED or p.parts[:2] == ('backend', 'data'):
+diff --git a/scripts/start_delivery.js b/scripts/start_delivery.js
+index 16766c8..a9c230d 100644
+--- a/scripts/start_delivery.js
++++ b/scripts/start_delivery.js
+@@ -28,8 +28,8 @@ for (let attempt = 0; ; attempt++) {
+ }
+ let version;
+ try { version = JSON.parse(await readFile(path.join(folder, 'site/version.json'), 'utf8')); }
+-catch { if (process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('This build has no version identity. Rebuild Beta Sprint 3.'); }
+-if (process.env.CAMPUSLINK_EXPECTED_VERSION && version?.version !== process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('The selected build is not the expected Sprint 3 version.');
++catch { if (process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('This build has no version identity. Rebuild the selected Sprint version.'); }
++if (process.env.CAMPUSLINK_EXPECTED_VERSION && version?.version !== process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('The selected build does not match the expected version: ' + process.env.CAMPUSLINK_EXPECTED_VERSION);
+ const database = process.env.CAMPUSLINK_DATABASE_URL || `sqlite:///${path.join(backend, 'data/campuslink.db').replaceAll('\\', '/')}`;
+ if (!database.startsWith('sqlite:')) throw new Error('Local delivery uses SQLite; use start:release for PostgreSQL.');
+ await ensureLocalSettings();
+diff --git a/src/components/common/ReportAction.vue b/src/components/common/ReportAction.vue
+new file mode 100644
+index 0000000..4d4f1ed
+--- /dev/null
++++ b/src/components/common/ReportAction.vue
+@@ -0,0 +1,113 @@
++<template>
++  <div v-if="!isOwner" class="report-entry">
++    <button type="button" class="report-open" @click="openReport">举报此内容</button>
++    <AppDialog :open="open" title="举报内容" @close="close">
++      <section v-if="receipt" class="report-receipt" role="status">
++        <h3>{{ receipt.created ? '举报已提交' : '已提交过该内容' }}</h3>
++        <p>记录编号 #{{ receipt.report.id }} · 待处理</p>
++        <p class="report-target">{{ receipt.report.target_title }}</p>
++        <p>记录已保存，可在“我的举报”查看。举报不会自动下架内容。</p>
++        <RouterLink class="report-primary" :to="{ path: '/my-reports', query: { from: route.fullPath } }">查看我的举报</RouterLink>
++        <button type="button" class="report-secondary" @click="close">完成</button>
++      </section>
++      <form v-else class="report-form" novalidate @submit.prevent="send">
++        <p class="report-target">举报对象：{{ title }}</p>
++        <p class="report-hint">请选择原因并如实说明，请勿填写密码等敏感信息。</p>
++        <p v-if="loadingReasons" role="status">正在加载举报原因…</p>
++        <div v-if="reasonsError" class="report-error" role="alert">
++          <p>{{ reasonsError }}</p><button type="button" class="report-secondary" @click="loadReasons">重新加载原因</button>
++        </div>
++        <fieldset v-if="reasons.length && !reasonsError" :disabled="sending">
++          <legend>举报原因（必选）</legend>
++          <div class="report-reasons">
++            <label v-for="item in reasons" :key="item.value" :class="{ selected: reason === item.value }">
++              <input v-model="reason" type="radio" :name="`report-${kind}-${targetId}`" :value="item.value" />
++              <span>{{ item.label }}</span>
++            </label>
++          </div>
++        </fieldset>
++        <label class="report-description">补充说明{{ reason === 'OTHER' ? '（至少 5 个字）' : '（选填）' }}
++          <textarea v-model="description" aria-label="举报说明" rows="4" maxlength="1000" :disabled="sending" placeholder="描述具体问题，最多 1000 字" />
++        </label>
++        <p class="report-count">{{ description.length }} / 1000</p>
++        <p v-if="error" class="report-error" role="alert">{{ error }}</p>
++        <footer class="report-actions">
++          <button type="button" class="report-secondary" :disabled="sending" @click="close">取消</button>
++          <button type="submit" class="report-primary" :disabled="sending || loadingReasons || Boolean(reasonsError) || !reasons.length">{{ sending ? '正在提交…' : '提交举报' }}</button>
++        </footer>
++      </form>
++    </AppDialog>
++  </div>
++</template>
++
++<script setup lang="ts">
++import { computed, onUnmounted, ref } from 'vue';
++import { useRoute, useRouter } from 'vue-router';
++import { getReportReasons, submitReport, type ContentReport, type ReportReason, type ReportTarget } from '../../api/report';
++import { errorMessage } from '../../api/request';
++import { useUserStore } from '../../stores/user';
++import AppDialog from './AppDialog.vue';
++
++const props = defineProps<{ kind: ReportTarget; targetId: number; title: string; ownerId?: number }>();
++const route = useRoute(), router = useRouter(), session = useUserStore();
++const isOwner = computed(() => Boolean(session.user && props.ownerId && session.user.id === props.ownerId));
++const open = ref(false), reason = ref(''), description = ref(''), error = ref('');
++const loadingReasons = ref(false), reasonsError = ref(''), reasons = ref<ReportReason[]>([]), sending = ref(false);
++const receipt = ref<{ created: boolean; report: ContentReport } | null>(null);
++let requestVersion = 0, reasonsController: AbortController | undefined, submitController: AbortController | undefined;
++function loginIfNeeded() {
++  if (session.isLoggedIn) return false;
++  void router.push({ path: '/login', query: { redirect: route.fullPath } }); return true;
++}
++function openReport() {
++  if (loginIfNeeded()) return;
++  open.value = true; error.value = ''; reason.value = ''; description.value = ''; receipt.value = null;
++  if (!reasons.value.length || reasonsError.value) void loadReasons();
++}
++function close() { if (!sending.value) open.value = false; }
++async function loadReasons() {
++  reasonsController?.abort(); const controller = new AbortController(); reasonsController = controller;
++  loadingReasons.value = true; reasonsError.value = '';
++  try { const data = await getReportReasons(controller.signal); if (!controller.signal.aborted) reasons.value = data; }
++  catch (e) { if (!controller.signal.aborted) reasonsError.value = errorMessage(e); }
++  finally { if (!controller.signal.aborted) loadingReasons.value = false; }
++}
++async function send() {
++  if (sending.value || loginIfNeeded()) return;
++  error.value = '';
++  if (!reasons.value.some(item => item.value === reason.value)) { error.value = '请选择举报原因'; return; }
++  const detail = description.value.trim();
++  if (reason.value === 'OTHER' && [...detail].length < 5) { error.value = '选择其他问题时，请填写至少 5 个字的说明'; return; }
++  const current = ++requestVersion;
++  submitController = new AbortController(); sending.value = true;
++  try {
++    const saved = await submitReport({ target_type: props.kind, target_id: props.targetId, reason: reason.value, description: detail }, submitController.signal);
++    if (current === requestVersion) receipt.value = saved;
++  } catch (e) { if (current === requestVersion) error.value = errorMessage(e); }
++  finally { if (current === requestVersion) sending.value = false; }
++}
++onUnmounted(() => { requestVersion++; reasonsController?.abort(); submitController?.abort(); });
++</script>
++
++<style scoped>
++.report-entry { margin-top: var(--space-sm); }
++.report-open, .report-primary, .report-secondary { min-height: 44px; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); font: inherit; display: inline-flex; align-items: center; justify-content: center; }
++.report-open { color: var(--color-text-secondary); text-decoration: underline; }
++.report-primary { background: var(--color-primary-dark); color: var(--color-bg-card); }
++.report-secondary { background: var(--color-bg-subtle); color: var(--color-text-main); }
++.report-target { overflow-wrap: anywhere; font-weight: 600; }
++.report-hint, .report-count { color: var(--color-text-secondary); font-size: var(--font-size-sm); }
++fieldset { min-width: 0; border: 0; padding: 0; margin: var(--space-base) 0; }
++.report-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-sm); }
++.report-reasons label { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: var(--space-sm); border: 1px solid var(--color-border-regular); border-radius: var(--radius-md); overflow-wrap: anywhere; cursor: pointer; }
++.report-reasons label.selected { border-color: var(--color-primary-dark); background: var(--color-primary-light); }
++.report-reasons input { flex-shrink: 0; accent-color: var(--color-primary-dark); }
++.report-description { display: flex; flex-direction: column; gap: var(--space-sm); }
++textarea { width: 100%; min-width: 0; padding: var(--space-sm); resize: vertical; border: 1px solid var(--color-border-regular); border-radius: var(--radius-md); background: var(--color-bg-card); color: var(--color-text-main); font: inherit; }
++.report-count { text-align: right; }
++.report-error { color: var(--color-price-sub); overflow-wrap: anywhere; }
++.report-actions { display: flex; gap: var(--space-sm); position: sticky; bottom: calc(-1 * var(--space-lg)); padding: var(--space-md) 0; background: var(--color-bg-card); }
++.report-actions button { flex: 1; }
++.report-receipt { display: flex; flex-direction: column; gap: var(--space-md); }
++button:disabled { opacity: .6; cursor: wait; }
++</style>
+diff --git a/src/composables/detailNavigation.ts b/src/composables/detailNavigation.ts
+index f061195..075121b 100644
+--- a/src/composables/detailNavigation.ts
++++ b/src/composables/detailNavigation.ts
+@@ -9,7 +9,7 @@ function localUrl(value: unknown): URL | null {
+ 
+ export function listReturn(value: unknown): string | null {
+   const url = localUrl(value);
+-  if (!url || !['/', '/idle', '/forum', '/my-posts', '/my-products', '/favorites', '/profile'].includes(url.pathname)) return null;
++  if (!url || !['/', '/idle', '/forum', '/my-posts', '/my-products', '/my-reports', '/favorites', '/profile'].includes(url.pathname)) return null;
+   const query = new URLSearchParams();
+   const allowed = new Set(['keyword', 'category', 'tag_id', 'campus', 'post_type', 'page']);
+   for (const [key, value] of url.searchParams) {
+diff --git a/src/views/MyReports.vue b/src/views/MyReports.vue
+new file mode 100644
+index 0000000..d00127c
+--- /dev/null
++++ b/src/views/MyReports.vue
+@@ -0,0 +1,72 @@
++<template>
++  <div class="my-reports-page">
++    <header class="reports-header"><RouterLink :to="back">{{ back.startsWith('/product/') || /^\/forum\/\d/.test(back) ? '返回详情' : '返回我的' }}</RouterLink><h1>我的举报</h1></header>
++    <p class="reports-note">仅展示你提交的记录。“待处理”表示已保存，尚未完成审核。</p>
++    <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
++    <template v-else>
++      <p v-if="!items.length" class="reports-empty">还没有举报记录。发现问题时，可在物品或攻略详情中提交举报。</p>
++      <article v-for="item in items" :key="item.id" class="report-card" :data-report-id="item.id">
++        <div class="report-card-heading"><strong>#{{ item.id }} · {{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="report-status">待处理</span></div>
++        <h2>{{ item.target_title }}</h2>
++        <p>原因：{{ reasonLabels[item.reason] || item.reason }}</p>
++        <p v-if="item.description" class="report-saved-description">{{ item.description }}</p>
++        <time>{{ forumDate(item.created_at) }}</time>
++        <RouterLink v-if="item.target_exists" class="report-content-link" :to="{ path: `/${item.target_type === 'PRODUCT' ? 'product' : 'forum'}/${item.target_id}`, query: { from: route.path + (page > 1 ? `?page=${page}` : '') } }">查看原内容</RouterLink>
++        <p v-else class="reports-note">原内容已删除，举报记录仍保留。</p>
++      </article>
++      <nav v-if="total > 10" class="reports-pagination" aria-label="举报记录分页">
++        <button :disabled="page <= 1" @click="changePage(page - 1)">上一页</button><span>第 {{ page }} / {{ Math.max(1, Math.ceil(total / 10)) }} 页</span><button :disabled="page * 10 >= total" @click="changePage(page + 1)">下一页</button>
++      </nav>
++    </template>
++  </div>
++</template>
++
++<script setup lang="ts">
++import { computed, onUnmounted, ref, watch } from 'vue';
++import { useRoute, useRouter } from 'vue-router';
++import { getMyReports, reasonLabels, type ContentReport } from '../api/report';
++import { forumDate } from '../api/forum';
++import { errorMessage } from '../api/request';
++import RequestState from '../components/common/RequestState.vue';
++
++const route = useRoute(), router = useRouter();
++const items = ref<ContentReport[]>([]), total = ref(0), loading = ref(false), error = ref('');
++const page = computed(() => { const n = Number(route.query.page || 1); return Number.isSafeInteger(n) && n > 0 ? n : 1; });
++const back = computed(() => {
++  const from = route.query.from;
++  if (typeof from !== 'string' || from.length > 1600 || !from.startsWith('/') || from.startsWith('//') || from.includes('\\')) return '/profile';
++  const url = new URL(from, 'https://local.invalid');
++  if (url.origin !== 'https://local.invalid' || !/^\/(product|forum)\/[1-9]\d*$/.test(url.pathname)) return '/profile';
++  return url.pathname + url.search;
++});
++let controller: AbortController | undefined;
++async function load() {
++  controller?.abort(); const current = new AbortController(); controller = current;
++  loading.value = true; error.value = ''; items.value = [];
++  try {
++    const data = await getMyReports(page.value, current.signal);
++    if (current.signal.aborted) return;
++    if (!data.items.length && data.total > 0 && page.value > Math.ceil(data.total / 10)) { void changePage(Math.ceil(data.total / 10)); return; }
++    items.value = data.items; total.value = data.total;
++  } catch (e) { if (!current.signal.aborted) error.value = errorMessage(e); }
++  finally { if (!current.signal.aborted) loading.value = false; }
++}
++function changePage(value: number) { return router.push({ path: '/my-reports', query: { ...(back.value !== '/profile' ? { from: back.value } : {}), ...(value > 1 ? { page: value } : {}) } }); }
++watch(() => route.fullPath, () => void load(), { immediate: true });
++onUnmounted(() => controller?.abort());
++</script>
++
++<style scoped>
++.my-reports-page { padding: var(--space-base); padding-bottom: 76px; min-height: 100%; }
++.reports-header { display: flex; align-items: center; gap: var(--space-base); flex-wrap: wrap; }
++.reports-header a, .report-content-link, .reports-pagination button { display: inline-flex; min-height: 44px; align-items: center; padding: var(--space-sm); color: var(--color-primary-dark); }
++h1 { font-size: var(--font-size-xl); } h2 { font-size: var(--font-size-lg); overflow-wrap: anywhere; }
++.reports-note, time, .reports-empty { color: var(--color-text-secondary); line-height: 1.8; }
++.reports-note { margin: var(--space-md) 0; } .reports-empty { margin: var(--space-xl) 0; }
++.report-card { margin-top: var(--space-md); padding: var(--space-base); background: var(--color-bg-card); border: 1px solid var(--color-border-regular); border-radius: var(--radius-lg); line-height: 1.8; overflow-wrap: anywhere; }
++.report-card-heading { display: flex; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
++.report-status { color: var(--color-primary-dark); background: var(--color-primary-light); border-radius: var(--radius-pill); padding: 0 var(--space-sm); }
++.report-saved-description { white-space: pre-wrap; } time { display: block; font-size: var(--font-size-sm); }
++.reports-pagination { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-base); }
++button:disabled { opacity: .5; }
++</style>
+diff --git a/src/views/PostDetail.vue b/src/views/PostDetail.vue
+index af93e8e..7e333e7 100644
+--- a/src/views/PostDetail.vue
++++ b/src/views/PostDetail.vue
+@@ -11,6 +11,7 @@
+         <div class="forum-body">{{ post.content }}</div>
+         <TagList :tags="post.tags" />
+         <LikeButton :key="post.id" kind="post" :id="post.id" />
++        <ReportAction :key="`report-${post.id}`" kind="GUIDE" :target-id="post.id" :title="post.title" :owner-id="post.author.id" />
+       </article>
+       <RelatedContent kind="post" :source-id="post.id" :tags="post.tags" />
+       <section class="forum-panel" aria-label="讨论区">
+@@ -46,6 +47,7 @@ import AppDialog from '../components/common/AppDialog.vue';
+ import LikeButton from '../components/common/LikeButton.vue';
+ import TagList from '../components/common/TagList.vue';
+ import RelatedContent from '../components/common/RelatedContent.vue';
++import ReportAction from '../components/common/ReportAction.vue';
+ import { detailContext, detailReturn } from '../composables/detailNavigation';
+ import '../styles/forum.css';
+ const route = useRoute(), router = useRouter(), session = useUserStore();
+@@ -53,6 +55,7 @@ const returnLabel = computed(() => {
+   const from = String(route.query.from || '');
+   if (from.startsWith('/product/')) return '返回物品详情';
+   if (from.startsWith('/my-posts')) return '返回我的帖子';
++  if (from.startsWith('/my-reports')) return '返回我的举报';
+   if (from === '/') return '返回首页';
+   return '返回论坛';
+ });

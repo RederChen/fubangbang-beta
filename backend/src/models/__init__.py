@@ -5,8 +5,10 @@ from src.models.transaction import TransactionRequest, TransactionStatus
 from src.models.user import User
 from src.models.forum import ForumPost, ForumComment
 from src.models.activity import ProductLike, PostLike, Notification
+from src.models.report import ContentReport
 
 __all__ = [
+    "ContentReport",
     "Tag",
     "Favorite",
     "Product",

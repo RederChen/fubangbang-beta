@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-09",
+  "evidence_type": "User-supplied manual acceptance",
+  "submitted_by": "Project owner in this conversation",
+  "test_record_coordinator": "Chen Junjie",
+  "exact_tester_identity": "Not independently established for each manual action",
+  "user_confirmation": "都测试完了，停止后记录也保存了",
+  "screenshots_preserved_without_edits": true,
+  "illustrated_core_checks_passed": 4,
+  "cross_account_isolation": "USER_REPORTED_PASS",
+  "restart_persistence": "User-confirmed; consistent before/after screenshots",
+  "administrator_review_implemented": false,
+  "human_usability_study": false,
+  "cases": [
+    {
+      "id": "TEAM-S4-01",
+      "check": "Product report form and first saved receipt",
+      "result": "PASS",
+      "basis": "Screenshots show the selected FRAUD reason, explanation, reachable submit button and saved report #1 / PENDING.",
+      "screenshots": [
+        "01-product-report-form.png",
+        "02-product-report-receipt.png"
+      ]
+    },
+    {
+      "id": "TEAM-S4-02",
+      "check": "Guide reporting and private history display",
+      "result": "PASS",
+      "basis": "Screenshots show guide receipt #2 and the history containing both the guide and product records with reasons and explanations.",
+      "screenshots": [
+        "03-guide-report-receipt.png",
+        "04-report-history-before-restart.png"
+      ]
+    },
+    {
+      "id": "TEAM-S4-03",
+      "check": "Duplicate report returns the original receipt",
+      "result": "PASS",
+      "basis": "The duplicate submission message returns original guide receipt #2; the supplied history contains two records.",
+      "screenshots": [
+        "05-duplicate-original-receipt.png",
+        "06-report-history-after-restart.png"
+      ]
+    },
+    {
+      "id": "TEAM-S4-04",
+      "check": "Records survive stopping and restarting the service",
+      "result": "PASS",
+      "basis": "The submitter explicitly confirms stop/restart persistence; supplied before/after histories retain #1 and #2, reasons, explanations and timestamps. Screenshots do not independently show the restart operation.",
+      "screenshots": [
+        "04-report-history-before-restart.png",
+        "06-report-history-after-restart.png"
+      ]
+    },
+    {
+      "id": "TEAM-S4-05",
+      "check": "Cross-account isolation",
+      "result": "USER_REPORTED_PASS",
+      "basis": "The submitter reports completing the previously supplied checklist, which included switching to the other account. No second-account screenshot is supplied; this record does not independently re-observe the account switch.",
+      "screenshots": []
+    }
+  ],
+  "images": [
+    {
+      "file": "01-product-report-form.png",
+      "original_filename": "codex-clipboard-8338c8c1-a54a-4930-a22a-d633881ec493.png",
+      "sha256": "988f9851432ae05d56e55b8e3e9823c0b3c79f5295efdee421664e71de086698"
+    },
+    {
+      "file": "02-product-report-receipt.png",
+      "original_filename": "codex-clipboard-9c4743aa-8503-41ba-9db7-a7e3459deaf7.png",
+      "sha256": "ee8407fd710c4c849a3bc9ed9c3a889cd9e2253153e7f8d2cbf0a563b55a743f"
+    },
+    {
+      "file": "03-guide-report-receipt.png",
+      "original_filename": "codex-clipboard-76ae66a3-27ea-4c7a-a2e2-58a32cf442c2.png",
+      "sha256": "246ca0587176b860327484a4ba34322d51c999e711588852dc090855677b1345"
+    },
+    {
+      "file": "04-report-history-before-restart.png",
+      "original_filename": "codex-clipboard-3750f2c0-4677-4fed-a3fb-fe4b1b21585f.png",
+      "sha256": "3b6724b6fde7e0c6ff512a860d568384445f21c737c952237828c7e47a98c2d3"
+    },
+    {
+      "file": "05-duplicate-original-receipt.png",
+      "original_filename": "codex-clipboard-9fa986de-5e19-4724-876b-c5a7d0a436ff.png",
+      "sha256": "68df460c74051b873259c66885f06229ad20778123151fc96834bc55f57b1c9b"
+    },
+    {
+      "file": "06-report-history-after-restart.png",
+      "original_filename": "codex-clipboard-1b169c88-bf5a-4c54-b9a4-d378bbc8154b.png",
+      "sha256": "0b889db9bd8d02d96cccf8f3c05f3d52ab9d75be72fe4f24048aeda3a8500be9"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "browser_errors": [],
+  "figures": [
+    {
+      "chart": "01_sprint4_task_burnup",
+      "width": 2144,
+      "height": 1364,
+      "text_overflow": 0,
+      "path": "M150 476 L750 216.0",
+      "progress": [
+        "4 / 4",
+        "100% complete"
+      ]
+    },
+    {
+      "chart": "02_beta_overall_task_burnup",
+      "width": 2144,
+      "height": 1364,
+      "text_overflow": 0,
+      "path": "M150 476 L250 443.5 L450 411 L550 378.5 L750 346",
+      "progress": [
+        "4 / 8",
+        "50% complete"
+      ]
+    }
+  ]
+}

@@ -28,3 +28,8 @@ Updated on 5 December 2026 for the `beta-sprint2` candidate. Issues #1–#3 rema
 Wanted publishing/discovery/contact/owner management, no-image layout correction and local technical validation are implemented. Detailed evidence is in the linked reports. New screenshots supersede the old default-brand preview for illustrating the current interface.
 
 Sprint 2 adds shared tags, functional campus filtering and the compact search panel. B02 and B03 are accepted at the local technical level, giving 2/8 fully accepted Beta packages under the existing counting rule. B01, B06, B07 and B08 remain partial; B04 and B05 remain pending. This package balance does not establish public release or completed human user research.
+
+
+## Sprint 4 checkpoint — December 9, 2026
+
+B02 wanted information, B03 shared tags, B04 related resources and B05 basic reporting are accepted locally: 4/8 original Beta packages (50% by package count). The current source is beta-sprint4. B01/B06/B07/B08 remain partial; human trials, full SRS closure, integration and public/PostgreSQL release acceptance remain separate work. B05 does not imply a full moderation console. See [Sprint 4 report](sprint4/TEST_REPORT_EN.md) and [reporting contract](../BETA_SPRINT4_REPORTING.md).
