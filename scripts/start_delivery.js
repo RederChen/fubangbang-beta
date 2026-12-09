@@ -28,8 +28,8 @@ for (let attempt = 0; ; attempt++) {
 }
 let version;
 try { version = JSON.parse(await readFile(path.join(folder, 'site/version.json'), 'utf8')); }
-catch { if (process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('This build has no version identity. Rebuild Beta Sprint 3.'); }
-if (process.env.CAMPUSLINK_EXPECTED_VERSION && version?.version !== process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('The selected build is not the expected Sprint 3 version.');
+catch { if (process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('This build has no version identity. Rebuild the selected Sprint version.'); }
+if (process.env.CAMPUSLINK_EXPECTED_VERSION && version?.version !== process.env.CAMPUSLINK_EXPECTED_VERSION) throw new Error('The selected build does not match the expected version: ' + process.env.CAMPUSLINK_EXPECTED_VERSION);
 const database = process.env.CAMPUSLINK_DATABASE_URL || `sqlite:///${path.join(backend, 'data/campuslink.db').replaceAll('\\', '/')}`;
 if (!database.startsWith('sqlite:')) throw new Error('Local delivery uses SQLite; use start:release for PostgreSQL.');
 await ensureLocalSettings();

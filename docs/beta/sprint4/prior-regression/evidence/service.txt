@@ -1,0 +1,281 @@
+INFO:     Started server process [3036]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63783 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63794 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63795 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63794 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63795 - "POST /api/auth/register HTTP/1.1" 201 Created
+INFO:     127.0.0.1:63794 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63795 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "GET /login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53186 - "GET /assets/index-DxL-wLsv.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49326 - "GET /assets/index-DFl8v9X6.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /assets/logo_fubangbang_clean-BNBqK5WB.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /assets/Login-Cq5Fhhpl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /assets/Login-Spg_BtfZ.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /assets/images/fzu_campus_bg.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /assets/images/logo_fubangbang_clean.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /favicon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /assets/ProductCard-BdA6zd9p.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /assets/IdleMarket-BZQbxaIW.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /assets/TagList-Bc5zuyRX.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57767 - "GET /assets/TagList-BZ9muu1A.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59067 - "GET /assets/product-CJaKJZJs.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /assets/ProductCard-DPGY5AMa.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /assets/TagFilter-CgKUiSrJ.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /assets/IdleMarket-nA_uC-ll.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /assets/RequestState-DY8mvpjn.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59067 - "GET /assets/RequestState-Che7HCCV.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57767 - "GET /assets/TagFilter-Dpf2Jrk7.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /assets/tags-6maJPvAL.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /assets/campus-B6lxkw2L.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /publish?post_type=WANTED HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /assets/Publish-DsWP5NFz.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57767 - "GET /assets/TagPicker-DtkJOXEg.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /assets/Publish-BWpNBs0f.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59067 - "GET /assets/detailNavigation-CzQbomqY.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /assets/TagPicker-C3XToRnC.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56685 - "GET /assets/ReportAction-RIotqrWa.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49693 - "GET /assets/AppDialog-QtG2ql0O.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /assets/ProductDetail-BmiwlDs0.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57767 - "GET /assets/AppDialog-CFHf4bq_.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /assets/report-Bi6_HmYl.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59067 - "GET /assets/trade-D2YRS3BQ.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /assets/ReportAction-CqSWd_Zi.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /assets/ProductDetail-DdKnFQqm.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/1/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /assets/avatars/avatar_cat.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56685 - "GET /api/products/1/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56950 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/1/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /product/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/products/1/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/products/1/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/1/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /product/1/edit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "PUT /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56950 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "PUT /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56950 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /publish?campus=%E9%93%9C%E7%9B%98%E6%A0%A1%E5%8C%BA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "POST /api/uploads HTTP/1.1" 201 Created
+INFO:     127.0.0.1:51696 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56950 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/2/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /api/products/2/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/products/2/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /forum/new HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51696 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57134 - "GET /assets/PostEditor-C6ad5Y3f.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49669 - "GET /assets/forum-C8C559ny.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /assets/forum-DzOC068a.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /assets/PostEditor-BZsnz7C_.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /forum/new HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "POST /api/forum/posts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52270 - "GET /assets/PostDetail-BVoBy4CT.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56950 - "GET /api/forum/posts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /forum/1/edit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/forum/posts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "PUT /api/forum/posts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56950 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59118 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:56950 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59118 - "POST /api/products HTTP/1.1" 201 Created
+INFO:     127.0.0.1:52270 - "GET /idle HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /assets/images/goods_math_book.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?campus=%E9%93%9C%E7%9B%98%E6%A0%A1%E5%8C%BA&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?campus=%E6%80%A1%E5%B1%B1%E6%A0%A1%E5%8C%BA&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?post_type=WANTED&campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?post_type=WANTED&category=%E6%95%99%E6%9D%90&campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?post_type=WANTED&category=%E6%95%99%E6%9D%90&campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&tag_id=1&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?post_type=WANTED&keyword=%E6%A0%A1%E5%8C%BA%E9%AA%8C%E6%94%B6&category=%E6%95%99%E6%9D%90&campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&tag_id=1&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /idle?campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&post_type=WANTED&category=%E6%95%99%E6%9D%90&tag_id=1&keyword=%E6%A0%A1%E5%8C%BA%E9%AA%8C%E6%94%B6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?post_type=WANTED&keyword=%E6%A0%A1%E5%8C%BA%E9%AA%8C%E6%94%B6&category=%E6%95%99%E6%9D%90&campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&tag_id=1&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products/3/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products/3/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products/3/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?post_type=WANTED&keyword=%E6%A0%A1%E5%8C%BA%E9%AA%8C%E6%94%B6&category=%E6%95%99%E6%9D%90&campus=%E6%97%97%E5%B1%B1%E6%A0%A1%E5%8C%BA&tag_id=1&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?post_type=WANTED&keyword=%E6%A0%A1%E5%8C%BA%E9%AA%8C%E6%94%B6&category=%E6%95%99%E6%9D%90&campus=%E6%80%A1%E5%B1%B1%E6%A0%A1%E5%8C%BA&tag_id=1&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?post_type=WANTED&keyword=%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E8%B5%84%E6%BA%90&category=%E6%95%99%E6%9D%90&campus=%E6%80%A1%E5%B1%B1%E6%A0%A1%E5%8C%BA&tag_id=1&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /forum HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57221 - "GET /assets/ForumPostCard-DiXWOCuK.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /assets/ForumList-C1Qc3TEu.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /assets/ForumPostCard-FH2QhN30.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /api/forum/posts?page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /api/forum/posts?tag_id=2&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /api/forum/posts?tag_id=1&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /assets/Home-B2H9EWtP.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57221 - "GET /assets/Home-C2QjN29G.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57221 - "GET /api/products?page_size=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /assets/images/icon_idle_bag.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /assets/images/logo_brand_transparent.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61056 - "GET /assets/images/icon_forum_chat.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50145 - "GET /api/forum/posts?page_size=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?keyword=%E9%AB%98%E6%95%B0&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/forum/posts?keyword=%E9%AB%98%E6%95%B0&page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products?page_size=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/forum/posts?page_size=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products?page_size=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/forum/posts?page_size=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "POST /api/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/forum/posts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /product/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/products/2/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /api/products/2/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53345 - "GET /api/products/2/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53345 - "GET /api/products/2/contact HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53345 - "POST /api/products/2/transactions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:53345 - "GET /assets/Transactions-B7i-6g61.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63557 - "GET /assets/Transactions-O0H8yH0c.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53345 - "GET /api/transactions HTTP/1.1" 200 OK
+INFO:     Started server process [31608]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63783 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57310 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57311 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57310 - "GET /api/forum/posts/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57311 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64475 - "GET /transactions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64475 - "GET /assets/index-DFl8v9X6.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56176 - "GET /assets/index-DxL-wLsv.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56176 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/transactions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/products/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/products/2/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56176 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64475 - "GET /api/products/2/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53797 - "GET /api/products/2/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57310 - "PATCH /api/products/3/status HTTP/1.1" 200 OK
+INFO:     Started server process [19192]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63783 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62350 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62351 - "GET /api/products/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62350 - "PATCH /api/products/3/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55583 - "GET /product/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55583 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /assets/product-CJaKJZJs.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:55583 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54441 - "GET /assets/RequestState-DY8mvpjn.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62297 - "GET /assets/TagList-BZ9muu1A.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49685 - "GET /assets/detailNavigation-CzQbomqY.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53064 - "GET /assets/RequestState-Che7HCCV.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51626 - "GET /assets/TagList-Bc5zuyRX.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51626 - "GET /api/products/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/products/3/favorite HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/products/3/like HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "GET /api/products/3/related-guides HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62350 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62297 - "GET /assets/ProductCard-DPGY5AMa.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51626 - "GET /assets/IdleMarket-BZQbxaIW.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53064 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /assets/ProductCard-BdA6zd9p.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54441 - "GET /assets/TagFilter-Dpf2Jrk7.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:55583 - "GET /assets/tags-6maJPvAL.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62297 - "GET /assets/TagFilter-CgKUiSrJ.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49685 - "GET /assets/campus-B6lxkw2L.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51626 - "GET /assets/IdleMarket-nA_uC-ll.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51626 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/products?page_size=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/forum/posts?page_size=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/products?page_size=6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/forum/posts?page_size=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/notifications/unread-count HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51626 - "GET /api/products?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49685 - "GET /api/uploads/5a197d756a364215a82c059517091fdc.webp HTTP/1.1" 200 OK

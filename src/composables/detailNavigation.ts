@@ -9,7 +9,7 @@ function localUrl(value: unknown): URL | null {
 
 export function listReturn(value: unknown): string | null {
   const url = localUrl(value);
-  if (!url || !['/', '/idle', '/forum', '/my-posts', '/my-products', '/favorites', '/profile'].includes(url.pathname)) return null;
+  if (!url || !['/', '/idle', '/forum', '/my-posts', '/my-products', '/my-reports', '/favorites', '/profile'].includes(url.pathname)) return null;
   const query = new URLSearchParams();
   const allowed = new Set(['keyword', 'category', 'tag_id', 'campus', 'post_type', 'page']);
   for (const [key, value] of url.searchParams) {

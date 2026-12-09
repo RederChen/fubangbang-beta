@@ -11,6 +11,7 @@
         <div class="forum-body">{{ post.content }}</div>
         <TagList :tags="post.tags" />
         <LikeButton :key="post.id" kind="post" :id="post.id" />
+        <ReportAction :key="`report-${post.id}`" kind="GUIDE" :target-id="post.id" :title="post.title" :owner-id="post.author.id" />
       </article>
       <RelatedContent kind="post" :source-id="post.id" :tags="post.tags" />
       <section class="forum-panel" aria-label="讨论区">
@@ -46,6 +47,7 @@ import AppDialog from '../components/common/AppDialog.vue';
 import LikeButton from '../components/common/LikeButton.vue';
 import TagList from '../components/common/TagList.vue';
 import RelatedContent from '../components/common/RelatedContent.vue';
+import ReportAction from '../components/common/ReportAction.vue';
 import { detailContext, detailReturn } from '../composables/detailNavigation';
 import '../styles/forum.css';
 const route = useRoute(), router = useRouter(), session = useUserStore();
@@ -53,6 +55,7 @@ const returnLabel = computed(() => {
   const from = String(route.query.from || '');
   if (from.startsWith('/product/')) return '返回物品详情';
   if (from.startsWith('/my-posts')) return '返回我的帖子';
+  if (from.startsWith('/my-reports')) return '返回我的举报';
   if (from === '/') return '返回首页';
   return '返回论坛';
 });

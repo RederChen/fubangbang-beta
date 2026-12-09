@@ -1,0 +1,21 @@
+{
+  "backend_passed": 256,
+  "postgresql_skipped": 3,
+  "report_backend_cases": 30,
+  "source_integrity_passed": 16,
+  "sprint4_browser_passed": 39,
+  "association_regression_passed": 33,
+  "prior_regression_passed": 23,
+  "navigation_passed": 12,
+  "layout_passed": 144,
+  "legacy_tables_preserved": 12,
+  "source_branch": "beta-sprint4",
+  "baseline_commit": "9c3a17878e7f13b04de2f821f59755d98a153a3b",
+  "sprint_technical_tasks_completed": 4,
+  "sprint_technical_tasks_total": 4,
+  "beta_packages_accepted": 4,
+  "beta_packages_total": 8,
+  "beta_package_percentage": 50,
+  "suite_counts_overlap": true,
+  "human_usability_study": false
+}

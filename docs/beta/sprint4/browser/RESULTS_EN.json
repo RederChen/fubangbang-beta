@@ -1,0 +1,816 @@
+{
+  "checked_at_utc": "2026-12-09T04:40:06.757Z",
+  "result": "PASS",
+  "passed": 39,
+  "failed": 0,
+  "records": [
+    {
+      "id": "S4-01-login-return",
+      "result": "PASS",
+      "steps": "As a signed-out visitor, select Report; log in with real inputs.",
+      "expected": "Return to the exact detail URL, including its list context.",
+      "actual": "Login returned to the original product and preserved the encoded market origin.",
+      "screenshot": "images/S4-01-login-return.png"
+    },
+    {
+      "id": "S4-02-required-reason",
+      "result": "PASS",
+      "steps": "Submit the form without a reason.",
+      "expected": "Show an inline error and create no report.",
+      "actual": "The form required a reason; the stored report count stayed zero.",
+      "screenshot": "images/S4-02-required-reason.png"
+    },
+    {
+      "id": "S4-03-other-description",
+      "result": "PASS",
+      "steps": "Choose Other and enter fewer than five characters.",
+      "expected": "Reject the explanation without persisting a record.",
+      "actual": "The inline minimum-length rule prevented submission.",
+      "screenshot": "images/S4-03-other-description.png"
+    },
+    {
+      "id": "S4-04-product-receipt",
+      "result": "PASS",
+      "steps": "Submit a product report with a real click.",
+      "expected": "Persist PENDING and show the saved receipt ID.",
+      "actual": "The server saved the reason/description and the dialog showed the matching receipt.",
+      "screenshot": "images/S4-04-product-receipt.png"
+    },
+    {
+      "id": "S4-05-duplicate",
+      "result": "PASS",
+      "steps": "Reopen and submit the same product with a different reason.",
+      "expected": "Return the original receipt, without another record or changed reason.",
+      "actual": "The duplicate reused the first ID and retained FRAUD.",
+      "screenshot": "images/S4-05-duplicate.png"
+    },
+    {
+      "id": "S4-06-wanted",
+      "result": "PASS",
+      "steps": "Report a wanted post through its detail entry.",
+      "expected": "Save a PRODUCT report for the wanted resource.",
+      "actual": "The wanted report was persisted with PENDING status.",
+      "screenshot": "images/S4-06-wanted.png"
+    },
+    {
+      "id": "S4-07-guide",
+      "result": "PASS",
+      "steps": "Report a guide through the shared form.",
+      "expected": "Save a GUIDE report and display its own receipt.",
+      "actual": "The guide used the shared form and produced a separate stored receipt.",
+      "screenshot": "images/S4-07-guide.png"
+    },
+    {
+      "id": "S4-08-private-history",
+      "result": "PASS",
+      "steps": "Follow View My Reports from the receipt.",
+      "expected": "Show the three own records and select the Profile tab.",
+      "actual": "History showed the saved snapshots, reasons and PENDING labels; Profile was active.",
+      "screenshot": "images/S4-08-private-history.png"
+    },
+    {
+      "id": "S4-09-history-roundtrip",
+      "result": "PASS",
+      "steps": "Follow a guide from report history and use its return link.",
+      "expected": "Return to My Reports with a meaningful return label.",
+      "actual": "The guide returned to the report list instead of the forum homepage.",
+      "screenshot": "images/S4-09-history-roundtrip.png"
+    },
+    {
+      "id": "S4-10-owner",
+      "result": "PASS",
+      "steps": "Open owned product and guide details.",
+      "expected": "Hide self-report actions; owner editing remains available.",
+      "actual": "Neither owned detail offered a self-report action.",
+      "screenshot": "images/S4-10-owner.png"
+    },
+    {
+      "id": "S4-11-other-account",
+      "result": "PASS",
+      "steps": "Switch to a different account and open My Reports.",
+      "expected": "Do not reveal the first reporter’s records.",
+      "actual": "The other account had an empty history.",
+      "screenshot": "images/S4-11-other-account.png"
+    },
+    {
+      "id": "S4-12-safe-return",
+      "result": "PASS",
+      "steps": "Supply an external-looking history return parameter.",
+      "expected": "Keep the return destination inside the application.",
+      "actual": "The history back link safely used Profile.",
+      "screenshot": "images/S4-12-safe-return.png"
+    },
+    {
+      "id": "S4-13-submit-failure",
+      "result": "PASS",
+      "steps": "Fail the report request before persistence.",
+      "expected": "Keep the form and reason, show an error, and never claim success.",
+      "actual": "The form retained SPAM, showed an error and created no record.",
+      "screenshot": "images/S4-13-submit-failure.png"
+    },
+    {
+      "id": "S4-14-submit-retry",
+      "result": "PASS",
+      "steps": "Retry the failed form with a physical click.",
+      "expected": "Persist one report and show its real receipt.",
+      "actual": "Retry saved one new PENDING record.",
+      "screenshot": "images/S4-14-submit-retry.png"
+    },
+    {
+      "id": "S4-15-lost-response",
+      "result": "PASS",
+      "steps": "Persist a request, lose its success response, then retry.",
+      "expected": "Recover the original receipt without a duplicate.",
+      "actual": "The first write survived; retry returned the same stored record and count stayed five.",
+      "screenshot": "images/S4-15-lost-response.png"
+    },
+    {
+      "id": "S4-16-submitting-lock",
+      "result": "PASS",
+      "steps": "Hold a request in flight; try Escape and inspect controls.",
+      "expected": "Keep the sending form stable and prevent duplicate writes or accidental dismissal.",
+      "actual": "Submit/fields were disabled and Escape did not dismiss the pending request.",
+      "screenshot": "images/S4-16-submitting-lock.png"
+    },
+    {
+      "id": "S4-17-reason-retry",
+      "result": "PASS",
+      "steps": "Fail the public reason catalog once and use Reload Reasons.",
+      "expected": "Recover real choices and avoid submitting an unknown reason.",
+      "actual": "The error recovered to the six server-provided choices.",
+      "screenshot": "images/S4-17-reason-retry.png"
+    },
+    {
+      "id": "S4-18-history-retry",
+      "result": "PASS",
+      "steps": "Fail own-history loading once, then retry.",
+      "expected": "Show a retryable state and recover the saved records.",
+      "actual": "History recovered without changing stored reports.",
+      "screenshot": "images/S4-18-history-retry.png"
+    },
+    {
+      "id": "S4-19-deleted-target",
+      "result": "PASS",
+      "steps": "Edit then delete an already reported target; refresh history.",
+      "expected": "Keep the original snapshot and remove the live-content link.",
+      "actual": "The original title remained and the deleted target had no link.",
+      "screenshot": "images/S4-19-deleted-target.png"
+    },
+    {
+      "id": "S4-20-pagination-return",
+      "result": "PASS",
+      "steps": "Open page two of history; follow an item and return.",
+      "expected": "Preserve the requested history page and records.",
+      "actual": "The exact page-two records were restored.",
+      "screenshot": "images/S4-20-pagination-return.png"
+    },
+    {
+      "id": "S4-21-out-of-range",
+      "result": "PASS",
+      "steps": "Open a history page beyond the stored range.",
+      "expected": "Recover to the last valid page rather than a misleading empty history.",
+      "actual": "The route corrected to the final populated page.",
+      "screenshot": "images/S4-21-out-of-range.png"
+    },
+    {
+      "id": "S4-22-restart",
+      "result": "PASS",
+      "steps": "Stop and restart the isolated backend, then reload history.",
+      "expected": "Preserve reports, login and deleted-target snapshots.",
+      "actual": "All report records and the authenticated history survived a real service restart.",
+      "screenshot": "images/S4-22-restart.png"
+    },
+    {
+      "id": "S4-23-form-mobile-320",
+      "result": "PASS",
+      "steps": "Open the shared form, fill the maximum-length explanation and physically submit at this viewport.",
+      "expected": "Fit all content and allow a real mouse/touch submit with no horizontal overflow.",
+      "actual": {
+        "profile": {
+          "name": "mobile-320",
+          "width": 320,
+          "height": 568
+        },
+        "metrics": {
+          "fits": true,
+          "horizontalOverflow": false,
+          "targets": [
+            {
+              "height": 76,
+              "width": 116
+            },
+            {
+              "height": 76,
+              "width": 116
+            },
+            {
+              "height": 76,
+              "width": 116
+            },
+            {
+              "height": 76,
+              "width": 116
+            },
+            {
+              "height": 76,
+              "width": 116
+            },
+            {
+              "height": 76,
+              "width": 116
+            }
+          ]
+        },
+        "saved": true
+      },
+      "screenshot": "images/S4-23-form-mobile-320.png"
+    },
+    {
+      "id": "S4-24-history-mobile-320",
+      "result": "PASS",
+      "steps": "Open saved long-text history at this viewport.",
+      "expected": "Wrap record text and retain reachable actions.",
+      "actual": {
+        "profile": {
+          "name": "mobile-320",
+          "width": 320,
+          "height": 568
+        },
+        "contained": true
+      },
+      "screenshot": "images/S4-24-history-mobile-320.png"
+    },
+    {
+      "id": "S4-23-form-mobile-390",
+      "result": "PASS",
+      "steps": "Open the shared form, fill the maximum-length explanation and physically submit at this viewport.",
+      "expected": "Fit all content and allow a real mouse/touch submit with no horizontal overflow.",
+      "actual": {
+        "profile": {
+          "name": "mobile-390",
+          "width": 390,
+          "height": 844
+        },
+        "metrics": {
+          "fits": true,
+          "horizontalOverflow": false,
+          "targets": [
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            }
+          ]
+        },
+        "saved": true
+      },
+      "screenshot": "images/S4-23-form-mobile-390.png"
+    },
+    {
+      "id": "S4-24-history-mobile-390",
+      "result": "PASS",
+      "steps": "Open saved long-text history at this viewport.",
+      "expected": "Wrap record text and retain reachable actions.",
+      "actual": {
+        "profile": {
+          "name": "mobile-390",
+          "width": 390,
+          "height": 844
+        },
+        "contained": true
+      },
+      "screenshot": "images/S4-24-history-mobile-390.png"
+    },
+    {
+      "id": "S4-23-form-mobile-440",
+      "result": "PASS",
+      "steps": "Open the shared form, fill the maximum-length explanation and physically submit at this viewport.",
+      "expected": "Fit all content and allow a real mouse/touch submit with no horizontal overflow.",
+      "actual": {
+        "profile": {
+          "name": "mobile-440",
+          "width": 440,
+          "height": 956
+        },
+        "metrics": {
+          "fits": true,
+          "horizontalOverflow": false,
+          "targets": [
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            }
+          ]
+        },
+        "saved": true
+      },
+      "screenshot": "images/S4-23-form-mobile-440.png"
+    },
+    {
+      "id": "S4-24-history-mobile-440",
+      "result": "PASS",
+      "steps": "Open saved long-text history at this viewport.",
+      "expected": "Wrap record text and retain reachable actions.",
+      "actual": {
+        "profile": {
+          "name": "mobile-440",
+          "width": 440,
+          "height": 956
+        },
+        "contained": true
+      },
+      "screenshot": "images/S4-24-history-mobile-440.png"
+    },
+    {
+      "id": "S4-23-form-short-height",
+      "result": "PASS",
+      "steps": "Open the shared form, fill the maximum-length explanation and physically submit at this viewport.",
+      "expected": "Fit all content and allow a real mouse/touch submit with no horizontal overflow.",
+      "actual": {
+        "profile": {
+          "name": "short-height",
+          "width": 390,
+          "height": 420
+        },
+        "metrics": {
+          "fits": true,
+          "horizontalOverflow": false,
+          "targets": [
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            },
+            {
+              "height": 47,
+              "width": 151
+            }
+          ]
+        },
+        "saved": true
+      },
+      "screenshot": "images/S4-23-form-short-height.png"
+    },
+    {
+      "id": "S4-24-history-short-height",
+      "result": "PASS",
+      "steps": "Open saved long-text history at this viewport.",
+      "expected": "Wrap record text and retain reachable actions.",
+      "actual": {
+        "profile": {
+          "name": "short-height",
+          "width": 390,
+          "height": 420
+        },
+        "contained": true
+      },
+      "screenshot": "images/S4-24-history-short-height.png"
+    },
+    {
+      "id": "S4-23-form-desktop",
+      "result": "PASS",
+      "steps": "Open the shared form, fill the maximum-length explanation and physically submit at this viewport.",
+      "expected": "Fit all content and allow a real mouse/touch submit with no horizontal overflow.",
+      "actual": {
+        "profile": {
+          "name": "desktop",
+          "width": 1280,
+          "height": 900
+        },
+        "metrics": {
+          "fits": true,
+          "horizontalOverflow": false,
+          "targets": [
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            }
+          ]
+        },
+        "saved": true
+      },
+      "screenshot": "images/S4-23-form-desktop.png"
+    },
+    {
+      "id": "S4-24-history-desktop",
+      "result": "PASS",
+      "steps": "Open saved long-text history at this viewport.",
+      "expected": "Wrap record text and retain reachable actions.",
+      "actual": {
+        "profile": {
+          "name": "desktop",
+          "width": 1280,
+          "height": 900
+        },
+        "contained": true
+      },
+      "screenshot": "images/S4-24-history-desktop.png"
+    },
+    {
+      "id": "S4-23-form-landscape",
+      "result": "PASS",
+      "steps": "Open the shared form, fill the maximum-length explanation and physically submit at this viewport.",
+      "expected": "Fit all content and allow a real mouse/touch submit with no horizontal overflow.",
+      "actual": {
+        "profile": {
+          "name": "landscape",
+          "width": 844,
+          "height": 390
+        },
+        "metrics": {
+          "fits": true,
+          "horizontalOverflow": false,
+          "targets": [
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            },
+            {
+              "height": 47,
+              "width": 175
+            }
+          ]
+        },
+        "saved": true
+      },
+      "screenshot": "images/S4-23-form-landscape.png"
+    },
+    {
+      "id": "S4-24-history-landscape",
+      "result": "PASS",
+      "steps": "Open saved long-text history at this viewport.",
+      "expected": "Wrap record text and retain reachable actions.",
+      "actual": {
+        "profile": {
+          "name": "landscape",
+          "width": 844,
+          "height": 390
+        },
+        "contained": true
+      },
+      "screenshot": "images/S4-24-history-landscape.png"
+    },
+    {
+      "id": "S4-25-keyboard",
+      "result": "PASS",
+      "steps": "Use native radio keyboard selection; dismiss with Escape.",
+      "expected": "Select the next reason and restore focus to the entry.",
+      "actual": "Keyboard selection and focus restoration passed.",
+      "screenshot": "images/S4-25-keyboard.png"
+    },
+    {
+      "id": "S4-26-profile-entry",
+      "result": "PASS",
+      "steps": "Open My Reports from Profile through a physical click.",
+      "expected": "Reach own history and keep the Profile tab selected.",
+      "actual": "The profile menu opened the saved report history.",
+      "screenshot": "images/S4-26-profile-entry.png"
+    },
+    {
+      "id": "S4-27-expired-session",
+      "result": "PASS",
+      "steps": "Expire authentication during a report request and retry.",
+      "expected": "Never claim success; route the retry through login.",
+      "actual": "The expired request showed an error and the retry required login.",
+      "screenshot": "images/S4-27-expired-session.png"
+    },
+    {
+      "id": "S4-28-literal-text",
+      "result": "PASS",
+      "steps": "Save an HTML-looking explanation and open its history card.",
+      "expected": "Display the literal text without creating executable markup.",
+      "actual": "The explanation remained plain text; no injected image or script executed.",
+      "screenshot": "images/S4-28-literal-text.png"
+    },
+    {
+      "id": "S4-29-stale-target",
+      "result": "PASS",
+      "steps": "Delete the resource while its report form is open, then submit.",
+      "expected": "Reject the stale target and avoid a false receipt or orphan report.",
+      "actual": "The form showed the deleted-target error and the report count was unchanged.",
+      "screenshot": "images/S4-29-stale-target.png"
+    }
+  ],
+  "profile_checks": [
+    {
+      "profile": {
+        "name": "mobile-320",
+        "width": 320,
+        "height": 568
+      },
+      "form": {
+        "fits": true,
+        "horizontalOverflow": false,
+        "targets": [
+          {
+            "height": 76,
+            "width": 116
+          },
+          {
+            "height": 76,
+            "width": 116
+          },
+          {
+            "height": 76,
+            "width": 116
+          },
+          {
+            "height": 76,
+            "width": 116
+          },
+          {
+            "height": 76,
+            "width": 116
+          },
+          {
+            "height": 76,
+            "width": 116
+          }
+        ]
+      },
+      "history_contained": true
+    },
+    {
+      "profile": {
+        "name": "mobile-390",
+        "width": 390,
+        "height": 844
+      },
+      "form": {
+        "fits": true,
+        "horizontalOverflow": false,
+        "targets": [
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          }
+        ]
+      },
+      "history_contained": true
+    },
+    {
+      "profile": {
+        "name": "mobile-440",
+        "width": 440,
+        "height": 956
+      },
+      "form": {
+        "fits": true,
+        "horizontalOverflow": false,
+        "targets": [
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          }
+        ]
+      },
+      "history_contained": true
+    },
+    {
+      "profile": {
+        "name": "short-height",
+        "width": 390,
+        "height": 420
+      },
+      "form": {
+        "fits": true,
+        "horizontalOverflow": false,
+        "targets": [
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          },
+          {
+            "height": 47,
+            "width": 151
+          }
+        ]
+      },
+      "history_contained": true
+    },
+    {
+      "profile": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 900
+      },
+      "form": {
+        "fits": true,
+        "horizontalOverflow": false,
+        "targets": [
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          }
+        ]
+      },
+      "history_contained": true
+    },
+    {
+      "profile": {
+        "name": "landscape",
+        "width": 844,
+        "height": 390
+      },
+      "form": {
+        "fits": true,
+        "horizontalOverflow": false,
+        "targets": [
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          },
+          {
+            "height": 47,
+            "width": 175
+          }
+        ]
+      },
+      "history_contained": true
+    }
+  ],
+  "runtime_errors": [],
+  "actual_service_restarts": 1
+}
