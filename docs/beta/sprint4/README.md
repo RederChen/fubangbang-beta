@@ -11,3 +11,5 @@ Current technical scope: 4/4 tasks. Original Beta scope: B02–B05 accepted loca
 - [Team manual acceptance and six original screenshots](team-manual/README.md)
 
 - [Sprint 4 paired burn-up charts and counting boundaries](../sprint4-charts/TASK_REGISTER_EN.md)
+
+- [Original Sprint 4 Scrum discussion photos](../sprint4-scrum/ORIGINAL_PHOTOS_EN.json)

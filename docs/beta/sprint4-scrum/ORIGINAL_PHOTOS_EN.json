@@ -1,0 +1,18 @@
+{
+  "submitted_for": "Beta Sprint 4",
+  "received_date": "2026-12-09",
+  "unedited_originals": true,
+  "capture_time_not_independently_verified": true,
+  "photos": [
+    {
+      "file": "01-discussion.jpg",
+      "original_filename": "eb0117424a79ae22bbe71be6327d23f7.jpg",
+      "sha256": "f166956086c2d4ed8c98382d7ecccfd8e2b7ef9bb1e645f099b7ddefd0b158af"
+    },
+    {
+      "file": "02-discussion.jpg",
+      "original_filename": "8f93286ed95527c3aa9dad1c5a43eeed.jpg",
+      "sha256": "f75cbdce7a09720f2b7b24868a928bf9449d345d8a8f57a8e0e4880700f7bfc5"
+    }
+  ]
+}
