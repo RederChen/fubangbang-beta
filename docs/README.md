@@ -7,6 +7,7 @@
 | 1 | Wanted information, no-image details and navigation corrections | [Report](https://github.com/RederChen/fubangbang-beta/blob/main/docs/beta/sprint1-proof/TEST_REPORT_EN.md) · [Issue code and patches](https://github.com/RederChen/fubangbang-beta/blob/main/docs/beta/sprint1-proof/CODE_CHANGES_EN.md) |
 | 2 | Shared tags, campus filtering, compact search and responsive posting | [Report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint2/docs/beta/sprint2/TEST_REPORT_EN.md) · [Layout correction](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint2/docs/beta/sprint2-layout-fix/CODE_CHANGES_EN.md) · [Team screenshots](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint2/docs/beta/sprint2-team-screenshots) |
 | 3 | Related resources, usable categories and explicit campus scope | [Report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3/TEST_REPORT_EN.md) · [Code changes](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3/CODE_CHANGES_EN.md) · [Fresh delivery](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/beta/sprint3-delivery/FINAL_DELIVERY_CHECK_EN.json) |
+| 4 | Authenticated reporting, private history, duplicate safety and additive upgrade | [Report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint4/docs/beta/sprint4/TEST_REPORT_EN.md) · [Contract](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint4/docs/BETA_SPRINT4_REPORTING.md) |
 
 ## Supporting records
 
@@ -17,4 +18,4 @@
 - [Deployment and demonstration guide](PUBLIC_DEMO.md)
 - [Earlier design and startup references](archive/alpha/README.md)
 
-The sprint links select their own source branches. Earlier acceptance records retain their original scope and dates. The current candidate is `beta-sprint3`; neither technical acceptance nor a member upload alone establishes a merged or publicly deployed release.
+The sprint links select their own source branches. Earlier acceptance records retain their original scope and dates. The current candidate is `beta-sprint4`; neither technical acceptance nor a member upload alone establishes a merged or publicly deployed release.

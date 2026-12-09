@@ -20,3 +20,8 @@ Canonical test evidence lives under `docs/beta/`. Repeated unpacked upload folde
 The Sprint 3 branch also includes [UPLOAD_PROVENANCE_EN.json](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint3/docs/contributions/UPLOAD_PROVENANCE_EN.json), mapping each removed duplicate/wrapper path to its original Git object, immutable URL and an identical canonical file where one exists.
 
 For future submissions, add new work directly beneath `docs/contributions/sprint-N/member-name/`, or update the relevant canonical test/issue directory. Keep reports and screenshots together, avoid outer ZIP-name folders and whole-project copies, and commit with the contributing member's own account.
+
+
+## Sprint 4 checkpoint — December 9, 2026
+
+The main reporting implementation and automated acceptance are recorded in [a07b8d9](https://github.com/RederChen/fubangbang-beta/commit/a07b8d99d8d81b7e7933a0684a60612aa68178f2) and [PR #17](https://github.com/RederChen/fubangbang-beta/pull/17). Compact member packages are prepared for review: Chen Junjie test records (73 files), Chen Haoyang corrective-review materials (15 files). Their actual Sprint 4 member upload Commits are still pending. Use [the Sprint 4 submission directory](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint4/docs/contributions/sprint4).
