@@ -82,3 +82,13 @@ Suites overlap; their counts must not be added as independent total cases. Postg
 ## Manual confirmation still required
 
 Use MANUAL_CHECKLIST_ZH.md for a short student tryout. Technical automation does not establish student comfort or moderation effectiveness. No new Scrum photo, member upload Commit or measured personal work hours are invented.
+
+## Final extracted Windows delivery
+
+The complete ZIP was extracted to a new temporary directory. START_BETA_SPRINT4.bat installed backend dependencies on first use, selected a free port after a deliberate conflict, and served version beta-sprint4-20261209. All eight fresh browser checks passed: version/report entry, login return, wanted report, guide report, duplicate recovery, private history, editor scrolling and real publication. One complete launcher/backend restart retained both report records, the existing session, publication and tag-based associations. User data was not used.
+
+Tested source: [a07b8d9](https://github.com/RederChen/fubangbang-beta/commit/a07b8d99d8d81b7e7933a0684a60612aa68178f2). Archive SHA-256: `a97f387bd83f46d6eb6105e83e4c849b5127b0cee6b49affc4f334929f6d3c65`.
+
+- [Final delivery result](delivery/FINAL_DELIVERY_CHECK_EN.json)
+- [Fresh browser steps and screenshots](delivery/ui/RESULTS_EN.json)
+- [Windows startup log](delivery/STARTUP_LOG_EN.txt)

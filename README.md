@@ -13,7 +13,7 @@ A campus platform for second-hand sales, wanted items and shared guides.
 | Fresh Windows delivery verification | [Startup, version, port fallback and restart](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint4/docs/beta/sprint4/delivery/FINAL_DELIVERY_CHECK_EN.json) |
 | Member submissions and original Commits | [Contribution index](docs/contributions/README.md) |
 | All sprint evidence and earlier materials | [Documentation index](docs/README.md) |
-| Integration reviews | [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) · [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
+| Integration reviews | [Sprint 4 PR #17](https://github.com/RederChen/fubangbang-beta/pull/17) · [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) · [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
 
 ## Current candidate
 
