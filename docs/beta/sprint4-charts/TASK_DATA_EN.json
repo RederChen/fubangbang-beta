@@ -1,0 +1,148 @@
+{
+  "snapshot_date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "sprint_scope": [
+    {
+      "id": "S4-E01",
+      "task": "Persist authenticated product/wanted/guide reports with validation, duplicate protection and private ownership",
+      "mapping": "B05 / Issue #14",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/14"
+    },
+    {
+      "id": "S4-E02",
+      "task": "Provide a reachable shared report form, saved receipts, private history and contextual return paths",
+      "mapping": "B05 / Issue #15",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/issues/15"
+    },
+    {
+      "id": "S4-E03",
+      "task": "Preserve legacy data with backed-up additive upgrades and safe historical snapshots after target deletion",
+      "mapping": "B05 / B08 technical slice",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/9c15d4315af1fb0c0d0838046164952b331b70a7/docs/beta/sprint4/UPGRADE_CHECK_EN.json"
+    },
+    {
+      "id": "S4-E04",
+      "task": "Verify reporting and historical regressions, extracted Windows delivery and user-confirmed restart persistence",
+      "mapping": "Issue #16 / B07-B08 technical slices",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/9c15d4315af1fb0c0d0838046164952b331b70a7/docs/beta/sprint4/TEST_REPORT_EN.md"
+    }
+  ],
+  "beta_scope": [
+    {
+      "id": "B01",
+      "task": "Requirements table, Alpha baseline check and initial user trial",
+      "estimate_hours": 6,
+      "status": "Partial",
+      "remaining": "Baseline/SRS audit exists; a separately documented initial target-user trial remains unestablished."
+    },
+    {
+      "id": "B02",
+      "task": "Wanted-item publication, discovery and owner management",
+      "estimate_hours": 16,
+      "status": "Accepted",
+      "remaining": "Wanted-information lifecycle accepted in Sprint 1; retained by current regression."
+    },
+    {
+      "id": "B03",
+      "task": "Shared tag storage, APIs and selection controls",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Shared persisted tag catalog, selection/editing/clearing and separate tag-filtered lists are accepted. Cross-content discovery is B04."
+    },
+    {
+      "id": "B04",
+      "task": "Related-resource display and navigation from guides",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Bidirectional guide/resource discovery, ranking, live state changes, return paths and persistence passed local technical acceptance."
+    },
+    {
+      "id": "B05",
+      "task": "Product and guide report submission and persistence",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Original basic submission/persistence scope accepted in Sprint 4. Administrator review, decisions and feedback remain planned Sprint 5 work; they are not claimed complete."
+    },
+    {
+      "id": "B06",
+      "task": "Full SRS audit and corrections to existing flows, fields and feedback",
+      "estimate_hours": 12,
+      "status": "Partial",
+      "remaining": "Category-grid and campus-scope corrections are technically accepted; the full SRS audit/corrections package remains incomplete."
+    },
+    {
+      "id": "B07",
+      "task": "Target-user trials, focused tests and full regression",
+      "estimate_hours": 16,
+      "status": "Partial",
+      "remaining": "Automated regressions and focused team manual evidence exist; broader target-user survey and final integrated acceptance remain."
+    },
+    {
+      "id": "B08",
+      "task": "Migration/release verification, documentation and demonstration materials",
+      "estimate_hours": 10,
+      "status": "Partial",
+      "remaining": "Fresh Windows delivery, upgrades and restart checked; final integration/release, access verification and submission closure remain."
+    }
+  ],
+  "sprint_completed": 4,
+  "sprint_total": 4,
+  "beta_completed": 4,
+  "beta_total": 8,
+  "planned_effort_hours": 96,
+  "accepted_package_planned_effort_hours": 52,
+  "sprint_checkpoints": [
+    {
+      "date": "2026-12-09",
+      "label": "Sprint 4 opening",
+      "completed": 0,
+      "scope": 4
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Local acceptance",
+      "completed": 4,
+      "scope": 4
+    }
+  ],
+  "beta_checkpoints": [
+    {
+      "date": "2026-12-03",
+      "label": "Beta opening",
+      "completed": 0,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-04",
+      "label": "Sprint 1 balance",
+      "completed": 1,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-06",
+      "label": "Sprint 2 balance",
+      "completed": 2,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Sprint 3 balance",
+      "completed": 3,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Sprint 4 balance",
+      "completed": 4,
+      "scope": 8
+    }
+  ],
+  "counting_rule": "Local: four equal-weight technical task groups. Overall: fully accepted original B01-B08 packages. Package count is not measured effort or complete SRS coverage.",
+  "date_rule": "The local figure has two ordered same-day checkpoints, not measured elapsed time. Overall x positions preserve calendar-day spacing; connecting segments do not assert intermediate daily measurements.",
+  "closure_rule": "No administrator review or full moderation workflow is implemented. Final integration, user survey, Scrum photos, blog and release closure remain separate.",
+  "style": "Previously approved paired charts; Mono; F2 Hairline Line from templates/basics-gallery.html."
+}
