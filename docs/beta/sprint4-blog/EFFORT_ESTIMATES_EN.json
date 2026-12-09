@@ -1,0 +1,101 @@
+{
+  "estimated_effort_person_hours": 52,
+  "estimated_remaining_person_hours": 3,
+  "hours_are_estimates": true,
+  "members": [
+    {
+      "name": "Chen Jiayuan",
+      "student_id": "832402203",
+      "estimated_effort_hours": 14,
+      "remaining_hours": 1
+    },
+    {
+      "name": "Chen Haoyang",
+      "student_id": "832402202",
+      "estimated_effort_hours": 5,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Junjie",
+      "student_id": "832402204",
+      "estimated_effort_hours": 8,
+      "remaining_hours": 2
+    },
+    {
+      "name": "Zhu Chaoyang",
+      "student_id": "832402229",
+      "estimated_effort_hours": 3,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhou Qican",
+      "student_id": "832402228",
+      "estimated_effort_hours": 3,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhu Mingqian",
+      "student_id": "832402230",
+      "estimated_effort_hours": 3,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Ye Jiahui",
+      "student_id": "832402225",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhang Sufang",
+      "student_id": "832402226",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Zhijun",
+      "student_id": "832402207",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Wu Sifan",
+      "student_id": "832402222",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Mohan",
+      "student_id": "832402205",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Wei",
+      "student_id": "832402206",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zeng Wenhan",
+      "student_id": "832402201",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zheng Bowei",
+      "student_id": "832302218",
+      "estimated_effort_hours": 2,
+      "remaining_hours": 0
+    }
+  ],
+  "technical_scope": "4/4",
+  "beta_packages_complete": 4,
+  "beta_packages_partial": 4,
+  "administrator_review_complete": false,
+  "scrum_photos": 2,
+  "original_manual_screenshots": 6,
+  "burnup_charts": 2,
+  "asset_commit": "1ad3ecaa33142d4ec2784b59fe0155d16c3d4c47",
+  "chen_haoyang_commit": "43d650d83038b781b037a6229ac159b2cfd3403c",
+  "chen_junjie_sprint4_upload_pending": true
+}
