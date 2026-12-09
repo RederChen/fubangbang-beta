@@ -1,0 +1,61 @@
+vite v6.4.4 building for production...
+transforming...
+✓ 153 modules transformed.
+rendering chunks...
+computing gzip size...
+.cache/sprint4-site/index.html                                  0.87 kB │ gzip:  0.52 kB
+.cache/sprint4-site/assets/Transactions-O0H8yH0c.css            0.18 kB │ gzip:  0.14 kB
+.cache/sprint4-site/assets/TagList-BZ9muu1A.css                 0.24 kB │ gzip:  0.20 kB
+.cache/sprint4-site/assets/RequestState-DY8mvpjn.css            0.41 kB │ gzip:  0.23 kB
+.cache/sprint4-site/assets/AppDialog-QtG2ql0O.css               0.67 kB │ gzip:  0.36 kB
+.cache/sprint4-site/assets/Notifications-BP5sVmuy.css           0.73 kB │ gzip:  0.33 kB
+.cache/sprint4-site/assets/PostEditor-BZsnz7C_.css              0.99 kB │ gzip:  0.41 kB
+.cache/sprint4-site/assets/TagPicker-DtkJOXEg.css               1.23 kB │ gzip:  0.47 kB
+.cache/sprint4-site/assets/MyReports-DSJYtfme.css               1.64 kB │ gzip:  0.53 kB
+.cache/sprint4-site/assets/TagFilter-CgKUiSrJ.css               2.01 kB │ gzip:  0.79 kB
+.cache/sprint4-site/assets/ForumPostCard-FH2QhN30.css           2.34 kB │ gzip:  0.87 kB
+.cache/sprint4-site/assets/ProductCard-DPGY5AMa.css             2.86 kB │ gzip:  1.04 kB
+.cache/sprint4-site/assets/Profile-DxOG_mXw.css                 3.32 kB │ gzip:  1.04 kB
+.cache/sprint4-site/assets/forum-DzOC068a.css                   3.83 kB │ gzip:  0.91 kB
+.cache/sprint4-site/assets/IdleMarket-nA_uC-ll.css              4.48 kB │ gzip:  1.38 kB
+.cache/sprint4-site/assets/ReportAction-CqSWd_Zi.css            4.85 kB │ gzip:  1.27 kB
+.cache/sprint4-site/assets/ProductDetail-DdKnFQqm.css           6.02 kB │ gzip:  1.60 kB
+.cache/sprint4-site/assets/Login-Spg_BtfZ.css                   6.02 kB │ gzip:  1.67 kB
+.cache/sprint4-site/assets/Register-BbzVtGoj.css                6.38 kB │ gzip:  1.72 kB
+.cache/sprint4-site/assets/index-DxL-wLsv.css                   9.76 kB │ gzip:  2.89 kB
+.cache/sprint4-site/assets/Publish-BWpNBs0f.css                11.04 kB │ gzip:  2.54 kB
+.cache/sprint4-site/assets/Home-C2QjN29G.css                   11.42 kB │ gzip:  2.78 kB
+.cache/sprint4-site/assets/tags-6maJPvAL.js                     0.11 kB │ gzip:  0.12 kB
+.cache/sprint4-site/assets/logo_fubangbang_clean-BNBqK5WB.js    0.11 kB │ gzip:  0.10 kB
+.cache/sprint4-site/assets/campus-B6lxkw2L.js                   0.13 kB │ gzip:  0.14 kB
+.cache/sprint4-site/assets/TagList-Bc5zuyRX.js                  0.42 kB │ gzip:  0.34 kB
+.cache/sprint4-site/assets/report-Bi6_HmYl.js                   0.55 kB │ gzip:  0.44 kB
+.cache/sprint4-site/assets/RequestState-Che7HCCV.js             0.57 kB │ gzip:  0.45 kB
+.cache/sprint4-site/assets/trade-D2YRS3BQ.js                    0.77 kB │ gzip:  0.41 kB
+.cache/sprint4-site/assets/AppDialog-CFHf4bq_.js                0.91 kB │ gzip:  0.61 kB
+.cache/sprint4-site/assets/forum-C8C559ny.js                    1.22 kB │ gzip:  0.59 kB
+.cache/sprint4-site/assets/detailNavigation-CzQbomqY.js         1.28 kB │ gzip:  0.62 kB
+.cache/sprint4-site/assets/product-CJaKJZJs.js                  1.61 kB │ gzip:  0.85 kB
+.cache/sprint4-site/assets/Favorites-Da0_vDKU.js                1.66 kB │ gzip:  0.96 kB
+.cache/sprint4-site/assets/ForumPostCard-DiXWOCuK.js            1.70 kB │ gzip:  0.88 kB
+.cache/sprint4-site/assets/TagPicker-C3XToRnC.js                1.93 kB │ gzip:  1.10 kB
+.cache/sprint4-site/assets/ProductCard-BdA6zd9p.js              2.04 kB │ gzip:  0.98 kB
+.cache/sprint4-site/assets/AccountSettings-CPUf8XGu.js          2.21 kB │ gzip:  1.15 kB
+.cache/sprint4-site/assets/MyProducts-re-CAZSr.js               2.88 kB │ gzip:  1.48 kB
+.cache/sprint4-site/assets/TagFilter-Dpf2Jrk7.js                3.36 kB │ gzip:  1.61 kB
+.cache/sprint4-site/assets/MyReports-D_7BopML.js                3.54 kB │ gzip:  1.95 kB
+.cache/sprint4-site/assets/Transactions-B7i-6g61.js             3.61 kB │ gzip:  1.80 kB
+.cache/sprint4-site/assets/Notifications-YjCeP_yw.js            3.90 kB │ gzip:  1.90 kB
+.cache/sprint4-site/assets/ForumList-C1Qc3TEu.js                4.78 kB │ gzip:  2.27 kB
+.cache/sprint4-site/assets/IdleMarket-BZQbxaIW.js               6.03 kB │ gzip:  2.79 kB
+.cache/sprint4-site/assets/PostEditor-C6ad5Y3f.js               6.36 kB │ gzip:  3.00 kB
+.cache/sprint4-site/assets/Login-Cq5Fhhpl.js                    7.46 kB │ gzip:  3.22 kB
+.cache/sprint4-site/assets/Profile-CDouWEaT.js                  7.57 kB │ gzip:  2.45 kB
+.cache/sprint4-site/assets/PostDetail-BVoBy4CT.js               8.28 kB │ gzip:  3.45 kB
+.cache/sprint4-site/assets/ReportAction-RIotqrWa.js             9.07 kB │ gzip:  4.07 kB
+.cache/sprint4-site/assets/Register-DpW_Tr-Y.js                 9.27 kB │ gzip:  3.36 kB
+.cache/sprint4-site/assets/ProductDetail-BmiwlDs0.js           10.42 kB │ gzip:  4.34 kB
+.cache/sprint4-site/assets/Home-B2H9EWtP.js                    15.55 kB │ gzip:  5.64 kB
+.cache/sprint4-site/assets/Publish-DsWP5NFz.js                 16.96 kB │ gzip:  6.96 kB
+.cache/sprint4-site/assets/index-DFl8v9X6.js                  128.26 kB │ gzip: 49.80 kB
+✓ built in 1.58s
