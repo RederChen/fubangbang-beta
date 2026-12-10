@@ -1,106 +1,154 @@
-# Beta Sprint 4 — Change Map and Corrective Review
+# Beta Sprint 5 — Code Changes and Corrective Review
 
-| Record | Implementation | Team responsibility |
+| Issue | Change | Team responsibility |
 | --- | --- | --- |
-| B05 / Issue #14 | Validated authenticated reports, persistence, duplicate races and private history | Chen Jiayuan, main feature/integration |
-| Issue #15 | Shared form, validation, request/receipt states, narrow-screen reachability and history return paths | Frontend/UI with Chen Haoyang corrective review/materials |
-| Issue #16 | Backups, legacy fingerprints, regressions and new extraction/startup/restart | Chen Junjie test-record coordination and integration support |
+| #18 | Reviewer allow-list, protected decisions, private feedback and notifications | Chen Jiayuan main feature/integration; Chen Haoyang corrective review/materials |
+| #19 | Shared visibility, reversible restoration, duplicate/stale/concurrent safety and audit | Corrective-review scope coordinated by Chen Haoyang |
+| #20 | Additive backup, regressions, source/export checks and local role setup | Chen Junjie test records; main integration support |
 
-Git authorship remains the maintainer's actual identity; automated implementation/testing assistance is recorded in the test report. This document does not assert a teammate has already uploaded this sprint's prepared materials.
+Actual code authorship and automation retain their original identities. This document is prepared material, not proof that a member has already made a Sprint 5 upload.
 
-## 1. Durable snapshots, duplicate constraints and deletion safety
+## 1. Server-only administrator authorization
 
 ```python
-class ContentReport(Base):
-    __tablename__ = "content_reports"
-    __table_args__ = (
-        UniqueConstraint("reporter_id", "product_id", name="uq_reporter_product"),
-        UniqueConstraint("reporter_id", "guide_id", name="uq_reporter_guide"),
-        CheckConstraint("target_type IN ('PRODUCT', 'GUIDE')", name="ck_report_target_type"),
-        CheckConstraint("status = 'PENDING'", name="ck_report_initial_status"),
-        CheckConstraint("target_id > 0", name="ck_report_target_positive"),
-        Index("ix_reports_owner_created", "reporter_id", "created_at", "id"),
-    )
+def get_admin_user(user: CurrentUser) -> User:
+    from src.config.settings import settings
+    if user.id not in settings.admin_id_set:
+        raise AppError(403, "仅平台管理员可以访问举报审核")
+    return user
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    reporter_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
-    target_type: Mapped[str] = mapped_column(String(7))
-    target_id: Mapped[int] = mapped_column()
-    product_id: Mapped[int | None] = mapped_column(ForeignKey("products.id", ondelete="SET NULL"), nullable=True)
-    guide_id: Mapped[int | None] = mapped_column(ForeignKey("forum_posts.id", ondelete="SET NULL"), nullable=True)
-    target_title: Mapped[str] = mapped_column(String(120))
-    reason: Mapped[str] = mapped_column(String(20))
-    description: Mapped[str] = mapped_column(Text, default="")
-    status: Mapped[str] = mapped_column(String(20), default="PENDING", server_default="PENDING")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+AdminUser = Annotated[User, Depends(get_admin_user)]
 ```
 
-## 2. Authenticated, race-safe intake
+## 2. Atomic, retry-safe review
 
 ```python
-def submit_report(db: Session, user: User, payload: ReportWrite):
-    model = target_model(payload.target_type)
-    owner = model.seller_id if payload.target_type == "PRODUCT" else model.author_id
-    target = db.execute(select(model.id, model.title, owner).where(model.id == payload.target_id).with_for_update()).first()
-    if target is None:
-        raise AppError(404, "举报对象不存在或已删除")
-    if target[2] == user.id:
-        raise AppError(400, "不能举报自己发布的内容，请使用编辑或删除功能")
-    live_column = ContentReport.product_id if payload.target_type == "PRODUCT" else ContentReport.guide_id
-    query = select(ContentReport).where(
-        ContentReport.reporter_id == user.id,
-        live_column == payload.target_id,
-    )
-    existing = db.scalar(query)
-    if existing:
-        return existing, False
-    report = ContentReport(reporter_id=user.id, target_type=payload.target_type,
-                           target_id=payload.target_id, target_title=target[1],
-                           product_id=payload.target_id if payload.target_type == "PRODUCT" else None,
-                           guide_id=payload.target_id if payload.target_type == "GUIDE" else None,
-                           reason=payload.reason, description=payload.description, status="PENDING")
-    db.add(report)
-    try:
-        db.commit()
-    except IntegrityError:
-        # Concurrent double-clicks converge on the original durable receipt.
-        db.rollback()
-        existing = db.scalar(query)
-        if existing is None:
-            raise
-        return existing, False
+def review_report(db, report_id, reviewer, payload):
+    report = get_report(db, report_id)
+    target = report_target(db, report, lock=True)
+    owner_id = (target.seller_id if report.target_type == "PRODUCT" else target.author_id) if target else None
+    if reviewer.id in {report.reporter_id, owner_id}:
+        raise AppError(403, "不能审核自己提交或涉及自己内容的举报，请交由其他管理员")
+    if db.get(ReportDecision, report.id):
+        return replay_review(db, report, reviewer, payload)
+    if target is None and payload.action == "HIDE":
+        raise AppError(404, "原内容已删除，可填写说明后选择仅记录处理结果")
+    # A primary-key claim serializes even SQLite reviewers; rollback also removes
+    # the claim if any subsequent content/version check fails.
+    if db.get_bind().dialect.name == "postgresql":
+        from sqlalchemy.dialects.postgresql import insert
+    else:
+        from sqlalchemy.dialects.sqlite import insert
+    claimed = db.execute(insert(ReportDecision).values(report_id=report.id, reviewer_id=reviewer.id,
+        reviewer_name=reviewer.username, decision=payload.decision, action=payload.action, note=payload.note)
+        .on_conflict_do_nothing(index_elements=["report_id"]).returning(ReportDecision.report_id)).scalar_one_or_none()
+    if claimed is None:
+        return replay_review(db, report, reviewer, payload)
+    # SQLite obtains its writer lock at the claim; re-read live foreign keys so
+    # a deletion/ID reuse that won the race cannot attach to a replacement.
     db.refresh(report)
-    return report, True
+    target = report_target(db, report, lock=True)
+    if target is None and payload.action == "HIDE":
+        db.rollback()
+        raise AppError(404, "原内容已删除，可填写说明后选择仅记录处理结果")
+    state = state_for(db, report, target, create=True)
+    before = state.hidden if state else False
+    version = state.version if state else 0
+    after = before or payload.action == "HIDE"
+    if version != payload.expected_version:
+        db.rollback()
+        raise AppError(409, "内容状态已变化，请刷新后重新审核")
+    if state:
+        changed = db.execute(update(ModerationTarget).where(ModerationTarget.id == state.id,
+            ModerationTarget.version == version).values(hidden=after, version=version+1),
+            execution_options={"synchronize_session": False})
+        if changed.rowcount != 1:
+            db.rollback()
+            raise AppError(409, "内容状态已变化，请刷新后重新审核")
+    db.add(ModerationAudit(request_key=f"review:{report.id}", report_id=report.id,
+        moderation_id=state.id if state else None, actor_id=reviewer.id, actor_name=reviewer.username,
+        action=payload.decision+"_"+payload.action, note=payload.note, hidden_before=before,
+        hidden_after=after, version_before=version, version_after=version+1 if state else 0))
+    label = "举报成立" if payload.decision == "UPHELD" else "举报已驳回"
+    notify(db, recipient_id=report.reporter_id, actor_id=reviewer.id, event_key=f"review:{report.id}",
+        kind="report_review", message=f"你提交的举报 #{report.id} 已处理：{label}，请查看处理说明",
+        target_type="report", target_id=report.id)
+    db.commit()
+    db.expire_all()
+    return dict(created=True, report=admin_read(db, get_report(db, report_id)))
 ```
 
-## 3. Shared form validation and request locking
+## 3. Shared visibility guard
 
-```typescript
-async function send() {
-  if (sending.value || loginIfNeeded()) return;
-  error.value = '';
-  if (!reasons.value.some(item => item.value === reason.value)) { error.value = '请选择举报原因'; return; }
-  const detail = description.value.trim();
-  if (reason.value === 'OTHER' && [...detail].length < 5) { error.value = '选择其他问题时，请填写至少 5 个字的说明'; return; }
-  const current = ++requestVersion;
-  submitController = new AbortController(); sending.value = true;
-  try {
-    const saved = await submitReport({ target_type: props.kind, target_id: props.targetId, reason: reason.value, description: detail }, submitController.signal);
-    if (current === requestVersion) receipt.value = saved;
-  } catch (e) { if (current === requestVersion) error.value = errorMessage(e); }
-  finally { if (current === requestVersion) sending.value = false; }
-}
+```python
+def visible(kind, column):
+    live = ModerationTarget.product_id if kind == "PRODUCT" else ModerationTarget.guide_id
+    return ~exists(select(ModerationTarget.id).where(live == column, ModerationTarget.hidden.is_(True)))
+
+
+def ensure_visible(db, kind, target_id):
+    live = ModerationTarget.product_id if kind == "PRODUCT" else ModerationTarget.guide_id
+    if db.scalar(select(ModerationTarget.id).where(live == target_id, ModerationTarget.hidden.is_(True))) is not None:
+        raise AppError(404, "内容已下架，暂不可访问")
 ```
 
-## 4. Reachable form controls
+## 4. Reversible restoration and UUID retry claim
 
-```css
-.report-reasons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-sm); }
-.report-reasons label { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: var(--space-sm); border: 1px solid var(--color-border-regular); border-radius: var(--radius-md); overflow-wrap: anywhere; cursor: pointer; }
-.report-reasons label.selected { border-color: var(--color-primary-dark); background: var(--color-primary-light); }
-.report-reasons input { flex-shrink: 0; accent-color: var(--color-primary-dark); }
+```python
+def restore_target(db, moderation_id, reviewer, payload):
+    key = "restore:"+str(payload.request_id)
+    existing = db.scalar(select(ModerationAudit).where(ModerationAudit.request_key == key))
+    if existing:
+        if (existing.moderation_id, existing.actor_id, existing.note, existing.version_before) != (moderation_id, reviewer.id, payload.note, payload.expected_version):
+            raise AppError(409, "恢复请求编号已使用，请刷新后重试")
+        return dict(created=False, audit_id=existing.id)
+    state = db.get(ModerationTarget, moderation_id)
+    if state is None:
+        raise AppError(404, "内容审核记录不存在")
+    live_id = state.product_id if state.target_type == "PRODUCT" else state.guide_id
+    model = Product if state.target_type == "PRODUCT" else ForumPost
+    target = db.scalar(select(model).where(model.id == live_id).with_for_update()) if live_id is not None else None
+    if target is None:
+        raise AppError(404, "原内容已删除，不能恢复")
+    owner = target.seller_id if state.target_type == "PRODUCT" else target.author_id
+    if owner == reviewer.id:
+        raise AppError(403, "不能恢复自己被下架的内容，请交由其他管理员")
+    claimed = insert_once(db, ModerationAudit, dict(request_key=key, moderation_id=state.id,
+        actor_id=reviewer.id, actor_name=reviewer.username, action="RESTORE", note=payload.note,
+        hidden_before=True, hidden_after=False, version_before=payload.expected_version,
+        version_after=payload.expected_version+1), ["request_key"])
+    if not claimed:
+        return restore_target(db, moderation_id, reviewer, payload)
+    db.refresh(state)
+    live_id = state.product_id if state.target_type == "PRODUCT" else state.guide_id
+    if live_id is None or db.scalar(select(model.id).where(model.id == live_id)) is None:
+        db.rollback()
+        raise AppError(404, "原内容已删除，不能恢复")
+    changed = db.execute(update(ModerationTarget).where(ModerationTarget.id == state.id,
+        ModerationTarget.version == payload.expected_version, ModerationTarget.hidden.is_(True))
+        .values(hidden=False, version=payload.expected_version+1), execution_options={"synchronize_session": False})
+    if changed.rowcount != 1:
+        db.rollback()
+        raise AppError(409, "内容状态已变化或已恢复，请刷新记录")
+    db.commit()
+    audit = db.scalar(select(ModerationAudit).where(ModerationAudit.request_key == key))
+    return dict(created=True, audit_id=audit.id)
 ```
 
-## 5. Compatibility and delivery
+## 5. Authenticated database counters
 
-The reporting table is added without rewriting legacy tables. A consistent SQLite backup is required before the first addition on an existing installation. The 12-table fingerprint check, upload hash check and repeated start are preserved in UPGRADE_CHECK_EN.json. Prior Sprint 2/3 launchers are excluded from the runnable source export while remaining in Git. START_BETA_SPRINT4.bat selects an unoccupied port and checks the compiled version identity.
+```python
+@router.get("/me/stats")
+def get_my_stats(current_user: CurrentUser, db: DatabaseSession):
+    return success(dict(
+        published_count=db.scalar(select(func.count()).select_from(Product).where(Product.seller_id == current_user.id, visible("PRODUCT", Product.id))),
+        favorites_count=db.scalar(select(func.count()).select_from(Favorite).join(Product, Favorite.product_id == Product.id).where(Favorite.user_id == current_user.id, visible("PRODUCT", Product.id))),
+        post_count=db.scalar(select(func.count()).select_from(ForumPost).where(ForumPost.author_id == current_user.id, visible("GUIDE", ForumPost.id))),
+        order_count=db.scalar(select(func.count()).select_from(TransactionRequest).where(
+            or_(TransactionRequest.buyer_id == current_user.id, TransactionRequest.seller_id == current_user.id),
+            TransactionRequest.status == TransactionStatus.COMPLETED)),
+    ))
+```
+
+The administrator page uses real native form controls, locks in-flight writes, retains failed input and preserves list filters/page. Old report rows retain PENDING; their current result is read from the additive decision table. Moderation does not rewrite the original product transaction status. Local role configuration writes only the allow-list in private backend/.env, with no shared password.

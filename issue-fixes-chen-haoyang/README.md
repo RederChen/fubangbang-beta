@@ -1,5 +1,5 @@
-# Beta Sprint 4 — Reporting Corrective Review Materials
+# Beta Sprint 5 — Corrective Review and Code Evidence
 
-Team corrective-review/material responsibility: Chen Haoyang. This package covers report-form reachability, duplicate/retry handling, deleted-target snapshot safety, private-history return paths and versioned startup. Main B05 reporting ownership remains Chen Jiayuan; these complete file snapshots include integration code as well as the reviewed corrections.
+Corrective-review/material responsibility: Chen Haoyang. Main reporting/review feature and integration remain Chen Jiayuan; actual code authorship retains the maintainer identity. Snapshots and patch include integration code as well as corrective review scope. No new teammate Commit is claimed by preparing this folder.
 
-Review CODE_CHANGES_EN.md, the source snapshots, patch and validation. Actual implementation/testing assistance and maintainer Git identity remain recorded in the repository. This package does not fabricate a member Commit. Upload the extracted folder with your own account under docs/contributions/sprint4/ on beta-sprint4.
+Review CODE_CHANGES_EN.md, the selected source/patch, role setup and validation. Scope includes authorization, duplicate/stale/concurrent recovery, consistent hiding/restoration, deleted-target safety and database-backed counters. Upload the extracted issue-fixes-chen-haoyang folder under docs/contributions/sprint5/ on beta-sprint5 using your own account.
