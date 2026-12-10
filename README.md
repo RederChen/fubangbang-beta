@@ -8,12 +8,12 @@ A campus platform for second-hand sales, wanted items and shared guides.
 
 | What to review | Link |
 | --- | --- |
-| Latest source and operating instructions | [Sprint 5 branch](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint5) · [Run guide](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/BETA_SPRINT5_MODERATION.md) |
+| Latest source and operating instructions | [Sprint 5 branch](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint5) / [Run guide](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/BETA_SPRINT5_MODERATION.md) |
 | Test steps, outcomes and screenshots | [Sprint 5 test report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/beta/sprint5/TEST_REPORT_EN.md) |
 | Fresh Windows delivery verification | [Startup, version, port fallback and restart](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/beta/sprint5/delivery/FINAL_DELIVERY_CHECK_EN.json) |
-| Member submissions and original Commits | [Contribution index](docs/contributions/README.md) |
-| All sprint evidence and earlier materials | [Documentation index](docs/README.md) |
-| Integration reviews | [Sprint 5 PR #21](https://github.com/RederChen/fubangbang-beta/pull/21) · [Sprint 4 PR #17](https://github.com/RederChen/fubangbang-beta/pull/17) · [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) · [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
+| Member submissions and original Commits | [Contribution index](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/contributions/README.md) |
+| All sprint evidence and earlier materials | [Documentation index](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/README.md) |
+| Integration reviews | [Sprint 5 PR #21](https://github.com/RederChen/fubangbang-beta/pull/21) / [Sprint 4 PR #17](https://github.com/RederChen/fubangbang-beta/pull/17) / [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) / [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
 
 ## Current candidate
 
@@ -25,7 +25,7 @@ A campus platform for second-hand sales, wanted items and shared guides.
 - Administrator-only review, upheld/dismissed feedback, reversible content hiding/restoration and immutable audit.
 - Database-backed profile counters, including publications above the 100-item list limit.
 
-Sprint 5 technical records: **298 backend passes** (3 PostgreSQL-only skips; 42 new moderation/configuration/count cases), **19 source/export integrity passes**, **39 moderation browser checks**, **39 reporting regression checks**, **33 association checks**, **23 earlier-feature checks**, **12 navigation checks**, and **144 layout checks**. Suites overlap. The additive upgrade preserves 13 legacy tables and reports. Fresh extracted-delivery checks are recorded separately. Human manual confirmation, the user survey, integration into main and public/PostgreSQL release acceptance remain separate work. The 29-row SRS audit retains two optional-profile field mappings.
+Sprint 5 technical records: **298 backend passes** (3 PostgreSQL-only skips; 42 new moderation/configuration/count cases), **19 source/export integrity passes**, **39 moderation browser checks**, **39 reporting regression checks**, **33 association checks**, **23 earlier-feature checks**, **12 navigation checks**, and **144 layout checks**. Suites overlap. The additive upgrade preserves 13 legacy tables and reports. Fresh extracted-delivery checks are recorded separately. Core team manual acceptance is complete with ten original screenshots. Both Sprint 5 member uploads are verified (95 test files and 22 corrective-review files). The independent user survey, integration into main and public/PostgreSQL release acceptance remain separate work. The 29-row SRS audit retains two optional-profile field mappings.
 
 To review reports, register a separate reviewer account, stop the backend, run `CONFIGURE_ADMIN.bat`, enter that username and restart. The administrator entry appears in Profile. There is no default administrator password.
 
