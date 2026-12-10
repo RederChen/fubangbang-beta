@@ -76,7 +76,7 @@ const navItems: NavItem[] = [
 ];
 
 const currentPath = computed(() => {
-  if (route.path === '/notifications' || route.path === '/my-reports' || route.path.startsWith('/admin/reports')) return '/profile';
+  if (['/notifications', '/my-reports', '/settings', '/my-products', '/favorites', '/transactions'].includes(route.path) || route.path.startsWith('/admin/reports')) return '/profile';
   if (route.path.startsWith('/idle')) return '/idle';
   if (route.path === '/my-posts' || route.path.startsWith('/forum')) return '/forum';
   if (route.path.startsWith('/profile')) return '/profile';

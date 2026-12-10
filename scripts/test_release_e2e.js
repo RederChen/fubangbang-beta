@@ -26,7 +26,7 @@ async function api(route,method='GET',body,auth=token,expected=200){const r=awai
 async function go(route){await page.goto(base+route,{waitUntil:'networkidle0'});}
 async function clickText(text){for(const b of await page.$$('button')){if(await b.evaluate((n,t)=>n.textContent.trim()===t,text)){await b.evaluate(n=>n.scrollIntoView({block:'center'}));await b.click();return;}}throw new Error('Button missing: '+text);}
 async function fill(selector,value){const input=await page.waitForSelector(selector);await input.evaluate(n=>n.scrollIntoView({block:'center'}));await input.focus();await page.keyboard.down('Control');await input.press('a');await page.keyboard.up('Control');await input.press('Backspace');await input.type(value);}
-async function record(id,outcome,screen=true){if(screen)await (await page.$('#app-mobile-frame')).screenshot({path:path.join(output,'images',id+'.png')});records.push({id,outcome,...(screen?{image:'images/'+id+'.png'}:{})});console.log('PASS '+id);}
+async function record(id,outcome,screen=true){if(/^R0[234]-/.test(id))await page.$eval('.avatar-editor',n=>n.scrollIntoView({block:'center'}));if(id==='R05-multiple-images-editor')await page.$eval('#secPhotos',n=>n.scrollIntoView({block:'start'}));if(screen)await (await page.$('#app-mobile-frame')).screenshot({path:path.join(output,'images',id+'.png')});records.push({id,outcome,...(screen?{image:'images/'+id+'.png'}:{})});console.log('PASS '+id);}
 async function textPresent(text){await page.waitForFunction(t=>document.body.innerText.includes(t),{},text);}
 try{
  await start();
@@ -65,7 +65,7 @@ try{
  await go('/idle?sort=price-asc');await page.waitForSelector('.products-grid');const sorted=await api('/products?sort=price-asc&page_size=100');assert.equal(sorted[0].id,productId);assert.equal(sorted[0].price,19.9);await record('R12-global-price-order','Price sorting occurs on the server before pagination and survives in the route.');
  for(const [width,height] of [[320,568],[390,600],[440,956]]){
   await page.setViewport({width,height});await go('/settings');
-  const inputs=await page.$$('input[type="password"]');assert.equal(inputs.length,3);
+  const inputs=await page.$$('input[type="password"]');assert.equal(inputs.length,3);assert.equal(await page.$eval('.bottom-navigation [aria-current="page"]',n=>n.textContent.trim()),'我的');
   await clickText('修改密码');const fit=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);assert(fit);
   const target=await page.$eval('form:nth-of-type(2) .account-submit',n=>{n.scrollIntoView({block:'center'});const r=n.getBoundingClientRect();return{height:n.offsetHeight,y:r.top+r.height/2};});assert(target.height>=44&&target.y>0&&target.y<height);
   await record('R13-settings-'+width+'x'+height,'Avatar and password actions remain reachable without horizontal page overflow.');

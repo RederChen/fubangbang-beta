@@ -7,6 +7,7 @@ This is a release follow-up after the five sprints, not a sixth sprint. It imple
 - Avatar upload, preview, explicit save and reset to the default avatar; saved profile survives re-login and restart.
 - Product galleries with up to six JPEG/PNG/WebP uploads (5 MB per file), cover selection, removal, draft restoration, edit retention and detail navigation. Existing single covers remain compatible; wanted posts can stay image-free.
 - Password change verifies the current password and matching confirmation. A saved password change invalidates all previous sessions of that account, including after restart; other accounts remain signed in.
+- Personal settings and owner management now highlight the Profile navigation tab.
 - Removed the unsupported scanner and middle-dot separators from fixed interface wording.
 - Seller-downlisted/closed resources disappear from public list/search/detail, favorites and related results. Owners retain management and reopening. Moderator visibility rules remain enforced.
 - Owner management paginates beyond 100 publications. Price sorting runs on the server before pagination. Search treats percent and underscore literally.
