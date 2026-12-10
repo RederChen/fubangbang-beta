@@ -1,0 +1,126 @@
+{
+  "result": "PASS",
+  "user_data_used": false,
+  "legacy_tables_preserved": 13,
+  "before": {
+    "tags": {
+      "rows": 10,
+      "sha256": "d87dbb67526592eaf00920e5f013bc85b2d1ec2f25f3a02bce6a9fa429699a67"
+    },
+    "users": {
+      "rows": 3,
+      "sha256": "a92d3e4d8955e4b497f972c4475d5901999cbcd981c887ca1b1fd2255cd9b77b"
+    },
+    "forum_posts": {
+      "rows": 1,
+      "sha256": "ca5bf0c9a1d4d2a27e8f7afde8067107f087ffc95e44588b9f32d689ce4e7a4c"
+    },
+    "notifications": {
+      "rows": 4,
+      "sha256": "918ea514245b68c88bd18af0b4e53c577053be1db4dc6ee6250a61cfc9ed93c3"
+    },
+    "products": {
+      "rows": 2,
+      "sha256": "231b5c220255bb64c6faab7a7d7e9b82250f74752a2352435b2bfb2462003b59"
+    },
+    "content_reports": {
+      "rows": 1,
+      "sha256": "288a00f4c32d77e6adc0b49afe7bc766626ac9537a47db83894e31d757e2c87c"
+    },
+    "favorites": {
+      "rows": 1,
+      "sha256": "8e34bbf2f6ff3d349f9fd2a9dfe9b12b33456992d77173ba65579c8adb2b41d2"
+    },
+    "forum_comments": {
+      "rows": 1,
+      "sha256": "49c016f36a028bd51b2efbc6ea3bfb5782f4341d2d349213794ad20c20393afa"
+    },
+    "forum_post_tags": {
+      "rows": 1,
+      "sha256": "2b6fb38f6671ba107424c2f5b467c4d315541ef10bdccd25f7095b131088c408"
+    },
+    "post_likes": {
+      "rows": 1,
+      "sha256": "6f93963d5463f64dd8f9c8d55297a0658113ee835aa2c98988cc1db22378ab53"
+    },
+    "product_likes": {
+      "rows": 1,
+      "sha256": "c8b2a67e60b59cc3dfdf71be2f64a59b853c74adf71a7b9c5dccb830e52254bc"
+    },
+    "product_tags": {
+      "rows": 2,
+      "sha256": "7ba886c193e3d417e5d644dee478772c9489099af1c31405a6d0bd9f10f28e36"
+    },
+    "transaction_requests": {
+      "rows": 1,
+      "sha256": "edda2999c09ae1483fe782b1e2cb8f836031b7c1d81277575ca72a56ea91a47a"
+    }
+  },
+  "after_upgrade": {
+    "tags": {
+      "rows": 10,
+      "sha256": "d87dbb67526592eaf00920e5f013bc85b2d1ec2f25f3a02bce6a9fa429699a67"
+    },
+    "users": {
+      "rows": 3,
+      "sha256": "a92d3e4d8955e4b497f972c4475d5901999cbcd981c887ca1b1fd2255cd9b77b"
+    },
+    "forum_posts": {
+      "rows": 1,
+      "sha256": "ca5bf0c9a1d4d2a27e8f7afde8067107f087ffc95e44588b9f32d689ce4e7a4c"
+    },
+    "notifications": {
+      "rows": 4,
+      "sha256": "918ea514245b68c88bd18af0b4e53c577053be1db4dc6ee6250a61cfc9ed93c3"
+    },
+    "products": {
+      "rows": 2,
+      "sha256": "231b5c220255bb64c6faab7a7d7e9b82250f74752a2352435b2bfb2462003b59"
+    },
+    "content_reports": {
+      "rows": 1,
+      "sha256": "288a00f4c32d77e6adc0b49afe7bc766626ac9537a47db83894e31d757e2c87c"
+    },
+    "favorites": {
+      "rows": 1,
+      "sha256": "8e34bbf2f6ff3d349f9fd2a9dfe9b12b33456992d77173ba65579c8adb2b41d2"
+    },
+    "forum_comments": {
+      "rows": 1,
+      "sha256": "49c016f36a028bd51b2efbc6ea3bfb5782f4341d2d349213794ad20c20393afa"
+    },
+    "forum_post_tags": {
+      "rows": 1,
+      "sha256": "2b6fb38f6671ba107424c2f5b467c4d315541ef10bdccd25f7095b131088c408"
+    },
+    "post_likes": {
+      "rows": 1,
+      "sha256": "6f93963d5463f64dd8f9c8d55297a0658113ee835aa2c98988cc1db22378ab53"
+    },
+    "product_likes": {
+      "rows": 1,
+      "sha256": "c8b2a67e60b59cc3dfdf71be2f64a59b853c74adf71a7b9c5dccb830e52254bc"
+    },
+    "product_tags": {
+      "rows": 2,
+      "sha256": "7ba886c193e3d417e5d644dee478772c9489099af1c31405a6d0bd9f10f28e36"
+    },
+    "transaction_requests": {
+      "rows": 1,
+      "sha256": "edda2999c09ae1483fe782b1e2cb8f836031b7c1d81277575ca72a56ea91a47a"
+    }
+  },
+  "added_empty_tables": [
+    "moderation_targets",
+    "report_decisions",
+    "moderation_audit"
+  ],
+  "original_report_row_unchanged": true,
+  "uploaded_images_unchanged": true,
+  "pre_upgrade_backup_verified": true,
+  "repeat_upgrade_backups": 1,
+  "backend_lifespan_restarts": 2,
+  "old_login_preserved": true,
+  "review_persisted_after_restart": true,
+  "restoration_and_audit_persisted": true
+}
