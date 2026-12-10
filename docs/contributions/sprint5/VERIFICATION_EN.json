@@ -1,0 +1,19 @@
+{
+  "checked_head": "f0b218f56ef8ff3eed04b1f62a1142f39fc2126e",
+  "branch": "beta-sprint5",
+  "members": [
+    {
+      "member": "Chen Junjie",
+      "files": 95,
+      "exact_package_match": true,
+      "directory": "Fubangbang_Beta_Sprint5_01_Test_Records_Chen_Junjie_Compact_20261210/testing-chen-junjie/"
+    },
+    {
+      "member": "Chen Haoyang",
+      "files": 22,
+      "exact_package_match": true,
+      "directory": "issue-fixes-chen-haoyang/"
+    }
+  ],
+  "both_sprint5_uploads_verified": true
+}
