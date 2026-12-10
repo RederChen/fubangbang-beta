@@ -31,3 +31,7 @@ export async function login(payload: LoginPayload) {
 export async function getCurrentUser() {
   return (await request<UserProfile>('/users/me')).data;
 }
+
+export async function getMyStats() {
+  return (await request<{ published_count: number; favorites_count: number; post_count: number; order_count: number }>('/users/me/stats')).data;
+}

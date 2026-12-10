@@ -28,9 +28,12 @@ class Settings(BaseSettings):
     supabase_storage_key: SecretStr | None = None
     supabase_storage_bucket: str = 'campuslink-images'
     frontend_dist: str | None = None
+    admin_user_ids: str = ""
 
     @model_validator(mode='after')
     def validate_production_settings(self):
+        if self.admin_user_ids and not re.fullmatch(r"[1-9]\d*(\s*,\s*[1-9]\d*)*", self.admin_user_ids.strip()):
+            raise ValueError("Admin user IDs must be comma-separated positive integers")
         if self.upload_storage == 'supabase':
             parts = urlsplit(self.supabase_url or '')
             if (parts.scheme != 'https' or not re.fullmatch(r'[a-z0-9-]+\.supabase\.co', parts.netloc)
@@ -63,6 +66,10 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def admin_id_set(self) -> set[int]:
+        return {int(value.strip()) for value in self.admin_user_ids.split(',') if value.strip()}
 
 
 @lru_cache

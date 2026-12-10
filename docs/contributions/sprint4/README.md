@@ -12,3 +12,7 @@ Chen Haoyang's [original uploaded folder](https://github.com/RederChen/fubangban
 Future uploads should use this docs/contributions/sprint4 directory, retaining their internal folder structure and the member's own GitHub account.
 
 Canonical records: [test report](../../beta/sprint4/TEST_REPORT_EN.md), [manual acceptance](../../beta/sprint4/team-manual/README.md), [code changes](../../beta/sprint4/CODE_CHANGES_EN.md), [Issue index](../../beta/sprint4/ISSUES_EN.md), [chart data and verification](../../beta/sprint4-charts/TASK_REGISTER_EN.md).
+
+## December 10 update
+
+Chen Junjie / Chen-803 submitted [efcdd06](https://github.com/RederChen/fubangbang-beta/commit/efcdd06a845de65859879992d6baa914bb59bd21). All 81 files match the updated test package byte-for-byte, including six unchanged manual screenshots. Both Sprint 4 member uploads are now verified. The earlier pending status above records the December 9 checkpoint.

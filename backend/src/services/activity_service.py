@@ -7,6 +7,8 @@ from src.models.forum import ForumPost
 from src.models.product import Product
 from src.models.transaction import TransactionRequest
 from src.models.user import User
+from src.models.report import ContentReport
+from src.services.visibility import visible, ensure_visible
 
 
 def insert_once(db: Session, model, values: dict, unique_columns: list[str]) -> bool:
@@ -38,6 +40,7 @@ def like_target(db: Session, kind: str, target_id: int, *, lock=False):
     target = db.scalar(query)
     if target is None:
         raise AppError(404, '商品不存在或已删除' if kind == 'product' else '帖子不存在或已删除')
+    ensure_visible(db, 'PRODUCT' if kind == 'product' else 'GUIDE', target_id)
     return target
 
 
@@ -61,6 +64,7 @@ def set_like(db: Session, kind: str, target_id: int, user: User, enabled: bool) 
                 target_type=kind, target_id=target_id)
     else:
         db.execute(delete(model).where(column == target_id, model.user_id == user.id))
+    ensure_visible(db, 'PRODUCT' if kind == 'product' else 'GUIDE', target_id)
     db.commit()
     return like_state(db, kind, target_id, user.id)
 
@@ -71,10 +75,13 @@ def unread_count(db: Session, user_id: int) -> int:
 
 
 def read_notification(db: Session, item: Notification) -> dict:
-    model = {'product': Product, 'post': ForumPost, 'transaction': TransactionRequest}[item.target_type]
-    exists = db.scalar(select(model.id).where(model.id == item.target_id)) is not None
+    model = {'product': Product, 'post': ForumPost, 'transaction': TransactionRequest, 'report': ContentReport}[item.target_type]
+    query = select(model.id).where(model.id == item.target_id)
+    if item.target_type in {'product', 'post'}:
+        query = query.where(visible('PRODUCT' if item.target_type == 'product' else 'GUIDE', model.id))
+    exists = db.scalar(query) is not None
     # Do not preserve personal comment bodies or contact details in messages.
     link = {'product': f'/product/{item.target_id}', 'post': f'/forum/{item.target_id}',
-            'transaction': f'/transactions?transaction={item.target_id}'}[item.target_type] if exists else None
+            'transaction': f'/transactions?transaction={item.target_id}', 'report': '/my-reports'}[item.target_type] if exists else None
     return dict(id=item.id, kind=item.kind, message=item.message, is_read=item.is_read,
                 created_at=item.created_at, link=link)

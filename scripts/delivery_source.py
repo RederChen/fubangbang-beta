@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parent.parent
 EXPORT_MANIFEST = 'SOURCE-MANIFEST.json'
 # Historical teammate uploads remain in Git but are redundant in a runnable
 # source export. Their nested wrapper folders can exceed Windows path limits.
-HISTORICAL_UPLOADS = {'Beta_Sprint2Test_ChenJunjie', 'issue-fix-chen-haoyang'}
-HISTORICAL_LAUNCHERS = {'START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt'}
+HISTORICAL_UPLOADS = {'Beta_Sprint2Test_ChenJunjie', 'issue-fix-chen-haoyang',
+    'issue-fixes-chen-haoyang', 'Fubangbang_Beta_Sprint4_01_Test_Records_Chen_Junjie_Compact_20261209'}
+HISTORICAL_LAUNCHERS = {'START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt',
+    'START_BETA_SPRINT4.bat', '00_START_HERE_SPRINT4_EN.txt'}
 EXCLUDED = {'.git', 'node_modules', '.venv', '.cache', '.pytest_cache', '__pycache__',
             '.releases', '.local', '.handoff-backups', '.integration', 'dist', 'dist-ssr',
             '.vite', 'coverage', '.nyc_output', '.idea', '.vscode', '.backups', 'htmlcov'}

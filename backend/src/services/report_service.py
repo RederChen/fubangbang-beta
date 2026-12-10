@@ -8,6 +8,8 @@ from src.models.product import Product
 from src.models.report import ContentReport
 from src.models.user import User
 from src.schemas.report import ReportRead, ReportWrite
+from src.models.moderation import ReportDecision, ModerationTarget
+from src.services.visibility import ensure_visible
 
 
 def target_model(kind):
@@ -17,10 +19,15 @@ def target_model(kind):
 def read_report(db: Session, report: ContentReport, exists=None) -> ReportRead:
     # SET NULL tombstones survive deletion and cannot point at a reused SQLite ID.
     exists = report.product_id is not None if report.target_type == "PRODUCT" else report.guide_id is not None
+    decision = db.get(ReportDecision, report.id)
+    live = ModerationTarget.product_id if report.target_type == "PRODUCT" else ModerationTarget.guide_id
+    hidden = exists and db.scalar(select(ModerationTarget.hidden).where(live == report.target_id)) is True
     return ReportRead(
         id=report.id, target_type=report.target_type, target_id=report.target_id,
         target_title=report.target_title, target_exists=exists, reason=report.reason,
-        description=report.description, status=report.status, created_at=report.created_at,
+        description=report.description, status=decision.decision if decision else report.status, created_at=report.created_at,
+        processing_note=decision.note if decision else None, reviewed_at=decision.reviewed_at if decision else None,
+        target_hidden=bool(hidden),
     )
 
 
@@ -40,6 +47,7 @@ def submit_report(db: Session, user: User, payload: ReportWrite):
     existing = db.scalar(query)
     if existing:
         return existing, False
+    ensure_visible(db, payload.target_type, payload.target_id)
     report = ContentReport(reporter_id=user.id, target_type=payload.target_type,
                            target_id=payload.target_id, target_title=target[1],
                            product_id=payload.target_id if payload.target_type == "PRODUCT" else None,
@@ -47,6 +55,8 @@ def submit_report(db: Session, user: User, payload: ReportWrite):
                            reason=payload.reason, description=payload.description, status="PENDING")
     db.add(report)
     try:
+        db.flush()
+        ensure_visible(db, payload.target_type, payload.target_id)
         db.commit()
     except IntegrityError:
         # Concurrent double-clicks converge on the original durable receipt.

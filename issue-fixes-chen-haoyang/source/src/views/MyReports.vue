@@ -1,17 +1,19 @@
 <template>
   <div class="my-reports-page">
-    <header class="reports-header"><RouterLink :to="back">{{ back.startsWith('/product/') || /^\/forum\/\d/.test(back) ? '返回详情' : '返回我的' }}</RouterLink><h1>我的举报</h1></header>
+    <header class="reports-header"><RouterLink :to="back">{{ back.startsWith('/product/') || /^\/forum\/\d/.test(back) ? '返回详情' : '返回我的' }}</RouterLink><h1>我的举报</h1><button @click="load">刷新记录</button></header>
     <p class="reports-note">仅展示你提交的记录。“待处理”表示已保存，尚未完成审核。</p>
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <template v-else>
       <p v-if="!items.length" class="reports-empty">还没有举报记录。发现问题时，可在物品或攻略详情中提交举报。</p>
       <article v-for="item in items" :key="item.id" class="report-card" :data-report-id="item.id">
-        <div class="report-card-heading"><strong>#{{ item.id }} · {{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="report-status">待处理</span></div>
+        <div class="report-card-heading"><strong>#{{ item.id }} · {{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="report-status">{{ reportStatusLabels[item.status] }}</span></div>
         <h2>{{ item.target_title }}</h2>
         <p>原因：{{ reasonLabels[item.reason] || item.reason }}</p>
         <p v-if="item.description" class="report-saved-description">{{ item.description }}</p>
         <time>{{ forumDate(item.created_at) }}</time>
-        <RouterLink v-if="item.target_exists" class="report-content-link" :to="{ path: `/${item.target_type === 'PRODUCT' ? 'product' : 'forum'}/${item.target_id}`, query: { from: route.path + (page > 1 ? `?page=${page}` : '') } }">查看原内容</RouterLink>
+        <div v-if="item.processing_note" class="report-result"><strong>处理说明</strong><p class="report-saved-description">{{ item.processing_note }}</p><time>{{ forumDate(item.reviewed_at || '') }}</time></div>
+        <RouterLink v-if="item.target_exists && !item.target_hidden" class="report-content-link" :to="{ path: `/${item.target_type === 'PRODUCT' ? 'product' : 'forum'}/${item.target_id}`, query: { from: route.path + (page > 1 ? `?page=${page}` : '') } }">查看原内容</RouterLink>
+        <p v-else-if="item.target_hidden" class="reports-note">原内容已下架，举报及处理记录仍保留。</p>
         <p v-else class="reports-note">原内容已删除，举报记录仍保留。</p>
       </article>
       <nav v-if="total > 10" class="reports-pagination" aria-label="举报记录分页">
@@ -24,7 +26,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { getMyReports, reasonLabels, type ContentReport } from '../api/report';
+import { getMyReports, reasonLabels, reportStatusLabels, type ContentReport } from '../api/report';
 import { forumDate } from '../api/forum';
 import { errorMessage } from '../api/request';
 import RequestState from '../components/common/RequestState.vue';
@@ -60,6 +62,8 @@ onUnmounted(() => controller?.abort());
 .my-reports-page { padding: var(--space-base); padding-bottom: 76px; min-height: 100%; }
 .reports-header { display: flex; align-items: center; gap: var(--space-base); flex-wrap: wrap; }
 .reports-header a, .report-content-link, .reports-pagination button { display: inline-flex; min-height: 44px; align-items: center; padding: var(--space-sm); color: var(--color-primary-dark); }
+.reports-header button { min-height: 44px; color: var(--color-primary-dark); padding: 8px; }
+.report-result { border-top: 1px solid var(--color-border-regular); margin-top: 8px; padding-top: 8px; }
 h1 { font-size: var(--font-size-xl); } h2 { font-size: var(--font-size-lg); overflow-wrap: anywhere; }
 .reports-note, time, .reports-empty { color: var(--color-text-secondary); line-height: 1.8; }
 .reports-note { margin: var(--space-md) 0; } .reports-empty { margin: var(--space-xl) 0; }

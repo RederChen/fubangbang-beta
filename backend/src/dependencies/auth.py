@@ -33,6 +33,16 @@ CurrentUser = Annotated[User, Depends(get_current_user)]
 DatabaseSession = Annotated[Session, Depends(get_db)]
 
 
+def get_admin_user(user: CurrentUser) -> User:
+    from src.config.settings import settings
+    if user.id not in settings.admin_id_set:
+        raise AppError(403, "仅平台管理员可以访问举报审核")
+    return user
+
+
+AdminUser = Annotated[User, Depends(get_admin_user)]
+
+
 def get_optional_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)],
     db: Annotated[Session, Depends(get_db)],

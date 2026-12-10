@@ -1,0 +1,158 @@
+{
+  "snapshot_date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "evidence_commit": "e1147f0442cfa44f61c6b208579ec2b7c2926487",
+  "tested_application_commit": "e9849dca9dd3825fab88305f846cc6af8926d31c",
+  "sprint_scope": [
+    {
+      "id": "S5-E01",
+      "task": "Administrator-only queue, review decisions and private feedback",
+      "mapping": "B05 extension / Issue #18",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/e1147f0442cfa44f61c6b208579ec2b7c2926487/docs/beta/sprint5/TEST_REPORT_EN.md"
+    },
+    {
+      "id": "S5-E02",
+      "task": "Consistent hiding, restoration and retained operation history",
+      "mapping": "B05 extension / Issue #19",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/e1147f0442cfa44f61c6b208579ec2b7c2926487/docs/beta/sprint5/team-manual/README_EN.md"
+    },
+    {
+      "id": "S5-E03",
+      "task": "Additive data upgrade, SRS audit and database-backed profile counters",
+      "mapping": "B06 / B08 technical slices / Issue #20",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/e1147f0442cfa44f61c6b208579ec2b7c2926487/docs/beta/sprint5/UPGRADE_CHECK_EN.json"
+    },
+    {
+      "id": "S5-E04",
+      "task": "Regression, fresh Windows delivery and focused team manual acceptance",
+      "mapping": "B07 / B08 technical slices / Issue #20",
+      "status": "Accepted locally",
+      "evidence": "https://github.com/RederChen/fubangbang-beta/blob/e1147f0442cfa44f61c6b208579ec2b7c2926487/docs/beta/sprint5/team-manual/ACCEPTANCE_EN.json"
+    }
+  ],
+  "beta_scope": [
+    {
+      "id": "B01",
+      "task": "Requirements table, Alpha baseline check and initial user trial",
+      "estimate_hours": 6,
+      "status": "Partial",
+      "remaining": "Baseline/SRS audit exists; a separately documented initial target-user trial remains unestablished."
+    },
+    {
+      "id": "B02",
+      "task": "Wanted-item publication, discovery and owner management",
+      "estimate_hours": 16,
+      "status": "Accepted",
+      "remaining": "Wanted-information lifecycle accepted in Sprint 1; retained by current regression."
+    },
+    {
+      "id": "B03",
+      "task": "Shared tag storage, APIs and selection controls",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Shared persisted tag catalog, selection/editing/clearing and separate tag-filtered lists are accepted. Cross-content discovery is B04."
+    },
+    {
+      "id": "B04",
+      "task": "Related-resource display and navigation from guides",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Bidirectional guide/resource discovery, ranking, live state changes, return paths and persistence passed local technical acceptance."
+    },
+    {
+      "id": "B05",
+      "task": "Product and guide report submission and persistence",
+      "estimate_hours": 12,
+      "status": "Accepted",
+      "remaining": "Original submission/persistence package accepted in Sprint 4. Sprint 5 additionally completes local administrator review, private feedback, reversible hiding/restoration and audit. This does not create a fifth original work package."
+    },
+    {
+      "id": "B06",
+      "task": "Full SRS audit and corrections to existing flows, fields and feedback",
+      "estimate_hours": 12,
+      "status": "Partial",
+      "remaining": "29 SRS rows audited; 27 implemented/mapped and two optional university/profile mappings remain partial. Profile counters corrected. Final requirement closure remains."
+    },
+    {
+      "id": "B07",
+      "task": "Target-user trials, focused tests and full regression",
+      "estimate_hours": 16,
+      "status": "Partial",
+      "remaining": "Technical regression and focused internal team acceptance complete. Genuine target-user trials, structured feedback and final online acceptance remain."
+    },
+    {
+      "id": "B08",
+      "task": "Migration/release verification, documentation and demonstration materials",
+      "estimate_hours": 10,
+      "status": "Partial",
+      "remaining": "Additive upgrade, backup, restart and fresh Windows package locally verified. Final integration, public deployment, persistent online storage, documentation and submission closure remain."
+    }
+  ],
+  "sprint_completed": 4,
+  "sprint_total": 4,
+  "beta_completed": 4,
+  "beta_total": 8,
+  "planned_effort_hours": 96,
+  "accepted_package_planned_effort_hours": 52,
+  "sprint_checkpoints": [
+    {
+      "date": "2026-12-10",
+      "label": "Sprint 5 opening",
+      "completed": 0,
+      "scope": 4
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Local acceptance",
+      "completed": 4,
+      "scope": 4
+    }
+  ],
+  "beta_checkpoints": [
+    {
+      "date": "2026-12-03",
+      "label": "Beta opening",
+      "completed": 0,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-04",
+      "label": "Sprint 1 balance",
+      "completed": 1,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-06",
+      "label": "Sprint 2 balance",
+      "completed": 2,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Sprint 3 balance",
+      "completed": 3,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Sprint 4 balance",
+      "completed": 4,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Sprint 5 balance",
+      "completed": 4,
+      "scope": 8
+    }
+  ],
+  "counting_rule": "Sprint figure: four equal-weight core technical groups. Overall figure: only fully accepted original B01-B08 packages. Partial work does not count as a fully accepted package. This is neither measured person-hours nor software/SRS percentage.",
+  "date_rule": "Two local ordered checkpoints on December 10, not measured elapsed time. Overall coordinates preserve calendar-day spacing; segments connect recorded balances and do not invent intermediate observations.",
+  "scope_change": "Sprint 5 adds administrator moderation to accepted B05 and advances B06-B08. Its four execution groups are mapped to the original register, not added as four new original packages. Original total remains eight.",
+  "plateau_explanation": "The December 9-10 accepted-package count remains four. New moderation and technical acceptance improve existing/partial packages; outstanding user research, SRS closure and release criteria prevent another original package from becoming fully accepted.",
+  "closure_rule": "Sprint 5 core functions are locally accepted. Final integration, public release, genuine user survey, charts/blog/member publication and course submission are tracked separately; no overall 100% claim.",
+  "style": "Approved paired Mono charts, F2 Hairline Line; offline embedded Inter."
+}

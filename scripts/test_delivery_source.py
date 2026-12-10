@@ -78,10 +78,17 @@ def test_export_manifest_inconsistency_is_rejected(exported):
         delivery.source_snapshot(root)
 
 
-@pytest.mark.parametrize('name', ['START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt'])
+@pytest.mark.parametrize('name', ['START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt', 'START_BETA_SPRINT4.bat', '00_START_HERE_SPRINT4_EN.txt'])
 def test_old_launchers_do_not_enter_the_current_delivery(name):
     assert not delivery.included(name)
-    assert delivery.included('START_BETA_SPRINT4.bat')
+    assert delivery.included('START_BETA_SPRINT5.bat')
+    assert delivery.included('CONFIGURE_ADMIN.bat')
+
+
+def test_sprint4_upload_wrappers_remain_outside_runtime_export():
+    assert not delivery.included('Fubangbang_Beta_Sprint4_01_Test_Records_Chen_Junjie_Compact_20261209/testing-chen-junjie/TEST_REPORT_EN.md')
+    assert not delivery.included('issue-fixes-chen-haoyang/source/src/views/MyReports.vue')
+    assert delivery.included('docs/beta/sprint5/README.md')
 
 
 def test_release_rejects_changed_compiled_assets(exported):

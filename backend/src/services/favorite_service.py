@@ -7,10 +7,11 @@ from src.models.product import Product
 from src.models.user import User
 from src.schemas.favorite import FavoriteRead
 from src.services.product_service import get_product, serialize_product
+from src.services.visibility import visible
 
 
 def add_favorite(db: Session, user: User, product_id: int) -> Favorite:
-    product = get_product(db, product_id)
+    product = get_product(db, product_id, lock=True)
     if product.seller_id == user.id:
         raise AppError(400, "不能收藏自己发布的商品")
     existing = db.scalar(
@@ -22,6 +23,9 @@ def add_favorite(db: Session, user: User, product_id: int) -> Favorite:
         return existing
     favorite = Favorite(user_id=user.id, product_id=product_id)
     db.add(favorite)
+    db.flush()
+    from src.services.visibility import ensure_visible
+    ensure_visible(db, "PRODUCT", product_id)
     db.commit()
     db.refresh(favorite)
     return favorite
@@ -57,7 +61,8 @@ def list_favorites(db: Session, user: User) -> list[FavoriteRead]:
             .options(
                 selectinload(Favorite.product).selectinload(Product.seller)
             )
-            .where(Favorite.user_id == user.id)
+            .join(Product, Favorite.product_id == Product.id)
+            .where(Favorite.user_id == user.id, visible("PRODUCT", Product.id))
             .order_by(Favorite.created_at.desc())
         ).all()
     )

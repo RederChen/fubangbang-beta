@@ -9,6 +9,7 @@ from src.models.user import User
 from src.schemas.transaction import TransactionCreate, TransactionRead
 from src.services.product_service import get_product
 from src.services.activity_service import notify
+from src.services.visibility import ensure_visible, visible
 
 
 def serialize_transaction(item: TransactionRequest) -> TransactionRead:
@@ -48,7 +49,7 @@ def create_transaction(
     product_id: int,
     payload: TransactionCreate,
 ) -> TransactionRequest:
-    product = get_product(db, product_id)
+    product = get_product(db, product_id, lock=True)
     if product.post_type == ProductType.WANTED:
         raise AppError(400, "求购信息请联系发布者，不支持商品预订")
     if product.seller_id == buyer.id:
@@ -74,6 +75,7 @@ def create_transaction(
     )
     db.add(item)
     db.flush()
+    ensure_visible(db, "PRODUCT", product_id)
     notify(db, recipient_id=product.seller_id, actor_id=buyer.id,
         event_key=f'transaction:{uuid4().hex}', kind='booking',
         message=f'{buyer.username} 申请预订你的商品《{product.title}》，请查看订单留言并处理',
@@ -133,6 +135,9 @@ def update_transaction_status(
         if user.id != item.seller_id:
             raise AppError(403, "只有卖家可以确认交易完成")
 
+    if new_status == TransactionStatus.ACCEPTED:
+        ensure_visible(db, "PRODUCT", item.product_id)
+
     previous_status = item.status
     changed = db.execute(
         update(TransactionRequest)
@@ -146,7 +151,7 @@ def update_transaction_status(
     if new_status == TransactionStatus.ACCEPTED:
         reserved = db.execute(
             update(Product)
-            .where(Product.id == item.product_id, Product.status == ProductStatus.AVAILABLE)
+            .where(Product.id == item.product_id, Product.status == ProductStatus.AVAILABLE, visible("PRODUCT", Product.id))
             .values(status=ProductStatus.RESERVED)
         )
         if reserved.rowcount != 1:
