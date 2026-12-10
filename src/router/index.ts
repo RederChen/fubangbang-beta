@@ -3,6 +3,8 @@ import type { RouteRecordRaw } from 'vue-router';
 import { pinia, useUserStore } from '../stores/user';
 
 const routes: RouteRecordRaw[] = [
+  { path: '/admin/reports', component: () => import('../views/AdminReports.vue'), meta: { title: '举报审核 - 福帮帮', showNav: true, requiresAuth: true } },
+  { path: '/admin/reports/:id', component: () => import('../views/AdminReports.vue'), meta: { title: '举报审核详情 - 福帮帮', showNav: true, requiresAuth: true } },
   {
     path: '/my-reports',
     component: () => import('../views/MyReports.vue'),

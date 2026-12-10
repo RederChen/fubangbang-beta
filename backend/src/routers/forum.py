@@ -13,6 +13,7 @@ from src.services.related_service import related_products
 from src.services.forum_service import ensure_owner, get_post, list_posts, read_comment, read_post
 from src.services.activity_service import notify
 from src.services.tag_service import resolve_tags
+from src.services.visibility import ensure_visible
 
 router = APIRouter(prefix="/forum", tags=["Forum"])
 
@@ -59,6 +60,8 @@ def update_post(post_id: int, payload: PostWrite, db: DatabaseSession, user: Cur
         post.tags = resolve_tags(db, payload.tag_ids)
     for key, value in values.items():
         setattr(post, key, value)
+    db.flush()
+    ensure_visible(db, "GUIDE", post_id)
     db.commit()
     return success(read_post(db, post), message="帖子已更新")
 
@@ -88,6 +91,7 @@ def create_comment(post_id: int, payload: CommentWrite, db: DatabaseSession, use
     comment = ForumComment(post_id=post_id, author_id=user.id, **payload.model_dump())
     db.add(comment)
     db.flush()
+    ensure_visible(db, "GUIDE", post_id)
     notify(db, recipient_id=post.author_id, actor_id=user.id, event_key=f'comment:{uuid4().hex}',
         kind='post_comment', message=f'{user.username} 评论了你的帖子《{post.title}》',
         target_type='post', target_id=post.id)
@@ -106,7 +110,10 @@ def owned_comment(db, comment_id, user):
 @router.put("/comments/{comment_id}", response_model=ApiResponse[CommentRead])
 def update_comment(comment_id: int, payload: CommentWrite, db: DatabaseSession, user: CurrentUser):
     comment = owned_comment(db, comment_id, user)
+    ensure_visible(db, "GUIDE", comment.post_id)
     comment.content = payload.content
+    db.flush()
+    ensure_visible(db, "GUIDE", comment.post_id)
     db.commit()
     return success(read_comment(comment), message="评论已更新")
 

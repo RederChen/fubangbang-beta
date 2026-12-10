@@ -7,6 +7,7 @@ from src.models.tag import Tag
 from src.schemas.forum import CommentRead, PostRead
 from src.schemas.user import SellerInfo
 from src.services.product_service import _relative_time
+from src.services.visibility import visible, ensure_visible
 
 
 def get_post(db: Session, post_id: int, *, lock: bool = False) -> ForumPost:
@@ -16,6 +17,7 @@ def get_post(db: Session, post_id: int, *, lock: bool = False) -> ForumPost:
     post = db.scalar(query)
     if post is None:
         raise AppError(404, "帖子不存在或已删除")
+    ensure_visible(db, "GUIDE", post_id)
     return post
 
 
@@ -39,7 +41,7 @@ def read_post(db: Session, post: ForumPost, comment_count: int | None = None) ->
 
 def list_posts(db: Session, *, page: int, page_size: int, keyword: str | None = None,
                category: str | None = None, author_id: int | None = None, tag_id: int | None = None) -> dict:
-    filters = []
+    filters = [visible("GUIDE", ForumPost.id)]
     if keyword and keyword.strip():
         # Escape wildcard characters so a keyword is a literal substring.
         escaped = keyword.strip().replace("/", "//").replace("%", "/%").replace("_", "/_")

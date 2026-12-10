@@ -7,6 +7,7 @@ from src.models.product import Product, ProductStatus
 from src.models.tag import forum_post_tags, product_tags
 from src.services.forum_service import get_post, read_post
 from src.services.product_service import get_product, serialize_product
+from src.services.visibility import visible
 
 
 def related_guides(db: Session, product_id: int, limit: int):
@@ -21,6 +22,7 @@ def related_guides(db: Session, product_id: int, limit: int):
     )
     posts = db.scalars(
         select(ForumPost).join(scores, scores.c.post_id == ForumPost.id)
+        .where(visible("GUIDE", ForumPost.id))
         .options(selectinload(ForumPost.author), selectinload(ForumPost.tags))
         .order_by(scores.c.matches.desc(), ForumPost.created_at.desc(), ForumPost.id.desc())
         .limit(limit)
@@ -40,7 +42,7 @@ def related_products(db: Session, post_id: int, limit: int):
     )
     products = db.scalars(
         select(Product).join(scores, scores.c.product_id == Product.id)
-        .where(Product.status == ProductStatus.AVAILABLE)
+        .where(Product.status == ProductStatus.AVAILABLE, visible("PRODUCT", Product.id))
         .options(selectinload(Product.seller), selectinload(Product.tags))
         .order_by(scores.c.matches.desc(), Product.created_at.desc(), Product.id.desc())
         .limit(limit)

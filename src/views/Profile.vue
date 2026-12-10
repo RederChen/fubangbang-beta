@@ -42,6 +42,7 @@
       <div class="menu-group">
         <div class="group-title">交易与互助管理</div>
         <RouterLink class="menu-item" to="/my-reports"><span class="menu-title">我的举报 · 查看已提交记录</span><span class="version-tag">查看 ›</span></RouterLink>
+        <RouterLink v-if="isAdmin" class="menu-item" to="/admin/reports"><span class="menu-title">举报审核 · 管理员</span><span class="version-tag">处理 ›</span></RouterLink>
         <RouterLink class="menu-item" to="/notifications"><span class="menu-title">消息中心 · 预订、评论与点赞</span><span class="version-tag">查看 ›</span></RouterLink>
         <div class="menu-item" @click="handlePublish">
           <div class="menu-left">
@@ -102,7 +103,7 @@
             </div>
             <span class="menu-title">关于福帮帮 (CampusLink)</span>
           </div>
-          <span class="version-tag">v1.0 Phase 1</span>
+          <span class="version-tag">Beta Sprint 5</span>
         </div>
 
         <div class="menu-item" @click="handleLogout">
@@ -138,13 +139,13 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUserStore } from '../stores/user';
-import { getMyProducts } from '../api/product';
-import { getFavorites, getTransactions } from '../api/trade';
-import { getMyForumPosts } from '../api/forum';
+import { getMyStats } from '../api/auth';
 import { errorMessage } from '../api/request';
 import RequestState from '../components/common/RequestState.vue';
+import { getModerationAccess } from '../api/moderation';
 const router = useRouter();
 const session = useUserStore();
+const isAdmin = ref(false);
 const counts = ref({ published_count: '—', favorites_count: '—', order_count: '—', post_count: '—' });
 const user = computed(() => session.user ? { ...session.user, ...counts.value } : null);
 const loading = ref(false), loadError = ref(''), toastMessage = ref('');
@@ -152,8 +153,9 @@ let timer: ReturnType<typeof setTimeout>;
 async function load() {
   loading.value = true; loadError.value = '';
   try {
-    const [products, favorites, transactions, posts] = await Promise.all([getMyProducts(), getFavorites(), getTransactions(), getMyForumPosts(1, 1)]);
-    counts.value = { published_count: String(products.length), favorites_count: String(favorites.length), order_count: String(transactions.filter(t => t.status === 'COMPLETED').length), post_count: String(posts.total) };
+    isAdmin.value = (await getModerationAccess()).is_admin;
+    const stats = await getMyStats();
+    counts.value = { published_count: String(stats.published_count), favorites_count: String(stats.favorites_count), order_count: String(stats.order_count), post_count: String(stats.post_count) };
   } catch (error) { loadError.value = errorMessage(error); } finally { loading.value = false; }
 }
 function handlePublish() { void router.push('/publish'); }

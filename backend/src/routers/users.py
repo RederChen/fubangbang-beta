@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from sqlalchemy import func, or_, select
 
 from src.dependencies.auth import CurrentUser, DatabaseSession
 from src.schemas.common import ApiResponse, success
@@ -6,9 +7,26 @@ from src.schemas.product import ProductRead
 from src.schemas.user import UserRead, UserUpdate
 from src.services.product_service import list_products, serialize_product
 from src.services.user_service import serialize_user, update_user
+from src.models.product import Product
+from src.models.forum import ForumPost
+from src.models.favorite import Favorite
+from src.models.transaction import TransactionRequest, TransactionStatus
+from src.services.visibility import visible
 
 
 router = APIRouter(prefix="/users", tags=["Users"])
+
+
+@router.get("/me/stats")
+def get_my_stats(current_user: CurrentUser, db: DatabaseSession):
+    return success(dict(
+        published_count=db.scalar(select(func.count()).select_from(Product).where(Product.seller_id == current_user.id, visible("PRODUCT", Product.id))),
+        favorites_count=db.scalar(select(func.count()).select_from(Favorite).join(Product, Favorite.product_id == Product.id).where(Favorite.user_id == current_user.id, visible("PRODUCT", Product.id))),
+        post_count=db.scalar(select(func.count()).select_from(ForumPost).where(ForumPost.author_id == current_user.id, visible("GUIDE", ForumPost.id))),
+        order_count=db.scalar(select(func.count()).select_from(TransactionRequest).where(
+            or_(TransactionRequest.buyer_id == current_user.id, TransactionRequest.seller_id == current_user.id),
+            TransactionRequest.status == TransactionStatus.COMPLETED)),
+    ))
 
 
 @router.get("/me", response_model=ApiResponse[UserRead])

@@ -44,8 +44,11 @@ class ReportRead(BaseModel):
     target_exists: bool
     reason: ReportReason
     description: str
-    status: Literal["PENDING"]
+    status: Literal["PENDING", "UPHELD", "DISMISSED"]
     created_at: datetime
+    processing_note: str | None = None
+    reviewed_at: datetime | None = None
+    target_hidden: bool = False
 
 
 class ReportReceipt(BaseModel):

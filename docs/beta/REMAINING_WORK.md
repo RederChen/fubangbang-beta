@@ -33,3 +33,9 @@ Sprint 2 adds shared tags, functional campus filtering and the compact search pa
 ## Sprint 4 checkpoint — December 9, 2026
 
 B02 wanted information, B03 shared tags, B04 related resources and B05 basic reporting are accepted locally: 4/8 original Beta packages (50% by package count). The current source is beta-sprint4. B01/B06/B07/B08 remain partial; human trials, full SRS closure, integration and public/PostgreSQL release acceptance remain separate work. B05 does not imply a full moderation console. See [Sprint 4 report](sprint4/TEST_REPORT_EN.md) and [reporting contract](../BETA_SPRINT4_REPORTING.md).
+
+## Sprint 5 checkpoint — December 10, 2026
+
+Administrator queue/review, upheld/dismissed decisions, private feedback, reversible hiding/restoration and audit are locally implemented. Original report rows and 13 legacy tables are preserved. The final technical regression and extracted candidate are documented in [Sprint 5](sprint5/TEST_REPORT_EN.md). Profile summary counts now use database totals.
+
+Remaining: core human manual confirmation, genuine target-user survey, two optional university/profile mappings, final integration review, public/PostgreSQL execution if claimed, fifth Scrum photos/charts/blog, separate Beta summary and defense materials. There are five sprint reports, not eight; the B01–B08 count is a separate original-work-package register. No missing survey, deployment or student-authentication result is marked complete.

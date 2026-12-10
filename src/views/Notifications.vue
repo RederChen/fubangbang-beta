@@ -1,7 +1,7 @@
 <template>
   <div class="forum-page inbox-page">
     <header class="forum-heading"><RouterLink to="/profile">返回我的</RouterLink><h1>消息中心</h1><button :disabled="loading || busy" @click="load(1)">刷新</button></header>
-    <p class="forum-subtitle">预订与交易进展、帖子评论和收到的点赞会保存在这里。网页打开时约每 30 秒检查新消息。</p>
+    <p class="forum-subtitle">预订与交易进展、评论、点赞和举报处理结果会保存在这里。网页打开时约每 30 秒检查新消息。</p>
     <div class="forum-actions">
       <button class="forum-button" :aria-pressed="!unreadOnly" :disabled="busy" @click="changeFilter(false)">全部</button>
       <button class="forum-button" :aria-pressed="unreadOnly" :disabled="busy" @click="changeFilter(true)">未读（{{ inbox.count }}）</button>
@@ -13,7 +13,7 @@
       <article v-for="item in items" :key="item.id" class="forum-panel notification-card" :class="{ unread: !item.is_read }">
         <div class="message-meta"><span>{{ item.is_read ? '已读' : '未读' }}</span><time>{{ forumDate(item.created_at) }}</time></div>
         <p class="message-text">{{ item.message }}</p>
-        <p v-if="!item.link" class="forum-subtitle">相关内容已删除，消息记录仍然保留。</p>
+        <p v-if="!item.link" class="forum-subtitle">相关内容已删除或下架，消息记录仍然保留。</p>
         <div class="forum-actions"><button v-if="item.link" class="forum-button primary" :disabled="busy" @click="open(item)">查看详情</button><button v-if="!item.is_read" class="forum-button" :disabled="busy" @click="read(item)">标为已读</button></div>
       </article>
       <div v-if="total" class="forum-pagination"><button class="forum-button" :disabled="page === 1 || busy" @click="load(page - 1)">上一页</button><span>第 {{ page }} / {{ Math.ceil(total / 20) }} 页</span><button class="forum-button" :disabled="page * 20 >= total || busy" @click="load(page + 1)">下一页</button></div>
