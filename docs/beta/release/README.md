@@ -26,7 +26,11 @@ This is a release follow-up after the five sprints, not a sixth sprint. It imple
 
 Browser automation uses a disposable database and real file inputs. Password tests include wrong current password, successful change, old token rejection, unaffected other account and new-password login. The final results above are from completed runs.
 
-[Manual acceptance in Chinese](MANUAL_ACCEPTANCE_ZH.txt). A fresh ZIP startup and moderation regression record are added after delivery verification.
+[Manual acceptance in Chinese](MANUAL_ACCEPTANCE_ZH.txt).
+
+Final extracted ZIP acceptance passed the actual Windows launcher, fresh dependency installation, occupied-port fallback, local reviewer configuration, 10 moderation/publication browser cases and two real backend restarts. [Delivery record](delivery/FINAL_DELIVERY_CHECK_EN.json).
+
+The final compiled ZIP is built from application commit `8d64a865a5b7ae07989763551d19b605ee1041f8`, SHA-256 `e6f69a773851dc9ab5109004a3f455d3305cda0760be75b32cfe0684121d57a9`. The 21 feature checks above were rerun against that extracted package, including correct Profile-tab highlighting. This evidence commit does not change the tested application or rebuild the ZIP.
 
 ## Run and retain existing local data
 
