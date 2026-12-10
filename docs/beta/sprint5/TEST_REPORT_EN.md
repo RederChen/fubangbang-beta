@@ -78,3 +78,13 @@ Suite coverage overlaps; do not add counts as independent total cases. A test sc
 - Optional structured university/profile fields and student-identity verification are not claimed.
 
 The new workflow is submit → authorized review → private result, including reversible content visibility. It is not an automated abuse classifier or a general user-ban platform. See [the operating contract](../../BETA_SPRINT5_MODERATION.md).
+
+## Final extracted Windows delivery
+
+The complete archive was extracted into a new temporary directory and launched through START_BETA_SPRINT5.bat. First-time dependency setup, version beta-sprint5-20261210 and deliberately occupied-port fallback passed. A separate account had no review role until the shipped local configuration tool granted it; restart applied the role while ordinary accounts remained denied. All ten fresh browser cases passed: version/report entry, wanted and guide reports, upheld/hide, private result, dismissed guide, restoration/audit, ordinary permission denial, editor scrolling and real publication. Two real backend restarts include role application and final persistence verification. Old sessions, report decisions, restoration audit, role configuration and new publication survived. Profile database counts were also checked.
+
+Tested source: [e9849dc](https://github.com/RederChen/fubangbang-beta/commit/e9849dca9dd3825fab88305f846cc6af8926d31c). Archive SHA-256: `f6648fba40a588f3e9ed97ed7bde75528090b40654f83028fa16bc83ee22f562`.
+
+- [Fresh delivery result](delivery/FINAL_DELIVERY_CHECK_EN.json)
+- [Fresh browser cases and screenshots](delivery/ui/RESULTS_EN.json)
+- [Administrator setup log](delivery/ADMIN_SETUP_LOG_EN.txt)

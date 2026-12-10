@@ -24,5 +24,12 @@
   "sprint_technical_tasks_total": 4,
   "beta_original_packages_fully_accepted": 4,
   "beta_original_packages_total": 8,
-  "remaining_packages_partial": true
+  "remaining_packages_partial": true,
+  "fresh_delivery_browser_passed": 10,
+  "local_administrator_setup_verified": true,
+  "windows_launcher_verified": true,
+  "occupied_port_fallback_verified": true,
+  "delivery_restarts": 2,
+  "review_restore_audit_preserved_after_restart": true,
+  "tested_source_commit": "e9849dca9dd3825fab88305f846cc6af8926d31c"
 }
