@@ -8,3 +8,5 @@
 - [Four-item manual checklist](MANUAL_CHECKLIST_ZH.md)
 
 Four local technical task groups are complete. Genuine human acceptance, course publication, final integration and public deployment retain their own records and scope.
+
+- [Sprint 5 core and overall Beta burn-up charts](../sprint5-charts/TASK_REGISTER_EN.md)
