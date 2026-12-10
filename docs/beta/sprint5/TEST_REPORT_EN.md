@@ -72,7 +72,7 @@ Suite coverage overlaps; do not add counts as independent total cases. A test sc
 
 ## What remains separate
 
-- Focused user manual acceptance: [four-item checklist](MANUAL_CHECKLIST_ZH.md). No new human screenshots or Scrum photographs are fabricated.
+- Focused local team manual acceptance is complete: [original screenshots and acceptance scope](team-manual/README_EN.md). The [four-item checklist](MANUAL_CHECKLIST_ZH.md) remains available for reproduction.
 - Independent participant/task/feedback records for the user usage survey, fifth sprint blog, separate Beta summary and defense materials.
 - Integration review and selected public/PostgreSQL deployment acceptance. SQLite tests do not certify PostgreSQL concurrency or a public production service.
 - Optional structured university/profile fields and student-identity verification are not claimed.

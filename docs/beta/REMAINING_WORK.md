@@ -39,3 +39,7 @@ B02 wanted information, B03 shared tags, B04 related resources and B05 basic rep
 Administrator queue/review, upheld/dismissed decisions, private feedback, reversible hiding/restoration and audit are locally implemented. Original report rows and 13 legacy tables are preserved. The final technical regression and extracted candidate are documented in [Sprint 5](sprint5/TEST_REPORT_EN.md). Profile summary counts now use database totals.
 
 Remaining: core human manual confirmation, genuine target-user survey, two optional university/profile mappings, final integration review, public/PostgreSQL execution if claimed, fifth Scrum photos/charts/blog, separate Beta summary and defense materials. There are five sprint reports, not eight; the B01–B08 count is a separate original-work-package register. No missing survey, deployment or student-authentication result is marked complete.
+
+## Sprint 5 team acceptance update — December 10, 2026
+
+Core local manual acceptance is team-confirmed complete, with [ten original images and explicit evidence boundaries](sprint5/team-manual/README_EN.md). Public deployment, final integration and genuine target-user trials are scheduled as final release/acceptance follow-up, with results to be documented in the separate survey and Beta summary. They are not marked complete by the fifth sprint acceptance. Member uploads, charts, Scrum photos and the fifth blog remain to be supplied.
