@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-10",
+  "time_spent_person_hours": 60,
+  "remaining_followup_person_hours": 2,
+  "core_work_remaining": 0,
+  "hours_basis": "Allocation discussed with the team in this conversation; requester explicitly corrected their own remaining core work to zero. No clocked timesheet is claimed.",
+  "members": [
+    {
+      "name": "Chen Jiayuan",
+      "student_id": "832402203",
+      "time_spent_hours": 16,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Junjie",
+      "student_id": "832402204",
+      "time_spent_hours": 10,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Haoyang",
+      "student_id": "832402202",
+      "time_spent_hours": 7,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhu Chaoyang",
+      "student_id": "832402229",
+      "time_spent_hours": 4,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhou Qican",
+      "student_id": "832402228",
+      "time_spent_hours": 3,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhu Mingqian",
+      "student_id": "832402230",
+      "time_spent_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Ye Jiahui",
+      "student_id": "832402225",
+      "time_spent_hours": 3,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zhang Sufang",
+      "student_id": "832402226",
+      "time_spent_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Zhijun",
+      "student_id": "832402207",
+      "time_spent_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Wu Sifan",
+      "student_id": "832402222",
+      "time_spent_hours": 1,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Chen Mohan",
+      "student_id": "832402205",
+      "time_spent_hours": 3,
+      "remaining_hours": 2
+    },
+    {
+      "name": "Chen Wei",
+      "student_id": "832402206",
+      "time_spent_hours": 2,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zeng Wenhan",
+      "student_id": "832402201",
+      "time_spent_hours": 3,
+      "remaining_hours": 0
+    },
+    {
+      "name": "Zheng Bowei",
+      "student_id": "832302218",
+      "time_spent_hours": 2,
+      "remaining_hours": 0
+    }
+  ],
+  "asset_commit": "263e6636e735ed3a09c5f586c5e4dc2eb8121576",
+  "chen_junjie_commit": "f0b218f56ef8ff3eed04b1f62a1142f39fc2126e",
+  "chen_haoyang_commit": "b5d8edf9db93de7f15e9aabcd20bc3207eeca842",
+  "original_scrum_photos": 2,
+  "manual_screenshots": 10,
+  "burnup_charts": 2
+}

@@ -1,0 +1,104 @@
+{
+  "result": "PASS",
+  "date": "2026-12-10",
+  "members": 14,
+  "time_spent_person_hours": 60,
+  "remaining_followup_person_hours": 2,
+  "core_work_remaining": 0,
+  "original_scrum_photos": 2,
+  "original_manual_screenshots": 10,
+  "burnup_charts": 2,
+  "repository_links_checked": 42,
+  "remote_images": [
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5-scrum/01-discussion.jpg",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "f131b9aa7e4536e478ce3d92fc653bc5b71fa72aa95040773d845cf639d44f12"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5-scrum/02-discussion.jpg",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "d622bcd094fcd13ecac0074eca4df5116650a8f5c97771d93608515c85a02600"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5-charts/01_sprint5_task_burnup.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "54633837b9ddb7f18fcc86f134e78bcd23c6880e8d43111ab2d5ddb1dc508b50"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5-charts/02_beta_overall_task_burnup.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "9163ff0a297724a528d33f0877d79fe28c2694a4803cc641617b2d497ab7ac2e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/01-admin-pending-queue.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "34c95a7fa2573bedaf91b3861f98468f9759614fd9511d5393d21dd67a8863dd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/02-item-review-form.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "e73393fd523c3875cdfb152f21a270a929c435c28d2980f8a1ec6f3d79342d0a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/03-item-upheld-hidden.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "ca647c2675b4c695ebc93d137452deda6f00a48590779cae46bf6c9f1d673a38"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/04-guide-dismiss-form.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "374be88c61c1d059104be3bdd830ccecac7fe28a76862d97b81d64212018f34c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/05-guide-dismissed-visible.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "c2d7a3cdb816f6d6182be72e5a0c1653c7b6c850cfd263e34beceb2ff0e3883d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/06-reporter-notifications.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "464a9d06a3677c6a18c5adf27bf741bab66c99d2bedd77ecfb71599ef5a6d7be"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/07-market-after-hide.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "436d0100e461d70bc0c074ade04cf171c067e04a569037c7c0114b9632807a99"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/08-guide-remains-public.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "f73e0be9cf7917c0e2ce564b17e7f01302591a3171ca8526246111422a1a8b7d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/09-item-restored.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "b6e8dd8a68e7c69d3e12509cff36b810e23afe6d3a97d199961da65c9911385e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/263e6636e735ed3a09c5f586c5e4dc2eb8121576/docs/beta/sprint5/team-manual/10-market-after-restore.png",
+      "status": 200,
+      "original_bytes_match": true,
+      "sha256": "df137029839956e5fd8f7d908c78d3b435c657ad5addb52513e9b06fe4a5e149"
+    }
+  ],
+  "no_unfilled_placeholders": true,
+  "both_member_uploads_verified": true,
+  "public_deployment_and_user_trials_follow_release_stage": true,
+  "bilingual_browser_preview": "PASS",
+  "loaded_images_per_language": 14,
+  "members_per_language": 14
+}
