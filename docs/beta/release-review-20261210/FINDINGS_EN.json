@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-10",
+  "basis_commit": "53519a308f58298ab77d8cd6249800c9b81fe140",
+  "application_changes_made": false,
+  "scope": "Repository consolidation, cross-module source inspection, ten isolated API observations and three focused browser diagnostics; not a new exhaustive regression or production security audit.",
+  "user_priority": "Complete practical features, explain consequential edge cases, avoid expanding minor polish into a large rewrite.",
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "Core usability",
+      "title": "Avatar replacement has no frontend flow",
+      "confirmed": "Three-page isolated browser check plus source inspection",
+      "impact": "The avatar is an image without an editing action; settings has zero file inputs and omits avatar from PUT payload.",
+      "sources": [
+        "src/views/Profile.vue:6",
+        "src/views/AccountSettings.vue:5",
+        "src/views/AccountSettings.vue:26"
+      ],
+      "proposal": "Reuse the existing authenticated image upload and user update APIs; add choose, preview, save and default fallback, and verify persistence across relogin. No new cropper or separate storage service is needed."
+    },
+    {
+      "id": "F02",
+      "priority": "Core usability",
+      "title": "Scan entry is a nonfunctional control",
+      "confirmed": "Browser click shows unsupported message",
+      "impact": "The home search bar advertises scanning but only shows a toast.",
+      "sources": [
+        "src/components/common/SearchBar.vue:45",
+        "src/views/Home.vue:240"
+      ],
+      "proposal": "Remove the scan button, event and unused styling; retain normal search."
+    },
+    {
+      "id": "F03",
+      "priority": "Requested presentation cleanup",
+      "title": "Middle-dot separators in fixed UI text",
+      "confirmed": "Source inventory plus two visible occurrences on the isolated profile page",
+      "impact": "Labels, counts, detail metadata and browser titles do not follow the requested wording style.",
+      "sources": [
+        {
+          "file": "src/router/index.ts",
+          "lines": [
+            74,
+            80,
+            86
+          ]
+        },
+        {
+          "file": "src/views/AdminReports.vue",
+          "lines": [
+            9,
+            10,
+            12,
+            33,
+            41
+          ]
+        },
+        {
+          "file": "src/views/ForumList.vue",
+          "lines": [
+            13
+          ]
+        },
+        {
+          "file": "src/views/Home.vue",
+          "lines": [
+            133
+          ]
+        },
+        {
+          "file": "src/views/Login.vue",
+          "lines": [
+            149
+          ]
+        },
+        {
+          "file": "src/views/MyProducts.vue",
+          "lines": [
+            8
+          ]
+        },
+        {
+          "file": "src/views/MyReports.vue",
+          "lines": [
+            9
+          ]
+        },
+        {
+          "file": "src/views/PostDetail.vue",
+          "lines": [
+            7
+          ]
+        },
+        {
+          "file": "src/views/ProductDetail.vue",
+          "lines": [
+            35,
+            40
+          ]
+        },
+        {
+          "file": "src/views/Profile.vue",
+          "lines": [
+            44,
+            45,
+            46,
+            163
+          ]
+        },
+        {
+          "file": "src/views/Publish.vue",
+          "lines": [
+            27,
+            131
+          ]
+        },
+        {
+          "file": "src/views/Register.vue",
+          "lines": [
+            187,
+            193
+          ]
+        },
+        {
+          "file": "src/components/common/LikeButton.vue",
+          "lines": [
+            6
+          ]
+        },
+        {
+          "file": "src/components/common/RelatedContent.vue",
+          "lines": [
+            34,
+            36
+          ]
+        },
+        {
+          "file": "src/components/common/ReportAction.vue",
+          "lines": [
+            7
+          ]
+        },
+        {
+          "file": "src/components/product/ProductCard.vue",
+          "lines": [
+            28
+          ]
+        }
+      ],
+      "proposal": "Replace fixed UI separators with ordinary Chinese punctuation or separate elements. Preserve user-created content, original screenshots and historical sprint records."
+    },
+    {
+      "id": "F04",
+      "priority": "Before public release",
+      "title": "Cloud startup omits tag seeding and legacy column upgrade",
+      "confirmed": "Static cloud startup inspection; isolated create_all yields zero tags versus ten after seed_tags",
+      "impact": "A new cloud database can show an empty shared-tag catalog. Reusing an Alpha PostgreSQL schema also requires a backed-up post_type migration; create_all alone does not add this column.",
+      "sources": [
+        "deploy/start.py:36",
+        "deploy/start.py:45",
+        "backend/src/database/init_db.py:17",
+        "backend/src/database/init_db.py:21",
+        "render.yaml:7"
+      ],
+      "proposal": "Seed the maintained tag catalog idempotently during cloud initialization, check legacy schema with an explicit backed-up migration, configure a cloud reviewer and deploy the reviewed final branch. Actual cloud/PostgreSQL verification remains pending."
+    },
+    {
+      "id": "F05",
+      "priority": "Functional correction",
+      "title": "Publisher OFFLINE state remains public",
+      "confirmed": "Isolated API reproduction: status update 200, public list still contains item and public detail returns 200",
+      "impact": "Manual publisher closure/downlisting does not currently remove public discovery. This is distinct from administrator moderation hiding, which already has a separate tested visibility rule.",
+      "sources": [
+        "backend/src/services/product_service.py:64",
+        "backend/src/services/product_service.py:80",
+        "backend/src/services/product_service.py:98"
+      ],
+      "proposal": "Define OFFLINE as not publicly discoverable; preserve owner/admin management and historical transaction access. Keep it distinct from SOLD and administrator moderation."
+    },
+    {
+      "id": "F06",
+      "priority": "Functional correction",
+      "title": "My Products cannot reach publications beyond the first hundred",
+      "confirmed": "Isolated database with 105 owner products: stats=105, management list=100",
+      "impact": "Older publications cannot be reached from the owner management page.",
+      "sources": [
+        "backend/src/routers/users.py:50",
+        "backend/src/routers/users.py:55",
+        "src/views/MyProducts.vue:37"
+      ],
+      "proposal": "Add owner-list pagination or load-more and keep the actual total consistent with Profile."
+    },
+    {
+      "id": "F07",
+      "priority": "Small boundary correction",
+      "title": "Profile schema permits invalid nulls and whitespace",
+      "confirmed": "username/email/avatar null each return 500; a two-space username returns 200",
+      "impact": "Malformed API edits produce server errors or an invisible username. Normal settings controls reject some inputs before submission, so this is not a claim that every ordinary save fails.",
+      "sources": [
+        "backend/src/schemas/user.py:19",
+        "backend/src/services/user_service.py:36"
+      ],
+      "proposal": "Reject nulls for nonnullable fields, trim and validate usernames, validate the avatar reference; return a normal 422 response."
+    },
+    {
+      "id": "F08",
+      "priority": "Minor consistency",
+      "title": "Product search uses SQL wildcard semantics",
+      "confirmed": "Searching literal percent returns 100 nonmatching-title products; forum search escapes the same input",
+      "impact": "Unusual searches can return unrelated products.",
+      "sources": [
+        "backend/src/services/product_service.py:74",
+        "backend/src/services/forum_service.py:43"
+      ],
+      "proposal": "Reuse the literal-substring escaping already implemented for forum search."
+    },
+    {
+      "id": "F09",
+      "priority": "Optional improvement",
+      "title": "Price order applies only to loaded products",
+      "confirmed": "Source inspection; UI already labels the option as per-page price order",
+      "impact": "The globally cheapest match may be on a later page. This is an existing scope limit, not a misleading global-sort claim.",
+      "sources": [
+        "src/views/IdleMarket.vue:50",
+        "src/views/IdleMarket.vue:133"
+      ],
+      "proposal": "If needed, add server-side price ordering before pagination. Defer it behind the missing core controls."
+    }
+  ],
+  "optional_extensions": [
+    "More than one product photo, only if required by real user feedback",
+    "Change-password flow with current-password verification, if time remains"
+  ],
+  "existing_work_retained": [
+    "Real server-backed selling/wanted and forum workflows",
+    "Persisted shared tags and bidirectional related resources",
+    "Private reporting and administrator upheld/dismissed/restoration workflow",
+    "Existing authentication, upload format checks and ownership checks"
+  ],
+  "middle_dot_source_files": 16,
+  "middle_dot_source_lines": 29
+}

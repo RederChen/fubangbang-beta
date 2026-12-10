@@ -1,8 +1,0 @@
-PASS ZIP4-01-version-entry: The extracted build identified Sprint 4 and opened login from the report entry.
-PASS ZIP4-02-login-return: Login restored the requested report source.
-PASS ZIP4-03-wanted-report: The fresh backend returned the saved receipt and pending status.
-PASS ZIP4-04-guide-report: The extracted package saved both target types.
-PASS ZIP4-05-duplicate: The duplicate reused the saved record; the count remained two.
-PASS ZIP4-06-own-history: The private history and its navigation were present in the extracted build.
-PASS ZIP4-07-editor-scroll: The bottom of the form and its fixed publish action were reachable.
-PASS ZIP4-08-editor-publish: The newly published post was retrieved from the extracted backend.

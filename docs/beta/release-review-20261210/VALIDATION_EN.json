@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "application_source_unchanged": true,
+  "original_upload_objects_verified": 204,
+  "identical_canonical_copies_verified": 183,
+  "updated_local_links_verified": 25,
+  "targeted_api_observations": 10,
+  "targeted_browser_pages": 3,
+  "public_deployment_tested": false
+}

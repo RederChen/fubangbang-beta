@@ -1,0 +1,10 @@
+{
+  "result": "CONFIRMED",
+  "scope": "Three new targeted UI diagnostics against a disposable database and the unchanged compiled Sprint 5 application; not a new full regression suite.",
+  "avatar_click_navigates": false,
+  "settings_file_inputs": 0,
+  "scan_only_displays_unsupported_message": true,
+  "profile_middle_dot_count": 2,
+  "runtime_errors": [],
+  "production_data_touched": false
+}

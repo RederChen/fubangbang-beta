@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "application_commit": "53519a3",
+  "mode": "Isolated in-memory database, targeted diagnostic probes, no production data",
+  "observations": [
+    {
+      "name": "schema_create_without_catalog_seed",
+      "catalog_entries": 0,
+      "scope": "Isolated SQLite models simulate cloud create_all sequence; no live PostgreSQL or cloud service was accessed."
+    },
+    {
+      "name": "local_seeded_catalog",
+      "catalog_entries": 10
+    },
+    {
+      "name": "profile_null_username",
+      "status": 500,
+      "profile_readable_after": true
+    },
+    {
+      "name": "profile_null_email",
+      "status": 500,
+      "profile_readable_after": true
+    },
+    {
+      "name": "profile_null_avatar",
+      "status": 500,
+      "profile_readable_after": true
+    },
+    {
+      "name": "avatar_api_accepts_path_without_file",
+      "status": 200,
+      "image_status": 404
+    },
+    {
+      "name": "my_products_limit",
+      "database_published_count": 105,
+      "returned_items": 100
+    },
+    {
+      "name": "owner_offline_public_visibility",
+      "status_change": 200,
+      "still_in_public_list": true,
+      "public_detail_status": 200
+    },
+    {
+      "name": "literal_search_wildcard",
+      "product_matches_for_percent": 100,
+      "guide_matches_for_percent": 0,
+      "actual_titles_have_percent": false
+    },
+    {
+      "name": "profile_whitespace_username",
+      "status": 200,
+      "saved_value": "  "
+    }
+  ]
+}

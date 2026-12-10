@@ -1,3 +1,0 @@
-...................                                                      [100%]
-- generated xml file: C:\Users\hp\Documents\Codex\2026-12-02\https-bbs-csdn-net-topics-620628430-5\work\fubangbang-beta-git\docs\beta\sprint5\checks\delivery.xml -
-19 passed in 0.40s
