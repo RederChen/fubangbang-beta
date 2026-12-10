@@ -1,14 +1,14 @@
 # CampusLink Render 与 Supabase 部署
 
-2026-10-30：固定网站已上线。消息与点赞更新仅新增 `notifications`、`product_likes`、`post_likes` 表；原有账号、商品、帖子、交易、图片不清空，环境变量不变。保持 `CAMPUSLINK_INITIALIZE_SCHEMA=true`，启动时自动创建缺失表。新提醒只针对新版上线后发生的操作。
+当前发布候选为 `beta-release`。本轮已更新部署配置和本机验收，尚未完成真实公网及PostgreSQL环境验收。旧版网站的历史上线记录不代表本次代码已部署。
 
-新版验收补充：双账号预订/处理通知、帖子评论通知、两种点赞与取消、消息权限、未读数量、已读保留和消息详情跳转。网页可见时每 30 秒检查新消息，当前不提供网页关闭后的系统推送。
+启动会新增商品多图和账号登录版本两张表，并初始化主题标签。既有数据库若缺少 `products.post_type`，启动将明确停止；先备份，再按照原有求购功能升级流程迁移，不能直接跳过版本检查。已有字段和业务记录不清空。
 
 这是配套前后端的部署源码，基于 Aurowisp/Frontend、Aurowisp/Backend 的原交付成果以及后续集成和论坛开发。具体来源版本记录在 `UPSTREAM.json`。原开发仓库分别维护；这个仓库用于统一部署，不包含本机数据库、上传文件、私密配置或 Git 历史。
 
 ## Render 页面选择
 
-选择 Web Service，连接本仓库，分支 `main`。运行环境选择 **Docker**，Dockerfile Path 为 `deploy/Dockerfile`，构建上下文为仓库根目录。不要设置 Root Directory 为 backend；前端也需要参与构建。
+选择 Web Service，连接本仓库，分支 `beta-release`。运行环境选择 **Docker**，Dockerfile Path 为 `deploy/Dockerfile`，构建上下文为仓库根目录。不要设置 Root Directory 为 backend；前端也需要参与构建。
 
 Region 可选 Singapore，实例选 **Free**。Health Check Path 为 `/api/health`。Docker Command、Build Command、Start Command 使用 Dockerfile 默认值。若使用 Blueprint，可读取根目录 `render.yaml`，但不要再另建重复服务。
 
@@ -18,6 +18,7 @@ Region 可选 Singapore，实例选 **Free**。Health Check Path 为 `/api/healt
 
 | 名称 | 值 |
 | --- | --- |
+| `CAMPUSLINK_ADMIN_USER_IDS` | 专门注册的审核账号ID，逗号分隔；设置后重启服务，普通账号不拥有审核权限 |
 | `CAMPUSLINK_APP_ENV` | `production` |
 | `CAMPUSLINK_DEBUG` | `false` |
 | `CAMPUSLINK_AUTO_CREATE_TABLES` | `false` |
@@ -45,7 +46,7 @@ Render Free 可能休眠，唤醒需要等待；Supabase Free 有存储和流量
 
 ## 验收
 
-部署完成后检查：健康接口、首页和子路径刷新、注册登录、上传图片、发布商品、收藏预订、论坛与评论。重启 Render 服务后再次读取此前的图片，以验证云端持久化。不能只以首页可打开判断完成。
+部署完成后检查：健康接口、首页和子路径刷新、注册登录、上传图片、发布商品、收藏预订、论坛与评论、头像更换、商品多图、修改密码和举报审核。改密后验证旧密码及旧登录失效；重启后验证新密码、图片和审核历史保留。重启 Render 服务后再次读取此前的图片，以验证云端持久化。不能只以首页可打开判断完成。
 
 本机已覆盖上传权限、云存储请求、存储失败、不回退临时磁盘、私有桶、密钥不进入响应、密码特殊字符编码和 TLS 配置。真正的 Docker Linux 构建及真实 Supabase 接口仍须在 Render 首次部署时验证；未取得密钥前不得标记公网部署完成。
 

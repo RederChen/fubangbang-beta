@@ -24,7 +24,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="sparkle-icon">
           <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="audit-text">让闲置流动起来 · 保存成功后即可在闲置列表查看</span>
+        <span class="audit-text">让闲置流动起来，保存成功后即可在闲置列表查看</span>
       </div>
 
       <!-- 发布成功提示横幅 -->
@@ -49,7 +49,7 @@
             <span class="tag-pill">建议实拍</span>
           </div>
           <span class="photo-counter">
-            <strong class="count-num">{{ photoList.length }}</strong>/1
+            <strong class="count-num">{{ photoList.length }}</strong>/6
           </span>
         </div>
 
@@ -71,6 +71,7 @@
               </svg>
             </div>
             <span class="slot-label">{{ index === 0 ? '封面图' : `商品图 ${index + 1}` }}</span>
+            <button v-if="index > 0" type="button" class="set-cover-btn" :disabled="uploading || isSubmitting" @click="movePhoto(index, -index)">设为封面</button>
             <button
               type="button"
               class="remove-photo-btn"
@@ -86,7 +87,7 @@
 
           <!-- 尚未选择封面时显示 -->
           <div
-            v-if="photoList.length < 1"
+            v-if="photoList.length < 6"
             class="photo-slot empty"
             @click="triggerFileInput"
           >
@@ -103,8 +104,8 @@
           <button
             type="button"
             class="multi-add-btn"
-            :class="{ disabled: photoList.length >= 1 }"
-            :disabled="photoList.length >= 1"
+            :class="{ disabled: photoList.length >= 6 }"
+            :disabled="photoList.length >= 6 || uploading || isSubmitting"
             @click="triggerFileInput"
           >
             <div class="multi-icon-circle">
@@ -115,7 +116,7 @@
                 <path d="m22 14-3.5-3.5a2 2 0 0 0-2.8 0L6 20" stroke-width="2"/>
               </svg>
             </div>
-            <span class="multi-text">{{ photoList.length >= 1 ? '已选封面' : '选择封面' }}</span>
+            <span class="multi-text">{{ photoList.length >= 6 ? '已选6张' : '选择图片' }}</span>
           </button>
         </div>
 
@@ -123,13 +124,14 @@
         <input
           ref="fileInputRef"
           type="file"
+          multiple
           accept="image/jpeg,image/png,image/webp"
           class="hidden-file-input"
           @change="onFilesSelected"
         />
 
-        <p class="section-hint">每件商品保存 1 张封面 · JPEG / PNG / WebP，最大 5 MB</p>
-        <p v-if="uploading" role="status">正在上传封面，请稍候…</p>
+        <p class="section-hint">最多6张，第一张为封面。支持JPEG、PNG、WebP，每张不超过5 MB。</p>
+        <p v-if="uploading" role="status">正在上传图片，请稍候…</p>
         <p v-if="errors.photos" class="error-text">{{ errors.photos }}</p>
       </section>
 
@@ -339,7 +341,7 @@ const categories = productCategories;
 const campusList = campusChoices;
 const errors = reactive({ photos: '', title: '', price: '', category: '' });
 const isSubmitting = ref(false);
-const { photoList, uploading, triggerFileInput, onFilesSelected, removePhoto, setCover }
+const { photoList, uploading, triggerFileInput, onFilesSelected, removePhoto, setImages, movePhoto }
   = useProductCover({ fileInputRef, isSubmitting, error: toRef(errors, 'photos') });
 const initialLoading = ref(false);
 const loadError = ref('');
@@ -357,7 +359,7 @@ function saveDraft() {
   try {
     localStorage.setItem(draftKey.value, JSON.stringify({ post_type: postType.value, title: title.value, description: description.value, price: price.value,
       category: selectedCategory.value, campus: selectedCampus.value, location: locationDetail.value,
-      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '', tag_ids: selectedTags.value }));
+      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '', images: photoList.value.map(p => p.url), tag_ids: selectedTags.value }));
     showToastMsg('草稿已保存到本机，下次发布时可继续编辑');
   } catch { showToastMsg('草稿保存失败，请检查浏览器存储空间'); }
 }
@@ -375,7 +377,7 @@ async function loadExisting() {
     price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
     selectedCategory.value = item.category;
     selectedTags.value = (item.tags || []).map(tag => tag.id);
-    setCover(hasProductImage(item) ? item.image_url : null);
+    setImages(hasProductImage(item) ? (item.image_urls?.length ? item.image_urls : [item.image_url]) : []);
     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
     locationDetail.value = (item.location || '').replace(`福州大学${selectedCampus.value}`, '').trim();
     acceptBargain.value = !description.value.includes('不接受议价');
@@ -397,11 +399,12 @@ async function handleSubmit() {
     const payload = {
       title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
       price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '',
+      image_urls: photoList.value.map(p => p.url),
       tag_ids: selectedTags.value,
       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
     };
     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
-    if (!isEdit.value) localStorage.removeItem(draftKey.value);
+    if (!isEdit.value) { try { localStorage.removeItem(draftKey.value); } catch { /* The server save already succeeded. */ } }
     publishedSuccess.value = true;
     await router.replace({ path: `/product/${saved.id}`, query: detailContext(route.query) });
   } catch (error) { submitError.value = errorMessage(error); }
@@ -420,7 +423,8 @@ onMounted(async () => {
     selectedTags.value = Array.isArray(data.tag_ids) ? [...new Set(data.tag_ids.filter((id: unknown) => typeof id === 'number' && Number.isInteger(id) && id > 0))].slice(0, 3) as number[] : [];
     locationDetail.value = typeof data.location === 'string' ? data.location : '';
     acceptBargain.value = data.acceptBargain !== false;
-    setCover(typeof data.image === 'string' && data.image.startsWith('/api/uploads/') ? data.image : null);
+    const draftImages = Array.isArray(data.images) ? data.images : [data.image];
+    setImages(draftImages.filter((url: unknown): url is string => typeof url === 'string' && /^\/api\/uploads\/[a-f0-9]{32}\.webp$/.test(url)));
     showToastMsg('已恢复本机草稿');
   } catch { showToastMsg('本机草稿无法读取，请重新填写'); }
 });
@@ -428,6 +432,7 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 
 <style scoped>
+.set-cover-btn{position:absolute;left:4px;bottom:4px;min-height:32px;padding:4px 8px;background:#fff;color:var(--color-primary-dark);border-radius:8px;font-size:11px;z-index:2}
 .publish-type-choice { display: flex; gap: var(--space-sm); }
 .publish-type-choice button { flex: 1; min-height: 44px; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); color: var(--color-text-main); }
 .publish-type-choice button[aria-pressed="true"] { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); }

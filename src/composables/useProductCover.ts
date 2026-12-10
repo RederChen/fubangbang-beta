@@ -25,25 +25,34 @@ export function useProductCover({ fileInputRef, isSubmitting, error }: ProductCo
     photoList.value = url === null ? [] : [{ url }];
   }
 
+  function setImages(urls: string[]) { photoList.value = [...new Set(urls)].slice(0, 6).map(url => ({ url })); }
+  function movePhoto(index: number, delta: number) {
+    const target = index + delta;
+    if (isBusy() || target < 0 || target >= photoList.value.length) return;
+    const [item] = photoList.value.splice(index, 1);
+    photoList.value.splice(target, 0, item);
+  }
+
   function triggerFileInput() {
     if (!isBusy()) fileInputRef.value?.click();
   }
 
   async function onFilesSelected(event: Event) {
     const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    if (!file) return;
+    const files = [...(input.files || [])];
+    if (!files.length) return;
     // Clear even a rejected selection so the same file can be selected again.
     input.value = '';
     if (isBusy()) return;
-    if (!COVER_MIME_TYPES.includes(file.type) || file.size > MAX_COVER_BYTES) {
+    if (files.length + photoList.value.length > 6) { error.value = '每件商品最多上传6张图片'; return; }
+    if (files.some(file => !COVER_MIME_TYPES.includes(file.type) || !file.size || file.size > MAX_COVER_BYTES)) {
       error.value = '请选择 5 MB 以内的 JPEG、PNG 或 WebP 图片';
       return;
     }
     uploading.value = true;
     error.value = '';
     try {
-      setCover(await uploadImage(file));
+      for (const file of files) photoList.value.push({ url: await uploadImage(file) });
     } catch (cause) {
       error.value = errorMessage(cause);
     } finally {
@@ -62,5 +71,7 @@ export function useProductCover({ fileInputRef, isSubmitting, error }: ProductCo
     onFilesSelected,
     removePhoto,
     setCover,
+    setImages,
+    movePhoto,
   };
 }

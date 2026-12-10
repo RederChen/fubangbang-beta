@@ -39,23 +39,6 @@
         </svg>
       </button>
 
-      <!-- 右侧扫一扫图标 -->
-      <button
-        type="button"
-        class="scan-action-btn"
-        @click.stop="handleScanClick"
-        title="扫一扫"
-      >
-        <svg class="scan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <!-- 四角扫描框 -->
-          <path d="M4 8V5a1 1 0 0 1 1-1h3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M16 4h3a1 1 0 0 1 1 1v3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M4 16v3a1 1 0 0 0 1 1h3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M16 20h3a1 1 0 0 0 1-1v-3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- 中间扫描横线 -->
-          <line x1="7" y1="12" x2="17" y2="12" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
     </div>
   </div>
 </template>
@@ -79,7 +62,6 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: string): void;
   (e: 'search', keyword: string): void;
   (e: 'click'): void;
-  (e: 'scan'): void;
 }>();
 
 const internalValue = ref(props.modelValue);
@@ -121,9 +103,6 @@ const handleSearch = () => {
   emit('search', internalValue.value);
 };
 
-const handleScanClick = () => {
-  emit('scan');
-};
 </script>
 
 <style scoped>
@@ -204,26 +183,4 @@ const handleScanClick = () => {
   height: 14px;
 }
 
-.scan-action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  color: var(--color-primary);
-  border-radius: 50%;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-  flex-shrink: 0;
-  margin-left: 2px;
-}
-
-.scan-action-btn:active {
-  transform: scale(0.92);
-  background-color: var(--color-primary-light);
-}
-
-.scan-icon {
-  width: 20px;
-  height: 20px;
-}
 </style>

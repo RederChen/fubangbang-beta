@@ -37,12 +37,17 @@ def main():
         from sqlalchemy import text
         from src.database.base import Base
         from src.database.session import engine
+        from src.database.wanted_migration import needs_wanted_upgrade
+        from src.services.tag_service import seed_tags
         import src.models
+        if needs_wanted_upgrade(engine):
+            raise RuntimeError('Back up the existing database and run the explicit upgrade-wanted migration before deployment')
         print('Cloud startup: connecting to database and initializing schema.', flush=True)
         # Only adds absent model tables. Never seeds accounts or alters columns.
         with engine.begin() as connection:
             connection.execute(text("SELECT pg_advisory_xact_lock(729145820)"))
             Base.metadata.create_all(connection)
+        seed_tags(engine)
         print('Cloud schema initialization completed; no demo accounts seeded.', flush=True)
     port = int(os.environ.get('PORT', '10000'))
     if not 1 <= port <= 65535:

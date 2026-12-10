@@ -6,10 +6,10 @@
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <template v-else-if="detail">
       <article class="moderation-card">
-        <div class="heading"><strong>#{{ detail.id }} · {{ detail.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="status">{{ reportStatusLabels[detail.status] }}</span></div>
-        <h2>{{ detail.target_title }}</h2><p>举报人：{{ detail.reporter_name }} · {{ forumDate(detail.created_at) }}</p>
+        <div class="heading"><strong>#{{ detail.id }}，{{ detail.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="status">{{ reportStatusLabels[detail.status] }}</span></div>
+        <h2>{{ detail.target_title }}</h2><p>举报人：{{ detail.reporter_name }}，{{ forumDate(detail.created_at) }}</p>
         <p>原因：{{ reasonLabels[detail.reason] }}</p><p class="preserve">{{ detail.description || '未填写补充说明' }}</p>
-        <template v-if="detail.processing_note"><h3>处理结果</h3><p class="preserve">{{ detail.processing_note }}</p><p>处理人：{{ detail.reviewer_name }} · {{ forumDate(detail.reviewed_at || '') }}</p></template>
+        <template v-if="detail.processing_note"><h3>处理结果</h3><p class="preserve">{{ detail.processing_note }}</p><p>处理人：{{ detail.reviewer_name }}，{{ forumDate(detail.reviewed_at || '') }}</p></template>
       </article>
       <article class="moderation-card">
         <h2>原内容核对</h2><p>{{ !detail.target_exists ? '原内容已删除，历史举报仍保留。' : detail.target_hidden ? '原内容已下架，当前不对外展示。' : '原内容当前正常展示。' }}</p>
@@ -30,7 +30,7 @@
         <label class="field">恢复说明（5–1000 字）<textarea v-model="restoreNote" aria-label="恢复说明" rows="3" maxlength="1000" :disabled="sending" /></label>
         <p v-if="restoreError" role="alert" class="error">{{ restoreError }}</p><button class="primary" :disabled="sending" type="submit">{{ sending ? '正在保存…' : '确认恢复内容' }}</button>
       </form>
-      <article class="moderation-card"><h2>审核与内容操作历史</h2><p v-if="!detail.audit.length" class="hint">尚无审核操作。</p><section v-for="entry in detail.audit" :key="entry.id" class="audit"><strong>{{ auditLabel(entry.action) }}</strong><p>{{ entry.actor_name }} · {{ forumDate(entry.created_at) }}</p><p class="preserve">{{ entry.note }}</p><p class="hint">{{ entry.hidden_before ? '下架' : '正常' }} → {{ entry.hidden_after ? '下架' : '正常' }}</p></section></article>
+      <article class="moderation-card"><h2>审核与内容操作历史</h2><p v-if="!detail.audit.length" class="hint">尚无审核操作。</p><section v-for="entry in detail.audit" :key="entry.id" class="audit"><strong>{{ auditLabel(entry.action) }}</strong><p>{{ entry.actor_name }}，{{ forumDate(entry.created_at) }}</p><p class="preserve">{{ entry.note }}</p><p class="hint">{{ entry.hidden_before ? '下架' : '正常' }} → {{ entry.hidden_after ? '下架' : '正常' }}</p></section></article>
     </template>
     <template v-else>
       <form class="moderation-filters" @submit.prevent="applyFilters">
@@ -38,7 +38,7 @@
         <label>内容类型<select v-model="kind"><option value="">全部类型</option><option value="PRODUCT">物品／求购</option><option value="GUIDE">攻略帖子</option></select></label><button class="primary">筛选</button>
       </form>
       <p class="hint">共 {{ total }} 条举报</p><p v-if="!items.length" class="moderation-card">暂无符合条件的举报。</p>
-      <article v-for="item in items" :key="item.id" class="moderation-card" :data-report-id="item.id"><div class="heading"><strong>#{{ item.id }} · {{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="status">{{ reportStatusLabels[item.status] }}</span></div><h2>{{ item.target_title }}</h2><p>{{ reasonLabels[item.reason] }}</p><time>{{ forumDate(item.created_at) }}</time><RouterLink class="review-link" :to="{ path: `/admin/reports/${item.id}`, query: listQuery }">查看并审核</RouterLink></article>
+      <article v-for="item in items" :key="item.id" class="moderation-card" :data-report-id="item.id"><div class="heading"><strong>#{{ item.id }}，{{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="status">{{ reportStatusLabels[item.status] }}</span></div><h2>{{ item.target_title }}</h2><p>{{ reasonLabels[item.reason] }}</p><time>{{ forumDate(item.created_at) }}</time><RouterLink class="review-link" :to="{ path: `/admin/reports/${item.id}`, query: listQuery }">查看并审核</RouterLink></article>
       <nav v-if="total > 10" class="pagination" aria-label="审核列表分页"><button :disabled="page <= 1" @click="changePage(page - 1)">上一页</button><span>第 {{ page }} / {{ Math.ceil(total / 10) }} 页</span><button :disabled="page * 10 >= total" @click="changePage(page + 1)">下一页</button></nav>
     </template>
   </div>
@@ -86,10 +86,11 @@ async function submitReview(){
 async function restore(){
  if(sending.value||!detail.value?.moderation_id)return;restoreError.value='';
  const text=restoreNote.value.trim();if([...text].length<5){restoreError.value='请填写至少 5 个字的恢复说明';return;}
- const fingerprint=JSON.stringify([detail.value.moderation_id,detail.value.target_version,text]);if(fingerprint!==restoreFingerprint){restoreFingerprint=fingerprint;restoreKey=crypto.randomUUID();}
+ const fingerprint=JSON.stringify([detail.value.moderation_id,detail.value.target_version,text]);if(fingerprint!==restoreFingerprint){restoreFingerprint=fingerprint;restoreKey=createRequestId();}
  sending.value=true;writeController=new AbortController();
  try{await restoreModeratedContent(detail.value.moderation_id,{note:text,expected_version:detail.value.target_version,request_id:restoreKey},writeController.signal);success.value='内容已恢复，历史审核记录仍保留。';await load();}catch(e){if(!writeController.signal.aborted)restoreError.value=errorMessage(e);}finally{sending.value=false;}
 }
+function createRequestId(){ if(typeof crypto.randomUUID==='function')return crypto.randomUUID(); const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const hex=[...bytes].map(n=>n.toString(16).padStart(2,'0')).join('');return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;}
 function auditLabel(action:string){return ({UPHELD_HIDE:'举报成立并下架',UPHELD_KEEP:'举报成立，仅记录',DISMISSED_KEEP:'驳回举报',RESTORE:'恢复内容'} as Record<string,string>)[action]||action;}
 watch(()=>route.fullPath,()=>{success.value='';void load();},{immediate:true});
 onUnmounted(()=>{controller?.abort();writeController?.abort();});

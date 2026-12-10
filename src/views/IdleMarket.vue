@@ -47,7 +47,7 @@
             :class="{ 'is-active': sortBy === 'price-asc' }"
             @click="sortBy = 'price-asc'"
           >
-            本页价格最低
+            价格从低到高
           </button>
         </div>
       </div>
@@ -121,7 +121,7 @@ const activeCategory = computed({
 const activeCampus = computed({ get: () => validCampus(route.query.campus), set: value => updateFilters({ campus: value || undefined }) });
 const activeTag = computed(() => typeof route.query.tag_id === 'string' && /^[1-9]\d*$/.test(route.query.tag_id) ? route.query.tag_id : '');
 const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
-const sortBy = ref<'latest' | 'price-asc'>('latest');
+const sortBy = computed<'latest' | 'price-asc'>({ get: () => route.query.sort === 'price-asc' ? 'price-asc' : 'latest', set: value => updateFilters({ sort: value === 'latest' ? undefined : value }) });
 const toastMessage = ref('');
 const allProducts = ref<Product[]>([]);
 const loading = ref(false);
@@ -130,8 +130,7 @@ const hasMore = ref(false);
 let page = 1;
 let sequence = 0;
 let controller: AbortController | undefined;
-const filteredList = computed(() => sortBy.value === 'price-asc'
-  ? [...allProducts.value].sort((a, b) => a.price - b.price) : allProducts.value);
+const filteredList = computed(() => allProducts.value);
 async function load(append = false) {
   const current = ++sequence;
   controller?.abort();
@@ -142,7 +141,7 @@ async function load(append = false) {
   const requestedPage = append ? page + 1 : 1;
   try {
     const items = await getProductList({ post_type: activeType.value || undefined, keyword: String(route.query.keyword || '').trim(), category: activeCategory.value,
-      campus: activeCampus.value || undefined, tag_id: activeTag.value ? Number(activeTag.value) : undefined, page: requestedPage, page_size: 20 }, controller.signal);
+      campus: activeCampus.value || undefined, tag_id: activeTag.value ? Number(activeTag.value) : undefined, page: requestedPage, page_size: 20, sort: sortBy.value }, controller.signal);
     if (sequence !== current) return;
     allProducts.value = append ? [...allProducts.value, ...items] : items;
     page = requestedPage;
@@ -154,7 +153,7 @@ function search() {
   if (String(route.query.keyword || '') === keyword.value.trim()) void load();
   else updateFilters({ keyword: keyword.value.trim() || undefined });
 }
-watch(() => [route.query.post_type, route.query.category, route.query.campus, route.query.tag_id, route.query.keyword], () => {
+watch(() => [route.query.post_type, route.query.category, route.query.campus, route.query.tag_id, route.query.keyword, route.query.sort], () => {
   keyword.value = typeof route.query.keyword === 'string' ? route.query.keyword : '';
   void load();
 }, { immediate: true });

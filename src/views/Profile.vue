@@ -3,7 +3,7 @@
     <!-- 顶部个人信息卡片 -->
     <header v-if="user" class="profile-header">
       <div class="user-card">
-        <img :src="user.avatar" :alt="user.username" class="user-avatar" />
+        <RouterLink to="/settings" aria-label="更换头像"><img :src="user.avatar" :alt="user.username" class="user-avatar" @error="fallbackAvatar" /></RouterLink>
         <div class="user-info">
           <div class="user-name-line">
             <h2 class="user-name">{{ user.username }}</h2>
@@ -41,9 +41,9 @@
     <main class="menu-container">
       <div class="menu-group">
         <div class="group-title">交易与互助管理</div>
-        <RouterLink class="menu-item" to="/my-reports"><span class="menu-title">我的举报 · 查看已提交记录</span><span class="version-tag">查看 ›</span></RouterLink>
-        <RouterLink v-if="isAdmin" class="menu-item" to="/admin/reports"><span class="menu-title">举报审核 · 管理员</span><span class="version-tag">处理 ›</span></RouterLink>
-        <RouterLink class="menu-item" to="/notifications"><span class="menu-title">消息中心 · 预订、评论与点赞</span><span class="version-tag">查看 ›</span></RouterLink>
+        <RouterLink class="menu-item" to="/my-reports"><span class="menu-title">我的举报，查看已提交记录</span><span class="version-tag">查看 ›</span></RouterLink>
+        <RouterLink v-if="isAdmin" class="menu-item" to="/admin/reports"><span class="menu-title">举报审核，管理员</span><span class="version-tag">处理 ›</span></RouterLink>
+        <RouterLink class="menu-item" to="/notifications"><span class="menu-title">消息中心，预订、评论与点赞</span><span class="version-tag">查看 ›</span></RouterLink>
         <div class="menu-item" @click="handlePublish">
           <div class="menu-left">
             <div class="menu-icon-box icon-green">
@@ -103,7 +103,7 @@
             </div>
             <span class="menu-title">关于福帮帮 (CampusLink)</span>
           </div>
-          <span class="version-tag">Beta Sprint 5</span>
+          <span class="version-tag">Beta Release</span>
         </div>
 
         <div class="menu-item" @click="handleLogout">
@@ -158,9 +158,10 @@ async function load() {
     counts.value = { published_count: String(stats.published_count), favorites_count: String(stats.favorites_count), order_count: String(stats.order_count), post_count: String(stats.post_count) };
   } catch (error) { loadError.value = errorMessage(error); } finally { loading.value = false; }
 }
+function fallbackAvatar(event: Event) { const image = event.target as HTMLImageElement; const fallback = '/assets/avatars/avatar_cat.png'; if (!image.src.endsWith(fallback)) image.src = fallback; }
 function handlePublish() { void router.push('/publish'); }
 function handleLogout() { session.logout(); void router.replace('/login'); }
-function handleActionTip(_name: string) { toastMessage.value = '福帮帮 · 校园资源互助与二手交易课程项目'; clearTimeout(timer); timer = setTimeout(() => toastMessage.value = '', 2600); }
+function handleActionTip(_name: string) { toastMessage.value = '福帮帮，校园资源互助与二手交易课程项目'; clearTimeout(timer); timer = setTimeout(() => toastMessage.value = '', 2600); }
 onMounted(() => void load());
 onUnmounted(() => clearTimeout(timer));
 </script>

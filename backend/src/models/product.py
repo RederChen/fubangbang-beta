@@ -59,6 +59,9 @@ class Product(Base):
     )
 
     seller: Mapped["User"] = relationship(back_populates="products")
+    images: Mapped[list["ProductImage"]] = relationship(
+        'ProductImage', lazy='selectin', order_by='ProductImage.position', cascade='all, delete-orphan',
+    )
     tags: Mapped[list["Tag"]] = relationship(
         secondary="product_tags", lazy="selectin", order_by="Tag.id", passive_deletes=True,
     )

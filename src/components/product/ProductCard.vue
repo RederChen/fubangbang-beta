@@ -25,7 +25,7 @@
     <!-- 商品信息区 -->
     <div class="product-info">
       <div v-if="!hasProductImage(product)" class="text-post-meta">
-        <span>{{ product.post_type === 'WANTED' ? '求购' : '出售' }} · {{ product.category }}</span>
+        <span>{{ product.post_type === 'WANTED' ? '求购' : '出售' }}，{{ product.category }}</span>
         <span>{{ productStatusLabel(product) }}</span>
       </div>
       <!-- 标题 -->

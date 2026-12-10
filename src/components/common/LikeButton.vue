@@ -3,7 +3,7 @@
     <button type="button" class="like-button" :class="{ liked: state.liked }" :aria-pressed="state.liked"
       :disabled="loading || busy" @click="error ? load() : toggle()">
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 10v11H3V10h4Zm0 0 5-8c2 0 3 2 2 5l-1 3h6c2 0 2 2 2 3l-2 7c0 1-1 1-2 1H7" /></svg>
-      {{ loading ? '加载点赞…' : busy ? '处理中…' : error ? '点赞加载失败，重试' : `${state.liked ? '已赞' : '点赞'} · ${state.count}` }}
+      {{ loading ? '加载点赞…' : busy ? '处理中…' : error ? '点赞加载失败，重试' : `${state.liked ? '已赞' : '点赞'} ${state.count}` }}
     </button>
     <p v-if="error" class="like-error" role="alert">{{ error }}</p>
   </div>

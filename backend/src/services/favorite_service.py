@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from src.core.exceptions import AppError
 from src.models.favorite import Favorite
-from src.models.product import Product
+from src.models.product import Product, ProductStatus
 from src.models.user import User
 from src.schemas.favorite import FavoriteRead
 from src.services.product_service import get_product, serialize_product
@@ -62,7 +62,7 @@ def list_favorites(db: Session, user: User) -> list[FavoriteRead]:
                 selectinload(Favorite.product).selectinload(Product.seller)
             )
             .join(Product, Favorite.product_id == Product.id)
-            .where(Favorite.user_id == user.id, visible("PRODUCT", Product.id))
+            .where(Favorite.user_id == user.id, Product.status != ProductStatus.OFFLINE, visible("PRODUCT", Product.id))
             .order_by(Favorite.created_at.desc())
         ).all()
     )

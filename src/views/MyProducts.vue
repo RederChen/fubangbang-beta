@@ -5,13 +5,14 @@
     <p v-if="actionError" role="alert" class="account-error">{{ actionError }}</p>
     <article v-for="item in items" :key="item.id" class="account-card">
       <h2><router-link :to="`/product/${item.id}`">{{ item.title }}</router-link></h2>
-      <p>{{ item.post_type === 'WANTED' ? '求购' : '出售' }} · {{ productPriceLabel(item) }} · {{ productStatusLabel(item) }}</p>
+      <p>{{ item.post_type === 'WANTED' ? '求购' : '出售' }}，{{ productPriceLabel(item) }}，{{ productStatusLabel(item) }}</p>
       <div class="account-actions">
         <router-link :to="`/product/${item.id}/edit`">编辑</router-link>
         <button v-for="(label, status) in (item.post_type === 'WANTED' ? wantedStatusLabels : statusLabels)" :key="status" type="button" :disabled="busy || status === item.status" @click="setStatus(item, status)">{{ label }}</button>
         <button type="button" class="danger" :disabled="busy" @click="deleting = item">删除</button>
       </div>
     </article>
+    <button v-if="hasMore && !error" class="account-submit" :disabled="loading || busy" @click="load(true)">{{ loading ? '正在加载…' : '加载更多发布' }}</button>
     <AppDialog :open="Boolean(deleting)" title="删除商品" @close="deleting = null">
       <p>确定删除「{{ deleting?.title }}」？相关收藏和交易记录也会被移除，此操作无法撤销。</p>
       <p v-if="deleteError" role="alert" class="account-error">{{ deleteError }}</p>
@@ -30,7 +31,8 @@ const items = ref<Product[]>([]);
 const loading = ref(false), error = ref(''), actionError = ref(''), deleteError = ref('');
 const busy = ref(false);
 const deleting = ref<Product | null>(null);
-async function load() { loading.value = true; error.value = ''; try { items.value = await getMyProducts(); } catch (e) { error.value = errorMessage(e); } finally { loading.value = false; } }
+const hasMore = ref(false); let page = 0;
+async function load(append = false) { if (loading.value) return; loading.value = true; error.value = ''; try { const next = append ? page + 1 : 1; const data = await getMyProducts(next, 20); items.value = append ? [...items.value, ...data] : data; page = next; hasMore.value = data.length === 20; } catch (e) { error.value = errorMessage(e); } finally { loading.value = false; } }
 async function setStatus(item: Product, status: ProductStatus) {
   busy.value = true; actionError.value = '';
   try { const saved = await updateProductStatus(item.id, status); items.value = items.value.map(p => p.id === saved.id ? saved : p); }

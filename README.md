@@ -2,20 +2,22 @@
 
 A campus platform for second-hand sales, wanted items and shared guides.
 
-**Latest candidate: [Beta Sprint 5](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint5).** The `main` branch retains the Sprint 1 implementation; Sprints 2–5 are under integration review. Select `beta-sprint5` to inspect or run the latest code.
+**Latest candidate: [Beta Release follow-up](https://github.com/RederChen/fubangbang-beta/tree/beta-release).** This branch follows the five sprints and adds avatar replacement, product galleries and password changing. The `main` branch retains the Sprint 1 implementation; integration and public deployment are pending. Select `beta-release` for the latest application.
+
+[Release changes, verification and manual acceptance](docs/beta/release/README.md).
 
 ## Start here
 
 | What to review | Link |
 | --- | --- |
-| Latest source and operating instructions | [Sprint 5 branch](https://github.com/RederChen/fubangbang-beta/tree/beta-sprint5) / [Run guide](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/BETA_SPRINT5_MODERATION.md) |
+| Latest source and operating instructions | [Release branch](https://github.com/RederChen/fubangbang-beta/tree/beta-release) / [Release guide](docs/beta/release/README.md) |
 | Test steps, outcomes and screenshots | [Sprint 5 test report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/beta/sprint5/TEST_REPORT_EN.md) |
 | Fresh Windows delivery verification | [Startup, version, port fallback and restart](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/beta/sprint5/delivery/FINAL_DELIVERY_CHECK_EN.json) |
 | Member submissions and original Commits | [Contribution index](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/contributions/README.md) |
 | All sprint evidence and earlier materials | [Documentation index](docs/README.md) |
 | Integration reviews | [Sprint 5 PR #21](https://github.com/RederChen/fubangbang-beta/pull/21) / [Sprint 4 PR #17](https://github.com/RederChen/fubangbang-beta/pull/17) / [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) / [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
 
-## Current candidate
+## Sprint 5 baseline
 
 - Selling and wanted publication, filtering, contact, reservations and owner management.
 - Shared tags, transaction-campus filters and compact search.
@@ -34,14 +36,14 @@ To review reports, register a separate reviewer account, stop the backend, run `
 Use Node.js 24+ and Python 3.11+. First-time dependency setup needs Internet access.
 
 ```text
-git clone --branch beta-sprint5 https://github.com/RederChen/fubangbang-beta.git
+git clone --branch beta-release https://github.com/RederChen/fubangbang-beta.git
 cd fubangbang-beta
 npm ci --no-audit --no-fund
 npm run setup:backend
 npm start
 ```
 
-Open the exact address printed by the launcher. For the separately supplied compiled Sprint 5 ZIP, extract the whole archive and run `START_BETA_SPRINT5.bat`; use its printed versioned address. Private settings, dependencies, databases, user uploads and generated deliveries stay outside Git.
+Open the exact address printed by the launcher. For the separately supplied compiled Beta Release ZIP, extract the whole archive and run `START_BETA_RELEASE.bat`; use its printed versioned address. Private settings, dependencies, databases, user uploads and generated deliveries stay outside Git.
 
 ## Repository layout
 

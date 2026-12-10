@@ -9,6 +9,7 @@ export interface SellerInfo {
 }
 
 export interface Product {
+  image_urls?: string[];
   tags?: SharedTag[];
   id: number;
   post_type?: ProductType;
@@ -94,6 +95,7 @@ export interface UserProfile {
 }
 
 export interface ProductPayload {
+  image_urls?: string[];
   tag_ids?: number[];
   post_type?: ProductType;
   title: string;

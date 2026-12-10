@@ -31,9 +31,9 @@ const entries = computed(() => items.value.map(item => {
   const tags = item.tags?.filter(tag => props.tags?.some(source => source.id === tag.id)) || [];
   if ('seller' in item) return { id: item.id, title: item.title, summary: item.description || item.category,
     image: hasProductImage(item) ? item.image_url : '', tags, path: `/product/${item.id}`,
-    meta: `${productPriceLabel(item)} · ${item.post_type === 'WANTED' ? '求购中' : '出售中'}` };
+    meta: `${productPriceLabel(item)}，${item.post_type === 'WANTED' ? '求购中' : '出售中'}` };
   return { id: item.id, title: item.title, summary: item.summary, image: item.image_url, tags,
-    path: `/forum/${item.id}`, meta: `${item.author.name} · ${item.category || item.tag}` };
+    path: `/forum/${item.id}`, meta: `${item.author.name}，${item.category || item.tag}` };
 }));
 let sequence = 0, controller: AbortController | undefined;
 async function load() {

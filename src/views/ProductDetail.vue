@@ -31,13 +31,14 @@
     <div v-else-if="product" class="detail-scroll-body">
       <!-- 商品大图 -->
       <div v-if="hasProductImage(product)" class="hero-image-box">
-        <img :src="product.image_url" :alt="product.title" class="hero-image" />
-        <span class="category-chip">{{ isWanted ? '求购 · ' : '' }}{{ product.category }}</span>
+        <img :src="productImages[imageIndex]" :alt="`${product.title}，第${imageIndex + 1}张`" class="hero-image" />
+        <div v-if="productImages.length > 1" class="gallery-actions"><button type="button" aria-label="上一张商品图片" @click="imageIndex = (imageIndex + productImages.length - 1) % productImages.length">‹ 上一张</button><span aria-live="polite">{{ imageIndex + 1 }} / {{ productImages.length }}</span><button type="button" aria-label="下一张商品图片" @click="imageIndex = (imageIndex + 1) % productImages.length">下一张 ›</button></div>
+        <span class="category-chip">{{ isWanted ? '求购，' : '' }}{{ product.category }}</span>
       </div>
 
       <!-- 核心信息卡片 -->
       <div class="product-main-card">
-        <p v-if="!hasProductImage(product)" class="text-post-category">{{ isWanted ? '求购' : '出售' }} · {{ product.category }}</p>
+        <p v-if="!hasProductImage(product)" class="text-post-category">{{ isWanted ? '求购' : '出售' }}，{{ product.category }}</p>
         <div class="price-section">
           <div class="price-left">
             <span v-if="!isWanted" class="currency">¥</span>
@@ -49,8 +50,8 @@
         <h1 class="item-title">{{ product.title }}</h1>
         <p class="item-desc">{{ product.description }}</p>
         <TagList :tags="product.tags" />
-        <LikeButton :key="product.id" kind="product" :id="product.id" />
-        <ReportAction :key="`report-${product.id}`" kind="PRODUCT" :target-id="product.id" :title="product.title" :owner-id="product.seller.id" />
+        <LikeButton v-if="product.status !== 'OFFLINE'" :key="product.id" kind="product" :id="product.id" />
+        <ReportAction v-if="product.status !== 'OFFLINE'" :key="`report-${product.id}`" kind="PRODUCT" :target-id="product.id" :title="product.title" :owner-id="product.seller.id" />
 
         <div class="meta-tags">
           <div class="meta-tag-item">
@@ -70,7 +71,7 @@
         </div>
       </div>
 
-      <RelatedContent kind="product" :source-id="product.id" :tags="product.tags" />
+      <RelatedContent v-if="product.status !== 'OFFLINE'" kind="product" :source-id="product.id" :tags="product.tags" />
 
       <!-- 卖家卡片 -->
       <div class="seller-card">
@@ -173,6 +174,8 @@ const route = useRoute();
 const router = useRouter();
 const session = useUserStore();
 const product = ref<Product | null>(null);
+const imageIndex = ref(0);
+const productImages = computed(() => product.value?.image_urls?.length ? product.value.image_urls : product.value?.image_url ? [product.value.image_url] : []);
 const isWanted = computed(() => product.value?.post_type === 'WANTED');
 const loading = ref(false), loadError = ref(''), busy = ref(false);
 const isOwner = computed(() => product.value?.seller.id === session.user?.id);
@@ -191,8 +194,8 @@ async function load() {
     if (!Number.isSafeInteger(id) || id < 1) throw new Error('商品不存在');
     const item = await getProductDetail(id);
     if (sequence !== version) return;
-    product.value = item;
-    if (session.isLoggedIn) {
+    product.value = item; imageIndex.value = 0;
+    if (session.isLoggedIn && item.status !== 'OFFLINE') {
       try { const state = await getFavoriteState(id); if (sequence === version) isFavorited.value = state; }
       catch (error) { if (sequence === version) showToast(errorMessage(error)); }
     }
@@ -232,6 +235,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 </script>
 
 <style scoped>
+.gallery-actions{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;color:#fff;background:#1c2933}.gallery-actions button{min-height:44px;padding:8px 12px;color:#fff}.gallery-actions span{font-size:13px}
 .text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: 12px; font-weight: 600; }
 .product-detail-page {
   width: 100%;

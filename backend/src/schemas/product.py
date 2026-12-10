@@ -7,6 +7,16 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_valida
 from src.models.product import ProductStatus, ProductType
 from src.schemas.user import SellerInfo
 from src.schemas.tag import TagIds, TagRead
+import re
+
+
+def validate_images(values):
+    if len(values) != len(set(values)):
+        raise ValueError('商品图片不能重复')
+    for value in values:
+        if not re.fullmatch(r'/api/uploads/[a-f0-9]{32}\.webp|/assets/[\w/.-]+\.(png|jpg|jpeg|webp)', value) or '..' in value:
+            raise ValueError('请通过图片上传选择商品图片')
+    return values
 
 
 # ECMAScript WhiteSpace + LineTerminator, matching String.prototype.trim().
@@ -30,6 +40,7 @@ def normalize_product_title(value: object) -> str:
 
 
 class ProductCreate(BaseModel):
+    image_urls: list[str] | None = Field(default=None, max_length=6)
     tag_ids: TagIds = Field(default_factory=list)
     model_config = ConfigDict(extra="forbid")
     post_type: ProductType = ProductType.SELLING
@@ -51,6 +62,12 @@ class ProductCreate(BaseModel):
             raise ValueError("出售商品的价格必须大于 0")
         if self.post_type == ProductType.WANTED and 'image_url' not in self.model_fields_set:
             self.image_url = ""
+        if 'image_urls' in self.model_fields_set:
+            if self.image_urls is None:
+                raise ValueError('image_urls 不能为 null')
+            validate_images(self.image_urls)
+            if not self.image_urls and self.post_type == ProductType.SELLING:
+                raise ValueError('出售商品至少需要一张图片')
         return self
 
     @field_validator("category")
@@ -63,6 +80,7 @@ class ProductCreate(BaseModel):
 
 
 class ProductUpdate(BaseModel):
+    image_urls: list[str] | None = Field(default=None, max_length=6)
     tag_ids: TagIds | None = None
     # Type is immutable after creation; unknown or misspelled fields are rejected.
     model_config = ConfigDict(extra="forbid")
@@ -83,13 +101,15 @@ class ProductUpdate(BaseModel):
 
     @model_validator(mode="after")
     def reject_null_required_fields(self):
-        for field in ("price", "category", "image_url", "status", "tag_ids"):
+        for field in ("price", "category", "image_url", "image_urls", "status", "tag_ids"):
             if field in self.model_fields_set and getattr(self, field) is None:
                 raise ValueError(f"{field} 不能为 null")
         if self.category is not None:
             self.category = self.category.strip()
             if not self.category:
                 raise ValueError("分类不能为空")
+        if self.image_urls is not None:
+            validate_images(self.image_urls)
         return self
 
 
@@ -98,6 +118,7 @@ class ProductStatusUpdate(BaseModel):
 
 
 class ProductRead(BaseModel):
+    image_urls: list[str] = Field(default_factory=list)
     tags: list[TagRead] = Field(default_factory=list)
     id: int
     post_type: ProductType = ProductType.SELLING

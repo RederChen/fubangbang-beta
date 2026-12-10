@@ -14,7 +14,6 @@
         placeholder="搜索闲置 / 帖子 / 攻略"
         @click="handleSearchTrigger"
         @search="handleDoSearch"
-        @scan="handleScanTrigger"
       />
     </div>
 
@@ -130,7 +129,7 @@
                 >
                   <img v-if="hasProductImage(p)" :src="p.image_url" :alt="p.title" class="result-thumb" />
                   <div class="result-details">
-                    <span class="result-title">{{ p.post_type === 'WANTED' ? '求购 · ' : '' }}{{ p.title }}</span>
+                    <span class="result-title">{{ p.post_type === 'WANTED' ? '求购，' : '' }}{{ p.title }}</span>
                     <span class="result-price">{{ p.post_type === 'WANTED' ? (p.price ? `预算 ¥${p.price}` : '预算面议') : `¥${p.price}` }}</span>
                   </div>
                 </div>
@@ -221,13 +220,6 @@ const forumLoading = ref(false), forumError = ref('');
 
 const hotKeywords = ['高等数学', 'AirPods', '护眼台灯', '新生报到', '自习室预约', '四六级真题', '电风扇'];
 
-const showToast = (msg: string) => {
-  toastMessage.value = msg;
-  setTimeout(() => {
-    toastMessage.value = '';
-  }, 2200);
-};
-
 const handleSearchTrigger = () => {
   isSearchActive.value = true;
 };
@@ -237,9 +229,6 @@ const handleDoSearch = (keyword: string) => {
   isSearchActive.value = true;
 };
 
-const handleScanTrigger = () => {
-  showToast('暂不支持扫一扫，可使用关键词搜索商品');
-};
 
 const handleProductDetail = (product: Product) => {
   router.push(`/product/${product.id}`);

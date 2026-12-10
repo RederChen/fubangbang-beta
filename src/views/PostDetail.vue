@@ -4,7 +4,7 @@
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <template v-else-if="post">
       <article class="forum-panel">
-        <p class="forum-meta">{{ post.tag }} · {{ forumDate(post.created_at) }}</p><h1 class="forum-title">{{ post.title }}</h1>
+        <p class="forum-meta">{{ post.tag }}，{{ forumDate(post.created_at) }}</p><h1 class="forum-title">{{ post.title }}</h1>
         <div class="forum-author"><img :src="post.author.avatar" alt="" /><span>{{ post.author.name }}</span></div>
         <div v-if="isOwner" class="forum-actions"><RouterLink class="forum-button" :to="{ path: `/forum/${post.id}/edit`, query: detailContext(route.query) }">编辑帖子</RouterLink><button class="forum-button danger" @click="confirmDelete = { kind: 'post', id: post.id }">删除帖子</button></div>
         <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="forum-cover" />

@@ -71,19 +71,19 @@ const routes: RouteRecordRaw[] = [
     path: '/login',
     name: 'Login',
     component: () => import('../views/Login.vue'),
-    meta: { title: '福帮帮 · 登录', showNav: false }
+    meta: { title: '福帮帮，登录', showNav: false }
   },
   {
     path: '/register',
     name: 'Register',
     component: () => import('../views/Register.vue'),
-    meta: { title: '福帮帮 · 注册', showNav: false }
+    meta: { title: '福帮帮，注册', showNav: false }
   },
   {
     path: '/publish',
     name: 'Publish',
     component: () => import('../views/Publish.vue'),
-    meta: { title: '福帮帮 · 发布闲置', showNav: false, requiresAuth: true }
+    meta: { title: '福帮帮，发布闲置', showNav: false, requiresAuth: true }
   },
   {
     path: '/product/:id/edit',

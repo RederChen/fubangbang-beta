@@ -78,10 +78,10 @@ def test_export_manifest_inconsistency_is_rejected(exported):
         delivery.source_snapshot(root)
 
 
-@pytest.mark.parametrize('name', ['START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt', 'START_BETA_SPRINT4.bat', '00_START_HERE_SPRINT4_EN.txt'])
+@pytest.mark.parametrize('name', ['START_BETA_SPRINT2.bat', 'START_BETA_SPRINT3.bat', '00_START_HERE_SPRINT3_EN.txt', 'START_BETA_SPRINT4.bat', '00_START_HERE_SPRINT4_EN.txt', 'START_BETA_SPRINT5.bat', '00_START_HERE_SPRINT5_EN.txt'])
 def test_old_launchers_do_not_enter_the_current_delivery(name):
     assert not delivery.included(name)
-    assert delivery.included('START_BETA_SPRINT5.bat')
+    assert delivery.included('START_BETA_RELEASE.bat')
     assert delivery.included('CONFIGURE_ADMIN.bat')
 
 

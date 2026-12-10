@@ -146,7 +146,7 @@
         与
         <a href="javascript:void(0)" @click.prevent="showToastMsg('演示：福帮帮隐私政策')">《隐私政策》</a>
       </p>
-      <p class="copyright-text">Fubangbang · 福州大学校园互助平台</p>
+      <p class="copyright-text">Fubangbang，福州大学校园互助平台</p>
     </footer>
 
     <!-- 全局轻提示 Toast -->

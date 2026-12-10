@@ -184,13 +184,13 @@
         <svg class="auth-icon" viewBox="0 0 20 20" fill="currentColor">
           <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a10.912 10.912 0 01.352 1.897 10.94 10.94 0 00-1.6 3.193 1 1 0 00.957 1.359h10.082a1 1 0 00.957-1.359 10.94 10.94 0 00-1.6-3.193 10.912 10.912 0 01.352-1.897l2.644-1.131a1 1 0 000-1.84l-7-3zM3.31 16.5A11.966 11.966 0 0010 18a11.966 11.966 0 006.69-1.5H3.31z"/>
         </svg>
-        <span>校园互助平台 · 请使用真实、可联系的邮箱</span>
+        <span>校园互助平台，请使用真实、可联系的邮箱</span>
       </div>
     </main>
 
     <!-- 底部版权 -->
     <footer class="register-footer">
-      <p class="copyright-text">Fubangbang · 福州大学校园互助平台</p>
+      <p class="copyright-text">Fubangbang，福州大学校园互助平台</p>
     </footer>
 
     <!-- 全局 Toast -->
