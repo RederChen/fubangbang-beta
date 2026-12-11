@@ -122,7 +122,7 @@ const handleClick = () => {
 }
 
 .card-title {
-  font-size: 14.5px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: #1E293B;
   letter-spacing: -0.2px;
@@ -138,7 +138,7 @@ const handleClick = () => {
 }
 
 .card-subtitle {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #64748B;
   overflow-wrap: anywhere;
   line-height: 1.5;

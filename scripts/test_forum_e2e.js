@@ -16,7 +16,7 @@ export async function testForum({ seller, buyer, pageIn, browser, go, at, fill, 
   await fill(seller, '[aria-label="帖子标题"]', title);
   await fill(seller, '[aria-label="帖子正文"]', content);
   await seller.select('[aria-label="帖子分类"]', '学习');
-  await (await seller.$('[aria-label="帖子封面"]')).uploadFile(path.resolve('public/assets/images/forum_library.png'));
+  await (await seller.$('[aria-label="帖子图片"]')).uploadFile(path.resolve('public/assets/images/forum_library.png'));
   await seller.waitForFunction(() => document.querySelector('.forum-cover')?.naturalWidth > 0);
   await clickText(seller, 'button', '存草稿');
   await bodyContains(seller, '草稿已保存');

@@ -14,7 +14,6 @@
         placeholder="搜索闲置 / 帖子 / 攻略"
         @click="handleSearchTrigger"
         @search="handleDoSearch"
-        @scan="handleScanTrigger"
       />
     </div>
 
@@ -130,7 +129,7 @@
                 >
                   <img v-if="hasProductImage(p)" :src="p.image_url" :alt="p.title" class="result-thumb" />
                   <div class="result-details">
-                    <span class="result-title">{{ p.post_type === 'WANTED' ? '求购 · ' : '' }}{{ p.title }}</span>
+                    <span class="result-title">{{ p.post_type === 'WANTED' ? '求购，' : '' }}{{ p.title }}</span>
                     <span class="result-price">{{ p.post_type === 'WANTED' ? (p.price ? `预算 ¥${p.price}` : '预算面议') : `¥${p.price}` }}</span>
                   </div>
                 </div>
@@ -221,13 +220,6 @@ const forumLoading = ref(false), forumError = ref('');
 
 const hotKeywords = ['高等数学', 'AirPods', '护眼台灯', '新生报到', '自习室预约', '四六级真题', '电风扇'];
 
-const showToast = (msg: string) => {
-  toastMessage.value = msg;
-  setTimeout(() => {
-    toastMessage.value = '';
-  }, 2200);
-};
-
 const handleSearchTrigger = () => {
   isSearchActive.value = true;
 };
@@ -237,9 +229,6 @@ const handleDoSearch = (keyword: string) => {
   isSearchActive.value = true;
 };
 
-const handleScanTrigger = () => {
-  showToast('暂不支持扫一扫，可使用关键词搜索商品');
-};
 
 const handleProductDetail = (product: Product) => {
   router.push(`/product/${product.id}`);
@@ -422,17 +411,17 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
   border: none;
   background: transparent;
   outline: none;
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: #1E293B;
 }
 
 .modal-clear-btn {
   color: #94A3B8;
-  font-size: 14px;
+  font-size: var(--font-size-md);
 }
 
 .modal-cancel-btn {
-  font-size: 14px;
+  font-size: var(--font-size-md);
   color: #64748B;
   font-weight: 500;
 }
@@ -445,7 +434,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
 }
 
 .section-title-sm {
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #64748B;
   margin-bottom: 10px;
@@ -463,7 +452,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
   background-color: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: 16px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: #334155;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -479,13 +468,13 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
   padding: 12px 16px;
 }
 .history-heading { display: flex; align-items: baseline; justify-content: space-between; }
-.history-heading button { font-size: 11px; color: #6a7b70; }
-.history-empty { color: #94a096; font-size: 12px; margin: 0; }
+.history-heading button { font-size: var(--font-size-sm); color: #6a7b70; }
+.history-empty { color: #94a096; font-size: var(--font-size-sm); margin: 0; }
 .search-result-actions { display: flex; gap: 8px; margin-bottom: 12px; }
-.search-result-actions button { flex: 1; border-radius: 10px; background: #f1f8f2; padding: 9px 6px; color: #297943; font-size: 11px; }
+.search-result-actions button { flex: 1; border-radius: 10px; background: #f1f8f2; padding: 9px 6px; color: #297943; font-size: var(--font-size-sm); }
 
 .category-header {
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #94A3B8;
   margin-bottom: 8px;
@@ -522,7 +511,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
 }
 
 .result-title {
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: #1E293B;
   font-weight: 500;
   white-space: nowrap;
@@ -531,13 +520,13 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
 }
 
 .result-price {
-  font-size: 13px;
+  font-size: var(--font-size-md);
   color: #FF2442;
   font-weight: 700;
 }
 
 .result-tag-badge {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #2563EB;
 }
 
@@ -545,7 +534,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
   text-align: center;
   padding: 40px 16px;
   color: #94A3B8;
-  font-size: 13px;
+  font-size: var(--font-size-md);
 }
 
 /* 浮层动画 */
@@ -567,7 +556,7 @@ onUnmounted(() => { searchVersion++; clearTimeout(searchTimer); window.removeEve
   color: #FFFFFF;
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   z-index: 300;
   white-space: nowrap;

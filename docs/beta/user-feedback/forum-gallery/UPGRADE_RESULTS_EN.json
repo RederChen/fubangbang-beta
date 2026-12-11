@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "old_application": "Original verified final clean runnable ZIP",
+  "legacy_tables_preserved": 18,
+  "new_additive_tables": [
+    "forum_post_images"
+  ],
+  "old_uploaded_files_preserved": 1,
+  "old_single_cover_fallback_verified": true,
+  "original_sessions_valid_until_password_change": true,
+  "password_revocation_persists": true,
+  "gallery_and_avatar_persist": true,
+  "legacy_review_and_audit_preserved": true,
+  "backup_verified": true,
+  "backup_not_repeated": true,
+  "new_backend_restarts": 1,
+  "production_data_touched": false,
+  "forum_legacy_single_cover_verified": true,
+  "forum_gallery_order_survives_restart": true
+}

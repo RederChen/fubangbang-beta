@@ -4,7 +4,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    branch: main
+    branch: beta-release
     dockerfilePath: ./deploy/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query, status as http_status
 from typing import Literal
 
-from src.dependencies.auth import CurrentUser, DatabaseSession
+from src.dependencies.auth import CurrentUser, DatabaseSession, OptionalUser
 from src.models.product import ProductStatus, ProductType
 from src.schemas.common import ApiResponse, success
 from src.schemas.product import (
@@ -39,6 +39,7 @@ def get_products(
     tag_id: int | None = Query(default=None, gt=0),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
+    sort: Literal['latest', 'price-asc'] = 'latest',
 ) -> ApiResponse[list[ProductRead]]:
     products = list_products(
         db,
@@ -50,6 +51,7 @@ def get_products(
         tag_id=tag_id,
         page=page,
         page_size=page_size,
+        sort=sort,
     )
     return success([serialize_product(item) for item in products])
 
@@ -58,8 +60,9 @@ def get_products(
 def get_product_detail(
     product_id: int,
     db: DatabaseSession,
+    viewer: OptionalUser,
 ) -> ApiResponse[ProductRead]:
-    return success(serialize_product(get_product(db, product_id)))
+    return success(serialize_product(get_product(db, product_id, viewer_id=viewer.id if viewer else None)))
 
 
 @router.get("/{product_id}/related-guides", response_model=ApiResponse[list[PostRead]])

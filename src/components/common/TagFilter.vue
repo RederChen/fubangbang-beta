@@ -17,6 +17,6 @@ const options = computed(() => [{ value: '', label: '全部标签' }, ...tags.va
 onMounted(load);
 </script>
 <style scoped>
-.tag-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #637268; margin: 8px 0; }
-.tag-filter > button:last-child:not(.filter-select-trigger) { color: #a13b35; font-size: 12px; min-height: 44px; }
+.tag-filter { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--font-size-sm); color: #637268; margin: 8px 0; }
+.tag-filter > button:last-child:not(.filter-select-trigger) { color: #a13b35; font-size: var(--font-size-sm); min-height: 44px; }
 </style>

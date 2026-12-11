@@ -65,12 +65,15 @@ export async function testWanted({ seller, buyer, go, at, fill, clickText, bodyC
       return [...card.querySelectorAll('button')].some(b => b.textContent.trim() === label && b.disabled) &&
         !card.querySelector('button.danger').disabled;
     }, {}, title, label);
-    assert.equal((await (await fetch(`${api}/products/${id}`)).json()).data.status, status);
+    const publicResponse = await fetch(`${api}/products/${id}`);
+    const ownerStatus = await seller.evaluate(async id => (await (await fetch('/api/products/'+id, { headers: { Authorization: 'Bearer '+localStorage.getItem('token') } })).json()).data.status, id);
+    assert.equal(ownerStatus, status);
     await buyer.reload({ waitUntil: 'networkidle0' });
-    await bodyContains(buyer, label);
+    if (status === 'OFFLINE') { assert.equal(publicResponse.status, 404); await bodyContains(buyer, '商品已下架或求购已关闭'); }
+    else { assert.equal(publicResponse.status, 200); await bodyContains(buyer, label); }
   }
   await seller.screenshot({ path: path.join(output, 'wanted-owner-controls.png'), fullPage: true });
-  console.log('PASS wanted owner edits budget, closes and reopens with persisted state visible to another account');
+  console.log('PASS wanted owner edits budget, closes privately and reopens publicly with persisted state');
 
   for (const width of [375, 390, 440]) {
     await buyer.setViewport({ width, height: 812 });

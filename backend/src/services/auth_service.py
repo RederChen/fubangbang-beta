@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from src.core.exceptions import AppError
 from src.core.security import create_access_token, hash_password, verify_password
 from src.models.user import User
+from src.models.release import UserSecurity
 from src.schemas.auth import LoginData, LoginRequest, RegisterRequest
 from src.services.user_service import serialize_user
 
@@ -34,15 +35,20 @@ def login_user(db: Session, payload: LoginRequest) -> LoginData:
     user = db.scalar(
         select(User).where(
             or_(User.username == payload.username, User.email == payload.username)
-        )
+        ).with_for_update()
     )
     if user is None or not verify_password(payload.password, user.password_hash):
         raise AppError(401, "用户名或密码错误")
     if not user.is_active:
         raise AppError(403, "账号已被停用")
 
+    verified_hash = user.password_hash
+    security = db.get(UserSecurity, user.id)
+    db.refresh(user)
+    if user.password_hash != verified_hash:
+        raise AppError(401, '密码已更新，请使用新密码重新登录')
     return LoginData(
-        token=create_access_token(user.id),
+        token=create_access_token(user.id, security.token_version if security else None),
         user=serialize_user(user),
     )
 

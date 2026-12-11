@@ -4,7 +4,7 @@
     <AppDialog :open="open" title="举报内容" @close="close">
       <section v-if="receipt" class="report-receipt" role="status">
         <h3>{{ receipt.created ? '举报已提交' : '已提交过该内容' }}</h3>
-        <p>记录编号 #{{ receipt.report.id }} · {{ reportStatusLabels[receipt.report.status] }}</p>
+        <p>记录编号 #{{ receipt.report.id }}，{{ reportStatusLabels[receipt.report.status] }}</p>
         <p class="report-target">{{ receipt.report.target_title }}</p>
         <p>记录已保存，可在“我的举报”查看。举报不会自动下架内容。</p>
         <RouterLink class="report-primary" :to="{ path: '/my-reports', query: { from: route.fullPath } }">查看我的举报</RouterLink>

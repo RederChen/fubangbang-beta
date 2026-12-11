@@ -1,0 +1,25 @@
+{
+  "archive": "Fubangbang_Final_Clean_Runnable_20261211.zip",
+  "sha256": "7ea976a2e009ba220a8db097cb2a66a09196e8caadc2b8b33df2b446edabd498",
+  "bytes": 2362470,
+  "files": 317,
+  "root_files": [
+    ".dockerignore",
+    ".env.example",
+    ".gitignore",
+    "CONFIGURE_ADMIN.bat",
+    "README.md",
+    "START_BETA_RELEASE.bat",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "render.yaml",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts",
+    "\u4f7f\u7528\u8bf4\u660e.txt",
+    "SOURCE-MANIFEST.json"
+  ],
+  "historical_evidence_in_runtime": false,
+  "private_user_data_in_runtime": false
+}

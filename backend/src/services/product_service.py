@@ -1,12 +1,13 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, case
 from sqlalchemy.orm import Session, selectinload
 
 from src.core.exceptions import AppError
 from src.models.product import Product, ProductStatus, ProductType
 from src.models.transaction import TransactionRequest, TransactionStatus
 from src.models.user import User
+from src.models.release import ProductImage
 from src.models.tag import Tag
 from src.services.tag_service import resolve_tags
 from src.schemas.product import ProductCreate, ProductRead, ProductUpdate
@@ -31,6 +32,7 @@ def _relative_time(created_at: datetime) -> str:
 
 def serialize_product(product: Product) -> ProductRead:
     return ProductRead(
+        image_urls=[image.url for image in product.images] or ([product.image_url] if product.image_url else []),
         tags=product.tags,
         id=product.id,
         post_type=product.post_type,
@@ -63,17 +65,21 @@ def list_products(
     tag_id: int | None = None,
     page: int = 1,
     page_size: int = 20,
+    sort: str = 'latest',
 ) -> list[Product]:
     statement = select(Product).options(selectinload(Product.seller)).where(visible("PRODUCT", Product.id))
 
     if seller_id is not None:
         statement = statement.where(Product.seller_id == seller_id)
+    else:
+        statement = statement.where(Product.status != ProductStatus.OFFLINE)
     if post_type is not None:
         statement = statement.where(Product.post_type == post_type)
     if keyword:
-        pattern = f"%{keyword.strip()}%"
+        escaped = keyword.strip().replace('/', '//').replace('%', '/%').replace('_', '/_')
+        pattern = f"%{escaped}%"
         statement = statement.where(
-            or_(Product.title.ilike(pattern), Product.description.ilike(pattern))
+            or_(Product.title.ilike(pattern, escape='/'), Product.description.ilike(pattern, escape='/'))
         )
     if category and category != "全部":
         statement = statement.where(Product.category == category)
@@ -84,15 +90,16 @@ def list_products(
     if tag_id is not None:
         statement = statement.where(Product.tags.any(Tag.id == tag_id))
 
+    ordering = (case((Product.price == 0, 1), else_=0), Product.price.asc(), Product.id.desc()) if sort == 'price-asc' else (Product.created_at.desc(), Product.id.desc())
     statement = (
-        statement.order_by(Product.created_at.desc(), Product.id.desc())
+        statement.order_by(*ordering)
         .offset((page - 1) * page_size)
         .limit(page_size)
     )
     return list(db.scalars(statement).all())
 
 
-def get_product(db: Session, product_id: int, *, lock: bool = False) -> Product:
+def get_product(db: Session, product_id: int, *, lock: bool = False, include_offline: bool = False, viewer_id: int | None = None) -> Product:
     query = (
         select(Product)
         .options(selectinload(Product.seller))
@@ -102,13 +109,20 @@ def get_product(db: Session, product_id: int, *, lock: bool = False) -> Product:
     if product is None:
         raise AppError(404, "商品不存在")
     ensure_visible(db, "PRODUCT", product_id)
+    if product.status == ProductStatus.OFFLINE and not include_offline and product.seller_id != viewer_id:
+        raise AppError(404, '商品已下架或求购已关闭')
     return product
 
 
 def create_product(db: Session, seller: User, payload: ProductCreate) -> Product:
     values = payload.model_dump()
+    images = values.pop('image_urls')
+    if images is not None:
+        values['image_url'] = images[0] if images else ''
     tags = resolve_tags(db, values.pop("tag_ids"))
     product = Product(seller_id=seller.id, tags=tags, **values)
+    if images:
+        product.images = [ProductImage(position=i, url=url) for i, url in enumerate(images)]
     db.add(product)
     db.commit()
     return get_product(db, product.id)
@@ -125,13 +139,23 @@ def update_product(
     user: User,
     payload: ProductUpdate,
 ) -> Product:
-    product = get_product(db, product_id, lock=True)
+    product = get_product(db, product_id, lock=True, include_offline=True)
     _ensure_owner(product, user)
     if payload.price is not None and product.post_type == ProductType.SELLING and payload.price <= 0:
         raise AppError(422, "出售商品的价格必须大于 0")
     if payload.status is not None:
         _ensure_status_editable(db, product, payload.status)
     values = payload.model_dump(exclude_unset=True)
+    if 'image_urls' in values:
+        images = values.pop('image_urls')
+        if not images and product.post_type == ProductType.SELLING:
+            raise AppError(422, '出售商品至少需要一张图片')
+        product.images.clear()
+        db.flush()
+        product.images.extend(ProductImage(position=i, url=url) for i, url in enumerate(images))
+        values['image_url'] = images[0] if images else ''
+    elif 'image_url' in values:
+        product.images.clear()
     if "tag_ids" in values:
         product.tags = resolve_tags(db, values.pop("tag_ids"))
     for field, value in values.items():
@@ -139,7 +163,7 @@ def update_product(
     db.flush()
     ensure_visible(db, "PRODUCT", product_id)
     db.commit()
-    return get_product(db, product.id)
+    return get_product(db, product.id, include_offline=True)
 
 
 def set_product_status(
@@ -148,14 +172,14 @@ def set_product_status(
     user: User,
     status: ProductStatus,
 ) -> Product:
-    product = get_product(db, product_id, lock=True)
+    product = get_product(db, product_id, lock=True, include_offline=True)
     _ensure_owner(product, user)
     _ensure_status_editable(db, product, status)
     product.status = status
     db.flush()
     ensure_visible(db, "PRODUCT", product_id)
     db.commit()
-    return get_product(db, product.id)
+    return get_product(db, product.id, include_offline=True)
 
 
 def _ensure_status_editable(db: Session, product: Product, status: ProductStatus) -> None:
@@ -172,7 +196,7 @@ def _ensure_status_editable(db: Session, product: Product, status: ProductStatus
 
 
 def delete_product(db: Session, product_id: int, user: User) -> None:
-    product = get_product(db, product_id, lock=True)
+    product = get_product(db, product_id, lock=True, include_offline=True)
     _ensure_owner(product, user)
     db.delete(product)
     db.commit()

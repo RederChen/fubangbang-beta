@@ -1,0 +1,376 @@
+{
+  "result": "PASS",
+  "passed": 32,
+  "errors": [],
+  "production_data_touched": false,
+  "records": [
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/idle",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/forum",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/product/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/forum/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/profile",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/settings",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "route": "/product/1/edit",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": [],
+      "photoCards": [
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/idle",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/forum",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/product/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/forum/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/profile",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/settings",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "route": "/product/1/edit",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": [],
+      "photoCards": [
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        }
+      ]
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/idle",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/forum",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/product/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/forum/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/profile",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/settings",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 440,
+      "height": 956,
+      "route": "/product/1/edit",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": [],
+      "photoCards": [
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/idle",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/forum",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/product/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/forum/1",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/profile",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/settings",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "route": "/product/1/edit",
+      "baseSize": 14,
+      "family": "-apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans SC\", sans-serif",
+      "horizontalOverflow": false,
+      "unexpected": [],
+      "photoCards": [
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        },
+        {
+          "separate": true,
+          "buttonHeight": 44,
+          "deleteWidth": 44,
+          "deleteHeight": 44
+        }
+      ]
+    }
+  ]
+}

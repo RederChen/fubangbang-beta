@@ -124,7 +124,8 @@ try {
   await seller.waitForFunction(t => document.querySelectorAll('.products-grid .product-card').length === 1 && document.querySelector('.products-grid')?.textContent.includes(t), {}, productTitle);
   await fill(seller, '.market-search input', `missing_${run}`);
   await seller.click('.market-search button');
-  await bodyContains(seller, '暂无该分类');
+  await seller.waitForSelector('.empty-state');
+  assert.equal(await seller.$('.products-grid .product-card'), null);
   console.log('PASS server-side search and empty result state');
 
   const buyer = await pageIn(await browser.createBrowserContext());

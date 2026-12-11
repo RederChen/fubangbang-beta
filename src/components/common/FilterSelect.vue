@@ -40,10 +40,10 @@ onUnmounted(() => document.removeEventListener('keydown', escape));
 .filter-select-overlay { position: absolute; inset: 0; z-index: 450; display: flex; align-items: flex-end; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); background: #15251c66; }
 .filter-select-sheet { width: 100%; max-height: 72%; min-height: 0; display: flex; flex-direction: column; padding: 16px; border-radius: 20px; background: white; box-shadow: 0 8px 32px #12281d26; }
 .filter-select-sheet header { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
-.filter-select-sheet h2 { font-size: 17px; color: #1e293b; }
-.filter-select-sheet header button { min-width: 44px; min-height: 44px; color: #237142; font-size: 14px; }
+.filter-select-sheet h2 { font-size: var(--font-size-lg); color: #1e293b; }
+.filter-select-sheet header button { min-width: 44px; min-height: 44px; color: #237142; font-size: var(--font-size-md); }
 .filter-select-options { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.filter-select-option { min-height: 44px; padding: 10px 8px; border: 1px solid #e3eae4; border-radius: 12px; background: #f6f9f6; color: #425648; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.filter-select-option { min-height: 44px; padding: 10px 8px; border: 1px solid #e3eae4; border-radius: 12px; background: #f6f9f6; color: #425648; font-size: var(--font-size-md); line-height: 1.5; overflow-wrap: anywhere; }
 .filter-select-option[aria-pressed="true"] { border-color: #09b756; color: #008b3e; background: #eaf9ed; }
 button:focus-visible { outline: 2px solid #008b3e; outline-offset: 2px; }
 </style>

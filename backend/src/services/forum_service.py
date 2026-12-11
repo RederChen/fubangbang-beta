@@ -30,6 +30,7 @@ def read_post(db: Session, post: ForumPost, comment_count: int | None = None) ->
     if comment_count is None:
         comment_count = db.scalar(select(func.count()).select_from(ForumComment).where(ForumComment.post_id == post.id))
     return PostRead(
+        image_urls=[image.url for image in post.images] or ([post.image_url] if post.image_url else []),
         tags=post.tags,
         id=post.id, title=post.title, content=post.content, summary=" ".join(post.content.split())[:160],
         category=post.category, tag=post.category, tagType="green" if post.category in {"学习", "备考"} else "blue",

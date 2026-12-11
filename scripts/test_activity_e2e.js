@@ -18,26 +18,26 @@ export async function testActivity({ seller, buyer, productId, go, at, clickText
   await go(seller, '/notifications');
   await bodyContains(seller, '暂无未读');
   await go(buyer, `/product/${productId}`);
-  await clickText(buyer, '.like-button', '点赞 · 0');
-  await bodyContains(buyer, '已赞 · 1');
+  await clickText(buyer, '.like-button', '点赞 0');
+  await bodyContains(buyer, '已赞 1');
   await buyer.reload({ waitUntil: 'networkidle0' });
-  await bodyContains(buyer, '已赞 · 1');
+  await bodyContains(buyer, '已赞 1');
   assert.equal((await api(buyer, `/products/${productId}/like`)).liked, true);
   // Bringing the page back to the foreground checks for new messages immediately.
   await seller.bringToFront();
   await seller.evaluate(() => window.dispatchEvent(new Event('focus')));
   await seller.waitForSelector('.unread-badge');
   assert.equal(await seller.$eval('.unread-badge', e => e.textContent), '1');
-  await clickText(buyer, '.like-button', '已赞 · 1');
-  await bodyContains(buyer, '点赞 · 0');
-  await clickText(buyer, '.like-button', '点赞 · 0');
+  await clickText(buyer, '.like-button', '已赞 1');
+  await bodyContains(buyer, '点赞 0');
+  await clickText(buyer, '.like-button', '点赞 0');
   assert.equal((await api(seller, '/notifications')).unread_count, 1);
   console.log('PASS product likes persist, can be cancelled, do not spam, and show cross-account unread badge');
 
   const post = await api(seller, '/forum/posts', 'POST', { title: `消息验收 ${run}`, content: '通知与点赞体验', category: '学习' });
   await go(buyer, `/forum/${post.id}`);
-  await clickText(buyer, '.like-button', '点赞 · 0');
-  await bodyContains(buyer, '已赞 · 1');
+  await clickText(buyer, '.like-button', '点赞 0');
+  await bodyContains(buyer, '已赞 1');
   await fill(buyer, '[aria-label="评论内容"]', '收到，感谢分享！');
   await clickText(buyer, 'button', '发布评论');
   await bodyContains(buyer, '评论已发布并保存');

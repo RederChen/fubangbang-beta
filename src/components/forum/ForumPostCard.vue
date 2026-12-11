@@ -8,6 +8,7 @@
         class="post-cover"
         loading="lazy"
       />
+      <span v-if="(post.image_urls?.length || 0) > 1" class="post-image-count">{{ post.image_urls?.length }}张图</span>
     </div>
 
     <!-- 右侧内容区 -->
@@ -100,6 +101,7 @@ const handleClick = () => {
 }
 
 .post-cover-wrapper {
+  position: relative;
   width: 104px;
   height: 72px;
   border-radius: 8px;
@@ -114,6 +116,7 @@ const handleClick = () => {
   object-fit: cover;
   transition: transform 0.3s ease;
 }
+.post-image-count { position:absolute; right:4px; bottom:4px; padding:1px 5px; border-radius:4px; background:rgba(15,23,42,.8); color:#fff; font-size:var(--font-size-sm); }
 
 .forum-post-card:hover .post-cover {
   transform: scale(1.04);
@@ -135,7 +138,7 @@ const handleClick = () => {
 }
 
 .post-title {
-  font-size: 13px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: #1E293B;
   flex: 1;
@@ -149,7 +152,7 @@ const handleClick = () => {
 }
 
 .post-tag {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   padding: 1px 5px;
   border-radius: 4px;
   font-weight: 500;
@@ -175,7 +178,7 @@ const handleClick = () => {
 }
 
 .post-summary {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #64748B;
   line-height: 1.45;
   margin: 4px 0 6px 0;
@@ -185,7 +188,7 @@ const handleClick = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
 }
 
 .author-info {
@@ -206,7 +209,7 @@ const handleClick = () => {
 
 .author-name {
   color: #64748B;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
 }
 
 .meta-info {
@@ -214,7 +217,7 @@ const handleClick = () => {
   align-items: center;
   gap: 8px;
   color: #94A3B8;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
 }
 
 .comment-count {
@@ -229,6 +232,6 @@ const handleClick = () => {
 }
 
 .created-date {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-family-base);
 }
 </style>

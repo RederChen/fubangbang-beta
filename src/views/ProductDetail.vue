@@ -31,13 +31,14 @@
     <div v-else-if="product" class="detail-scroll-body">
       <!-- 商品大图 -->
       <div v-if="hasProductImage(product)" class="hero-image-box">
-        <img :src="product.image_url" :alt="product.title" class="hero-image" />
-        <span class="category-chip">{{ isWanted ? '求购 · ' : '' }}{{ product.category }}</span>
+        <img :src="productImages[imageIndex]" :alt="`${product.title}，第${imageIndex + 1}张`" class="hero-image" />
+        <div v-if="productImages.length > 1" class="gallery-actions"><button type="button" aria-label="上一张商品图片" @click="imageIndex = (imageIndex + productImages.length - 1) % productImages.length">‹ 上一张</button><span aria-live="polite">{{ imageIndex + 1 }} / {{ productImages.length }}</span><button type="button" aria-label="下一张商品图片" @click="imageIndex = (imageIndex + 1) % productImages.length">下一张 ›</button></div>
+        <span class="category-chip">{{ isWanted ? '求购，' : '' }}{{ product.category }}</span>
       </div>
 
       <!-- 核心信息卡片 -->
       <div class="product-main-card">
-        <p v-if="!hasProductImage(product)" class="text-post-category">{{ isWanted ? '求购' : '出售' }} · {{ product.category }}</p>
+        <p v-if="!hasProductImage(product)" class="text-post-category">{{ isWanted ? '求购' : '出售' }}，{{ product.category }}</p>
         <div class="price-section">
           <div class="price-left">
             <span v-if="!isWanted" class="currency">¥</span>
@@ -49,8 +50,8 @@
         <h1 class="item-title">{{ product.title }}</h1>
         <p class="item-desc">{{ product.description }}</p>
         <TagList :tags="product.tags" />
-        <LikeButton :key="product.id" kind="product" :id="product.id" />
-        <ReportAction :key="`report-${product.id}`" kind="PRODUCT" :target-id="product.id" :title="product.title" :owner-id="product.seller.id" />
+        <LikeButton v-if="product.status !== 'OFFLINE'" :key="product.id" kind="product" :id="product.id" />
+        <ReportAction v-if="product.status !== 'OFFLINE'" :key="`report-${product.id}`" kind="PRODUCT" :target-id="product.id" :title="product.title" :owner-id="product.seller.id" />
 
         <div class="meta-tags">
           <div class="meta-tag-item">
@@ -70,7 +71,7 @@
         </div>
       </div>
 
-      <RelatedContent kind="product" :source-id="product.id" :tags="product.tags" />
+      <RelatedContent v-if="product.status !== 'OFFLINE'" kind="product" :source-id="product.id" :tags="product.tags" />
 
       <!-- 卖家卡片 -->
       <div class="seller-card">
@@ -173,6 +174,8 @@ const route = useRoute();
 const router = useRouter();
 const session = useUserStore();
 const product = ref<Product | null>(null);
+const imageIndex = ref(0);
+const productImages = computed(() => product.value?.image_urls?.length ? product.value.image_urls : product.value?.image_url ? [product.value.image_url] : []);
 const isWanted = computed(() => product.value?.post_type === 'WANTED');
 const loading = ref(false), loadError = ref(''), busy = ref(false);
 const isOwner = computed(() => product.value?.seller.id === session.user?.id);
@@ -191,8 +194,8 @@ async function load() {
     if (!Number.isSafeInteger(id) || id < 1) throw new Error('商品不存在');
     const item = await getProductDetail(id);
     if (sequence !== version) return;
-    product.value = item;
-    if (session.isLoggedIn) {
+    product.value = item; imageIndex.value = 0;
+    if (session.isLoggedIn && item.status !== 'OFFLINE') {
       try { const state = await getFavoriteState(id); if (sequence === version) isFavorited.value = state; }
       catch (error) { if (sequence === version) showToast(errorMessage(error)); }
     }
@@ -232,7 +235,8 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 </script>
 
 <style scoped>
-.text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: 12px; font-weight: 600; }
+.gallery-actions{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;color:#fff;background:#1c2933}.gallery-actions button{min-height:44px;padding:8px 12px;color:#fff}.gallery-actions span{font-size: var(--font-size-md)}
+.text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: var(--font-size-sm); font-weight: 600; }
 .product-detail-page {
   width: 100%;
   height: 100%;
@@ -286,7 +290,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .header-title {
-  font-size: 15px;
+  font-size: var(--font-size-xl);
   font-weight: 700;
   color: #1E293B;
 }
@@ -316,7 +320,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   left: 12px;
   background-color: rgba(15, 23, 42, 0.7);
   color: #FFFFFF;
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   padding: 3px 10px;
   border-radius: 12px;
   backdrop-filter: blur(4px);
@@ -345,18 +349,18 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .currency {
-  font-size: 15px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
 }
 
 .price-val {
-  font-size: 26px;
+  font-size: var(--font-size-display);
   font-weight: 800;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-family-base);
 }
 
 .status-pill {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: var(--color-primary);
   background-color: var(--color-primary-light);
   padding: 3px 10px;
@@ -365,7 +369,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .item-title {
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: #1E293B;
   line-height: 1.4;
@@ -373,7 +377,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .item-desc {
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: #475569;
   line-height: 1.6;
   margin-bottom: 14px;
@@ -391,7 +395,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: #64748B;
 }
 
@@ -434,13 +438,13 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .seller-name {
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: #1E293B;
 }
 
 .fzu-verify-badge {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   color: var(--color-primary);
   background-color: var(--color-primary-light);
   padding: 1px 6px;
@@ -449,7 +453,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .seller-tip {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #94A3B8;
 }
 
@@ -465,7 +469,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #334155;
   margin-bottom: 4px;
@@ -478,7 +482,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .tip-content {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #64748B;
   line-height: 1.5;
 }
@@ -500,13 +504,13 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .guarantee-title {
-  font-size: 13px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: #1E293B;
 }
 
 .guarantee-tag {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #16A34A;
   background-color: #EAF9EC;
   padding: 2px 8px;
@@ -524,7 +528,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #475569;
   line-height: 1.45;
 }
@@ -559,7 +563,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   align-items: center;
   justify-content: center;
   color: #475569;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   gap: 2px;
   padding: 0 8px;
 }
@@ -575,7 +579,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   background: var(--color-primary-gradient);
   color: #FFFFFF;
   border-radius: 22px;
-  font-size: 14.5px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -598,7 +602,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   color: #FFFFFF;
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   z-index: 300;
   white-space: nowrap;

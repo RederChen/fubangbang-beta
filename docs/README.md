@@ -1,5 +1,11 @@
 # Documentation and Evidence
 
+[Latest trial feedback improvement: forum multi-image sharing](beta/user-feedback/README.md)
+
+[Current final self-check and clean delivery](beta/final-check-20261211/README.md)
+
+[Latest release follow-up, new features and verification](beta/release/README.md)
+
 ## Beta sprints
 
 | Sprint | Scope | Main evidence |
@@ -19,7 +25,7 @@
 - [Deployment and demonstration guide](PUBLIC_DEMO.md)
 - [Earlier design and startup references](archive/alpha/README.md)
 
-The sprint links select their own source branches. Earlier acceptance records retain their original scope and dates. The current candidate is `beta-sprint5`; neither technical acceptance nor a member upload alone establishes a merged or publicly deployed release.
+The sprint links select their own source branches. Earlier acceptance records retain their original scope and dates. The current candidate is `beta-release`; neither technical acceptance nor a member upload alone establishes a merged or publicly deployed release.
 
 ## Latest Sprint 5 materials
 

@@ -24,7 +24,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="sparkle-icon">
           <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="audit-text">让闲置流动起来 · 保存成功后即可在闲置列表查看</span>
+        <span class="audit-text">让闲置流动起来，保存成功后即可在闲置列表查看</span>
       </div>
 
       <!-- 发布成功提示横幅 -->
@@ -49,7 +49,7 @@
             <span class="tag-pill">建议实拍</span>
           </div>
           <span class="photo-counter">
-            <strong class="count-num">{{ photoList.length }}</strong>/1
+            <strong class="count-num">{{ photoList.length }}</strong>/6
           </span>
         </div>
 
@@ -62,31 +62,34 @@
             class="photo-slot filled"
             :style="{ background: 'var(--color-bg-subtle)' }"
           >
-            <img v-if="photo.url" :src="photo.url" class="photo-img" alt="商品预览" />
-            <div v-else class="photo-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="slot-image-icon">
-                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" stroke-width="2"/>
-                <circle cx="9" cy="9" r="2" stroke-width="2"/>
-                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke-width="2"/>
-              </svg>
+            <div class="photo-preview">
+              <img v-if="photo.url" :src="photo.url" class="photo-img" alt="商品预览" />
+              <div v-else class="photo-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="slot-image-icon">
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" stroke-width="2"/>
+                  <circle cx="9" cy="9" r="2" stroke-width="2"/>
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke-width="2"/>
+                </svg>
+              </div>
+              <button
+                type="button"
+                class="remove-photo-btn"
+                aria-label="删除图片"
+                @click="removePhoto(index)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="x-icon">
+                  <path d="M18 6 6 18" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="m6 6 12 12" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </button>
             </div>
-            <span class="slot-label">{{ index === 0 ? '封面图' : `商品图 ${index + 1}` }}</span>
-            <button
-              type="button"
-              class="remove-photo-btn"
-              aria-label="删除图片"
-              @click="removePhoto(index)"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="x-icon">
-                <path d="M18 6 6 18" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="m6 6 12 12" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </button>
+            <button v-if="index > 0" type="button" class="set-cover-btn" :disabled="uploading || isSubmitting" @click="movePhoto(index, -index)">设为封面</button>
+            <span v-else class="current-cover">当前封面</span>
           </div>
 
           <!-- 尚未选择封面时显示 -->
           <div
-            v-if="photoList.length < 1"
+            v-if="photoList.length < 6"
             class="photo-slot empty"
             @click="triggerFileInput"
           >
@@ -103,8 +106,8 @@
           <button
             type="button"
             class="multi-add-btn"
-            :class="{ disabled: photoList.length >= 1 }"
-            :disabled="photoList.length >= 1"
+            :class="{ disabled: photoList.length >= 6 }"
+            :disabled="photoList.length >= 6 || uploading || isSubmitting"
             @click="triggerFileInput"
           >
             <div class="multi-icon-circle">
@@ -115,7 +118,7 @@
                 <path d="m22 14-3.5-3.5a2 2 0 0 0-2.8 0L6 20" stroke-width="2"/>
               </svg>
             </div>
-            <span class="multi-text">{{ photoList.length >= 1 ? '已选封面' : '选择封面' }}</span>
+            <span class="multi-text">{{ photoList.length >= 6 ? '已选6张' : '选择图片' }}</span>
           </button>
         </div>
 
@@ -123,13 +126,14 @@
         <input
           ref="fileInputRef"
           type="file"
+          multiple
           accept="image/jpeg,image/png,image/webp"
           class="hidden-file-input"
           @change="onFilesSelected"
         />
 
-        <p class="section-hint">每件商品保存 1 张封面 · JPEG / PNG / WebP，最大 5 MB</p>
-        <p v-if="uploading" role="status">正在上传封面，请稍候…</p>
+        <p class="section-hint">最多6张，第一张为封面。支持JPEG、PNG、WebP，每张不超过5 MB。</p>
+        <p v-if="uploading" role="status">正在上传图片，请稍候…</p>
         <p v-if="errors.photos" class="error-text">{{ errors.photos }}</p>
       </section>
 
@@ -339,7 +343,7 @@ const categories = productCategories;
 const campusList = campusChoices;
 const errors = reactive({ photos: '', title: '', price: '', category: '' });
 const isSubmitting = ref(false);
-const { photoList, uploading, triggerFileInput, onFilesSelected, removePhoto, setCover }
+const { photoList, uploading, triggerFileInput, onFilesSelected, removePhoto, setImages, movePhoto }
   = useProductCover({ fileInputRef, isSubmitting, error: toRef(errors, 'photos') });
 const initialLoading = ref(false);
 const loadError = ref('');
@@ -357,7 +361,7 @@ function saveDraft() {
   try {
     localStorage.setItem(draftKey.value, JSON.stringify({ post_type: postType.value, title: title.value, description: description.value, price: price.value,
       category: selectedCategory.value, campus: selectedCampus.value, location: locationDetail.value,
-      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '', tag_ids: selectedTags.value }));
+      acceptBargain: acceptBargain.value, image: photoList.value[0]?.url || '', images: photoList.value.map(p => p.url), tag_ids: selectedTags.value }));
     showToastMsg('草稿已保存到本机，下次发布时可继续编辑');
   } catch { showToastMsg('草稿保存失败，请检查浏览器存储空间'); }
 }
@@ -375,7 +379,7 @@ async function loadExisting() {
     price.value = isWanted.value && item.price === 0 ? '' : String(item.price);
     selectedCategory.value = item.category;
     selectedTags.value = (item.tags || []).map(tag => tag.id);
-    setCover(hasProductImage(item) ? item.image_url : null);
+    setImages(hasProductImage(item) ? (item.image_urls?.length ? item.image_urls : [item.image_url]) : []);
     selectedCampus.value = campusList.find(campus => item.location?.includes(campus)) || '旗山校区';
     locationDetail.value = (item.location || '').replace(`福州大学${selectedCampus.value}`, '').trim();
     acceptBargain.value = !description.value.includes('不接受议价');
@@ -397,11 +401,12 @@ async function handleSubmit() {
     const payload = {
       title: normalizedTitle.value, description: isWanted.value ? cleanDescription : `${cleanDescription}\n是否议价：${acceptBargain.value ? '接受议价' : '不接受议价'}`.trim(),
       price: Number(price.value), category: selectedCategory.value, image_url: photoList.value[0]?.url || '',
+      image_urls: photoList.value.map(p => p.url),
       tag_ids: selectedTags.value,
       location: `福州大学${selectedCampus.value} ${locationDetail.value.trim() || '生活区'}`
     };
     const saved = isEdit.value ? await updateProduct(Number(route.params.id), payload) : await createProduct({ ...payload, post_type: postType.value });
-    if (!isEdit.value) localStorage.removeItem(draftKey.value);
+    if (!isEdit.value) { try { localStorage.removeItem(draftKey.value); } catch { /* The server save already succeeded. */ } }
     publishedSuccess.value = true;
     await router.replace({ path: `/product/${saved.id}`, query: detailContext(route.query) });
   } catch (error) { submitError.value = errorMessage(error); }
@@ -420,7 +425,8 @@ onMounted(async () => {
     selectedTags.value = Array.isArray(data.tag_ids) ? [...new Set(data.tag_ids.filter((id: unknown) => typeof id === 'number' && Number.isInteger(id) && id > 0))].slice(0, 3) as number[] : [];
     locationDetail.value = typeof data.location === 'string' ? data.location : '';
     acceptBargain.value = data.acceptBargain !== false;
-    setCover(typeof data.image === 'string' && data.image.startsWith('/api/uploads/') ? data.image : null);
+    const draftImages = Array.isArray(data.images) ? data.images : [data.image];
+    setImages(draftImages.filter((url: unknown): url is string => typeof url === 'string' && /^\/api\/uploads\/[a-f0-9]{32}\.webp$/.test(url)));
     showToastMsg('已恢复本机草稿');
   } catch { showToastMsg('本机草稿无法读取，请重新填写'); }
 });
@@ -428,10 +434,11 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 
 <style scoped>
+.photo-preview{position:relative;width:100%;aspect-ratio:1;overflow:hidden}.set-cover-btn,.current-cover{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;background:#fff;color:var(--color-primary-dark);font-size:var(--font-size-sm);line-height:1.5}.current-cover{background:var(--color-primary-light)}
 .publish-type-choice { display: flex; gap: var(--space-sm); }
 .publish-type-choice button { flex: 1; min-height: 44px; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); color: var(--color-text-main); }
 .publish-type-choice button[aria-pressed="true"] { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); }
-.wanted-help { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.6; }
+.wanted-help { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-md); line-height: 1.6; }
 .wanted-help a { color: var(--color-primary-dark); text-decoration: underline; }
 .publish-page {
   width: 100%;
@@ -478,14 +485,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .header-title {
-  font-size: 16.5px;
+  font-size: var(--font-size-xl);
   font-weight: 600;
   color: #141A13;
   margin: 0;
 }
 
 .draft-btn {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   color: #6E7A6B;
   padding: 6px 12px;
   border-radius: 999px;
@@ -528,7 +535,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .audit-text {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #5C8A5F;
   line-height: 1.4;
 }
@@ -554,14 +561,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .success-title {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #2E7B3E;
   margin: 0;
 }
 
 .success-desc {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #6F9370;
   margin-top: 3px;
   line-height: 1.4;
@@ -589,14 +596,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .section-title {
-  font-size: 14.5px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: #1B231A;
   margin: 0;
 }
 
 .tag-pill {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #67A96B;
   background: #F1F8EC;
@@ -605,7 +612,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .photo-counter {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #9AA595;
 }
 
@@ -615,7 +622,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .head-tip {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #B3BCAE;
 }
 
@@ -662,14 +669,15 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .empty-text {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .photo-slot.filled {
   border: 1px solid #E2EADF;
+  aspect-ratio: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .photo-img {
@@ -690,24 +698,13 @@ onUnmounted(() => clearTimeout(timer));
   height: 24px;
 }
 
-.slot-label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  color: #FFFFFF;
-  font-size: 9.5px;
-  padding: 2px 6px;
-  text-align: center;
-}
-
 .remove-photo-btn {
+  z-index: 3;
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 20px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.5);
   color: #FFFFFF;
@@ -769,7 +766,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .multi-text {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .hidden-file-input {
@@ -777,7 +774,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .section-hint {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #A6AFA2;
   margin-top: 10px;
 }
@@ -794,13 +791,13 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .field-label {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #6E776C;
 }
 
 .char-count {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #B3BCAE;
 }
 
@@ -827,7 +824,7 @@ onUnmounted(() => clearTimeout(timer));
   border: none;
   background: transparent;
   outline: none;
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: #1A2119;
 }
 
@@ -844,7 +841,7 @@ onUnmounted(() => clearTimeout(timer));
   padding: 10px 14px;
   margin-top: 6px;
   outline: none;
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: #1A2119;
   resize: none;
@@ -878,7 +875,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .currency-symbol {
-  font-size: 15px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: #E4574C;
 }
@@ -889,7 +886,7 @@ onUnmounted(() => clearTimeout(timer));
   border: none;
   background: transparent;
   outline: none;
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: #E4574C;
 }
@@ -900,12 +897,12 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .currency-unit {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #A6AFA2;
 }
 
 .field-hint {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #A6AFA2;
   margin-top: 6px;
 }
@@ -925,7 +922,7 @@ onUnmounted(() => clearTimeout(timer));
   background: #FFFFFF;
   border: 1px solid #E3EBDE;
   color: #5E6A5B;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -967,7 +964,7 @@ onUnmounted(() => clearTimeout(timer));
   background: #FFFFFF;
   border: 1px solid #E3EBDE;
   color: #5E6A5B;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -995,14 +992,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .switch-title {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #3B473A;
   margin: 0;
 }
 
 .switch-desc {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #A0A99C;
   margin-top: 2px;
 }
@@ -1031,8 +1028,8 @@ onUnmounted(() => clearTimeout(timer));
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 20px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   background: #FFFFFF;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -1049,14 +1046,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .compliance-text {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #B3BCAE;
   line-height: 1.5;
 }
 
 .error-text {
   color: #D8543F;
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   margin-top: 6px;
 }
 
@@ -1082,7 +1079,7 @@ onUnmounted(() => clearTimeout(timer));
   background: #FFFFFF;
   border: 1px solid #DDE7D7;
   color: #6E7A6B;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1100,7 +1097,7 @@ onUnmounted(() => clearTimeout(timer));
   border-radius: 999px;
   background: linear-gradient(135deg, #18C762 0%, #05A843 100%);
   color: #FFFFFF;
-  font-size: 15.5px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   box-shadow: 0 10px 22px -12px rgba(63, 194, 90, 0.95);
   cursor: pointer;
@@ -1131,7 +1128,7 @@ onUnmounted(() => clearTimeout(timer));
   color: #FFFFFF;
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   z-index: 9999;
   pointer-events: none;

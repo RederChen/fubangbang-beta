@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "checked_at_utc": "2026-12-11T05:54:46.389092+00:00",
+  "archive": "Fubangbang_Final_Forum_Multiphoto_20261211.zip",
+  "archive_sha256": "ed57e2cf10174332bf356503e9f0a99dccec7505893a83efea2233e660d26703",
+  "source_commit": "2f0554fd22737835c26b3f00294d9679125efa65",
+  "source_snapshot_sha256": "22ffad2388d232e0012ea7c7d4cc4112fb47070c7a53849eec983242cce8caba",
+  "source_export_verified": true,
+  "compiled_files_match_manifest": true,
+  "compiled_version_identity": "beta-final-forum-20261211",
+  "windows_launcher_verified": true,
+  "first_dependency_setup_verified": true,
+  "local_admin_configuration_verified": true,
+  "no_default_admin_password": true,
+  "ordinary_account_denied": true,
+  "occupied_port_fallback_verified": true,
+  "requested_port": 55966,
+  "selected_port": 55967,
+  "fresh_browser_cases_passed": 10,
+  "real_backend_restarts": 2,
+  "review_restore_audit_and_publication_preserved": true,
+  "existing_sessions_preserved": true,
+  "database_profile_counts_verified": true,
+  "user_data_used": false,
+  "evidence": {
+    "startup": "STARTUP_LOG_EN.txt",
+    "administrator_setup": "ADMIN_SETUP_LOG_EN.txt",
+    "browser": "ui/RESULTS_EN.json"
+  }
+}

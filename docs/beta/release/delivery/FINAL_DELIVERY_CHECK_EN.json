@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "checked_at_utc": "2026-12-10T15:07:09.842965+00:00",
+  "archive": "Fubangbang_Beta_Release_Runnable_20261210.zip",
+  "archive_sha256": "e6f69a773851dc9ab5109004a3f455d3305cda0760be75b32cfe0684121d57a9",
+  "source_commit": "8d64a865a5b7ae07989763551d19b605ee1041f8",
+  "source_snapshot_sha256": "ed50d4205442209ae96661fb6d4f81e83b25a71088ced7ebcbbea779255615fc",
+  "source_export_verified": true,
+  "compiled_files_match_manifest": true,
+  "compiled_version_identity": "beta-release-20261210",
+  "windows_launcher_verified": true,
+  "first_dependency_setup_verified": true,
+  "local_admin_configuration_verified": true,
+  "no_default_admin_password": true,
+  "ordinary_account_denied": true,
+  "occupied_port_fallback_verified": true,
+  "requested_port": 54464,
+  "selected_port": 54465,
+  "fresh_browser_cases_passed": 10,
+  "real_backend_restarts": 2,
+  "review_restore_audit_and_publication_preserved": true,
+  "existing_sessions_preserved": true,
+  "database_profile_counts_verified": true,
+  "user_data_used": false,
+  "evidence": {
+    "startup": "STARTUP_LOG_EN.txt",
+    "administrator_setup": "ADMIN_SETUP_LOG_EN.txt",
+    "browser": "ui/RESULTS_EN.json"
+  }
+}

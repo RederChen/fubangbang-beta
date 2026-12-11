@@ -56,13 +56,17 @@
   --font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-family-art: "Plus Jakarta Sans", -apple-system, sans-serif;
 
-  --font-size-xs: 11px;
+  --font-size-xs: 12px;
   --font-size-sm: 12px;
-  --font-size-base: 13px;
+  --font-size-base: 14px;
   --font-size-md: 14px;
   --font-size-lg: 16px;
   --font-size-xl: 18px;
   --font-size-2xl: 22px;
+  --font-size-display: 26px;
+  --line-height-base: 1.6;
+  --line-height-heading: 1.5;
+  --control-height: 44px;
 
   /* ================= 阴影与微光规范 ================= */
   --shadow-search: 0 4px 14px rgba(16, 185, 88, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);

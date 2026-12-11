@@ -47,7 +47,7 @@
             :class="{ 'is-active': sortBy === 'price-asc' }"
             @click="sortBy = 'price-asc'"
           >
-            本页价格最低
+            价格从低到高
           </button>
         </div>
       </div>
@@ -121,7 +121,7 @@ const activeCategory = computed({
 const activeCampus = computed({ get: () => validCampus(route.query.campus), set: value => updateFilters({ campus: value || undefined }) });
 const activeTag = computed(() => typeof route.query.tag_id === 'string' && /^[1-9]\d*$/.test(route.query.tag_id) ? route.query.tag_id : '');
 const keyword = ref(typeof route.query.keyword === 'string' ? route.query.keyword : '');
-const sortBy = ref<'latest' | 'price-asc'>('latest');
+const sortBy = computed<'latest' | 'price-asc'>({ get: () => route.query.sort === 'price-asc' ? 'price-asc' : 'latest', set: value => updateFilters({ sort: value === 'latest' ? undefined : value }) });
 const toastMessage = ref('');
 const allProducts = ref<Product[]>([]);
 const loading = ref(false);
@@ -130,8 +130,7 @@ const hasMore = ref(false);
 let page = 1;
 let sequence = 0;
 let controller: AbortController | undefined;
-const filteredList = computed(() => sortBy.value === 'price-asc'
-  ? [...allProducts.value].sort((a, b) => a.price - b.price) : allProducts.value);
+const filteredList = computed(() => allProducts.value);
 async function load(append = false) {
   const current = ++sequence;
   controller?.abort();
@@ -142,7 +141,7 @@ async function load(append = false) {
   const requestedPage = append ? page + 1 : 1;
   try {
     const items = await getProductList({ post_type: activeType.value || undefined, keyword: String(route.query.keyword || '').trim(), category: activeCategory.value,
-      campus: activeCampus.value || undefined, tag_id: activeTag.value ? Number(activeTag.value) : undefined, page: requestedPage, page_size: 20 }, controller.signal);
+      campus: activeCampus.value || undefined, tag_id: activeTag.value ? Number(activeTag.value) : undefined, page: requestedPage, page_size: 20, sort: sortBy.value }, controller.signal);
     if (sequence !== current) return;
     allProducts.value = append ? [...allProducts.value, ...items] : items;
     page = requestedPage;
@@ -154,7 +153,7 @@ function search() {
   if (String(route.query.keyword || '') === keyword.value.trim()) void load();
   else updateFilters({ keyword: keyword.value.trim() || undefined });
 }
-watch(() => [route.query.post_type, route.query.category, route.query.campus, route.query.tag_id, route.query.keyword], () => {
+watch(() => [route.query.post_type, route.query.category, route.query.campus, route.query.tag_id, route.query.keyword, route.query.sort], () => {
   keyword.value = typeof route.query.keyword === 'string' ? route.query.keyword : '';
   void load();
 }, { immediate: true });
@@ -164,7 +163,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 </script>
 
 <style scoped>
-.campus-switch { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #768578; }
+.campus-switch { display: flex; align-items: center; gap: 5px; font-size: var(--font-size-sm); color: #768578; }
 .campus-switch select { font: inherit; max-width: 130px; min-height: 34px; padding: 5px 8px; color: #237142; border: 1px solid #dfece1; border-radius: 17px; background: #f4faf5; }
 .post-type-tabs { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-base); }
 .post-type-tabs button { min-height: 44px; flex: 1; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); color: var(--color-text-regular); background: var(--color-bg-card); }
@@ -199,14 +198,14 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 }
 
 .page-main-title {
-  font-size: 20px;
+  font-size: var(--font-size-xl);
   font-weight: 800;
   color: #1E293B;
   letter-spacing: -0.3px;
 }
 
 .sub-location {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #64748B;
   background-color: #F8FAFC;
   padding: 3px 8px;
@@ -228,7 +227,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   border-radius: 18px;
   background-color: #F8FAFC;
   color: #64748B;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   white-space: nowrap;
   transition: all 0.2s ease;
@@ -242,14 +241,14 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   font-weight: 600;
 }
 .cat-tab-pill:focus-visible { outline: 2px solid #168642; outline-offset: 2px; }
-.campus-scope { margin: -4px 0 10px; font-size: 11px; line-height: 1.6; color: #64748b; }
+.campus-scope { margin: -4px 0 10px; font-size: var(--font-size-sm); line-height: 1.6; color: #64748b; }
 
 .filter-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 10px;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #94A3B8;
 }
 
@@ -261,7 +260,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 
 .sort-btn {
   color: #94A3B8;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   transition: color 0.15s ease;
 }
 
@@ -272,7 +271,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 
 .sort-divider {
   color: #E2E8F0;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .products-grid-container {
@@ -289,7 +288,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   text-align: center;
   padding: 60px 20px;
   color: #94A3B8;
-  font-size: 13px;
+  font-size: var(--font-size-md);
 }
 
 .empty-icon {
@@ -303,7 +302,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   background-color: var(--color-primary);
   color: #FFFFFF;
   border-radius: 16px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
 }
 
@@ -320,7 +319,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   padding: 10px 18px;
   border-radius: 24px;
   box-shadow: 0 4px 16px rgba(16, 185, 88, 0.35);
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   z-index: 40;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -345,7 +344,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   color: #FFFFFF;
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   z-index: 300;
   white-space: nowrap;

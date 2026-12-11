@@ -1,0 +1,80 @@
+{
+  "reason": "Only the current release launcher and local reviewer setup remain at the root. Older startup entry points are retained in their sprint branches and Git history.",
+  "files": [
+    {
+      "path": "00_START_HERE_RELEASE_EN.txt",
+      "sha256": "e55184aa911b9711f7f8ce53fccbf311a9e63ff0cba30ff211394343e444f9d7",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "00_START_HERE_SPRINT3_EN.txt",
+      "sha256": "d6801cb4902c0f646c0548e183bfd684ad1f376f9af612c5e272305e251074bd",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "00_START_HERE_SPRINT4_EN.txt",
+      "sha256": "b00f732395c48594cc5b93155680a980b2293c7c3f72b07ec6735e5e64c79edf",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "00_START_HERE_SPRINT5_EN.txt",
+      "sha256": "cbd66d1d88c1bc3ac346d9dfe9d1db57efa222a3bb95895051320a786027694d",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "run-production.bat",
+      "sha256": "572bf1d023a6eacad52b26f41212734a5845d089862b83940bb93ef0031b1c93",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "start-local.bat",
+      "sha256": "66ecbc9413ef4e0f252ceed788b85f31b3766864c2dc584981d2ccfb85a27725",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "start-postgres.bat",
+      "sha256": "808c24fbc132a6e4e4001dc5d69d1d5265305c5d8786ee48b31a3e2e782ce025",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "start-public-demo.bat",
+      "sha256": "bb21210a4bf3339315e6bd046d1993ced11199000b867bf4172cc41e89664474",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "START_BETA_SPRINT2.bat",
+      "sha256": "0ae268fbaf1f33e065c1de9d4e04f03bdd6708fc58f69ff829823fd5a9ae4668",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "START_BETA_SPRINT3.bat",
+      "sha256": "cfda371f92a2cd1d215a5d0bd717fd7a64ca22f3434c701c1379cdc6da5e4a87",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "START_BETA_SPRINT4.bat",
+      "sha256": "791780533fb751503f1a602648cad0213d4a32bb668406dc484f4d7d4ff2a4e5",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "START_BETA_SPRINT5.bat",
+      "sha256": "10384486ef4e7a22142f50a082e466fc2488267d135cfd1de61291a4b14fdef9",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "\u4e00\u952e\u542f\u52a8(\u6e90\u7801\u5f00\u53d1\u7248).bat",
+      "sha256": "e2e2014d60bdda08a29e02706aa9f52dcea78812f29983c411993fee38e1c898",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "\u4e00\u952e\u542f\u52a8\u9884\u89c8.bat",
+      "sha256": "c25148cd744db8c9877b892c0384aa388aeb3e05ba67b08afdfedb74a9439523",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    },
+    {
+      "path": "\u53cc\u51fb\u76f4\u63a5\u9884\u89c8(\u514d\u88c5\u73af\u5883).bat",
+      "sha256": "90cdd0e52b7ad1680cc4fdf71817e92c0cc8f721758cf26bda5ca9483e684b91",
+      "original_commit": "0d409029994aa114358812cac2dc9c975749c0cd"
+    }
+  ]
+}

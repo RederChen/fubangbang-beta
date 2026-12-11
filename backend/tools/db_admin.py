@@ -216,6 +216,8 @@ def main():
         if needs_wanted_upgrade(target):
             raise RuntimeError('Existing products need upgrade-wanted before schema initialization; back up before upgrading.')
         with target.begin() as connection: Base.metadata.create_all(bind=connection)
+        from src.services.tag_service import seed_tags
+        seed_tags(target)
         target.dispose(); print('Database schema initialized; existing rows were not changed.')
     elif args.action == 'upgrade-wanted':
         target = engine()

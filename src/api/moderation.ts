@@ -8,7 +8,7 @@ export interface ModerationAudit {
 export interface AdminReport extends ContentReport {
   reporter_id: number; reporter_name: string; reviewer_name: string | null; owner_id: number | null;
   action: 'KEEP' | 'HIDE' | null; moderation_id: number | null; target_version: number;
-  current_content: { title: string; text: string; image_url: string } | null; audit: ModerationAudit[];
+  current_content: { title: string; text: string; image_url: string; image_urls?: string[] } | null; audit: ModerationAudit[];
 }
 export async function getModerationAccess(signal?: AbortSignal) {
   return (await request<{ is_admin: boolean; user_id: number }>('/moderation/access', { signal })).data;

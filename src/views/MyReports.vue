@@ -6,7 +6,7 @@
     <template v-else>
       <p v-if="!items.length" class="reports-empty">还没有举报记录。发现问题时，可在物品或攻略详情中提交举报。</p>
       <article v-for="item in items" :key="item.id" class="report-card" :data-report-id="item.id">
-        <div class="report-card-heading"><strong>#{{ item.id }} · {{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="report-status">{{ reportStatusLabels[item.status] }}</span></div>
+        <div class="report-card-heading"><strong>#{{ item.id }}，{{ item.target_type === 'PRODUCT' ? '物品举报' : '攻略举报' }}</strong><span class="report-status">{{ reportStatusLabels[item.status] }}</span></div>
         <h2>{{ item.target_title }}</h2>
         <p>原因：{{ reasonLabels[item.reason] || item.reason }}</p>
         <p v-if="item.description" class="report-saved-description">{{ item.description }}</p>

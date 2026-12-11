@@ -1,0 +1,88 @@
+{
+  "result": "PASS",
+  "passed": 10,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "ZIP5-01-version",
+      "result": "PASS",
+      "steps": "Open the compiled extracted package with the reporter account.",
+      "expected": "Serve the exact release identity and a reportable wanted detail.",
+      "actual": "The extracted compiled build exposed the current reporting flow.",
+      "screenshot": "images/ZIP5-01-version.png"
+    },
+    {
+      "id": "ZIP5-02-wanted-report",
+      "result": "PASS",
+      "steps": "Submit a wanted report through real form input.",
+      "expected": "Save a real Pending receipt.",
+      "actual": "The wanted report was saved by the extracted application.",
+      "screenshot": "images/ZIP5-02-wanted-report.png"
+    },
+    {
+      "id": "ZIP5-03-guide-report",
+      "result": "PASS",
+      "steps": "Submit a separate guide report.",
+      "expected": "Save the second target type.",
+      "actual": "Both wanted and guide reports were persisted.",
+      "screenshot": "images/ZIP5-03-guide-report.png"
+    },
+    {
+      "id": "ZIP5-04-review-hide",
+      "result": "PASS",
+      "steps": "Use the locally configured reviewer account to uphold and hide the wanted resource.",
+      "expected": "Save one review and hide the original content.",
+      "actual": "The maintainer-configured role could perform a real moderation action.",
+      "screenshot": "images/ZIP5-04-review-hide.png"
+    },
+    {
+      "id": "ZIP5-05-reporter-result",
+      "result": "PASS",
+      "steps": "View the reporter’s private history.",
+      "expected": "Show the processing result and unavailable target.",
+      "actual": "The reporter saw the saved review explanation and hidden-content message.",
+      "screenshot": "images/ZIP5-05-reporter-result.png"
+    },
+    {
+      "id": "ZIP5-06-dismiss",
+      "result": "PASS",
+      "steps": "Dismiss the guide report.",
+      "expected": "Keep the guide available and save the decision.",
+      "actual": "The guide remained public with a durable dismissed report.",
+      "screenshot": "images/ZIP5-06-dismiss.png"
+    },
+    {
+      "id": "ZIP5-07-restore",
+      "result": "PASS",
+      "steps": "Restore the moderated content with an explanation.",
+      "expected": "Retain the original review and add one restoration audit.",
+      "actual": "Visibility returned and both audit records remained.",
+      "screenshot": "images/ZIP5-07-restore.png"
+    },
+    {
+      "id": "ZIP5-08-permission",
+      "result": "PASS",
+      "steps": "Open the admin page and API using the ordinary owner.",
+      "expected": "Deny access to reviewer data.",
+      "actual": "The fresh installation enforced page and server authorization.",
+      "screenshot": "images/ZIP5-08-permission.png"
+    },
+    {
+      "id": "ZIP5-09-editor-scroll",
+      "result": "PASS",
+      "steps": "Fill the post editor and scroll to its footer.",
+      "expected": "Reach the real publish action.",
+      "actual": "The publish action remained reachable in the fresh package.",
+      "screenshot": "images/ZIP5-09-editor-scroll.png"
+    },
+    {
+      "id": "ZIP5-10-editor-publish",
+      "result": "PASS",
+      "steps": "Publish from the editor.",
+      "expected": "Open the newly persisted post detail.",
+      "actual": "The fresh compiled package published a real new guide.",
+      "screenshot": "images/ZIP5-10-editor-publish.png"
+    }
+  ],
+  "runtime_errors": []
+}

@@ -1,0 +1,2401 @@
+{
+  "method": "Actual mouse-wheel, coordinate click/hit-testing and touch gesture. No scrollIntoView, DOM scroll writes or ElementHandle.click.",
+  "passed": 144,
+  "errors": [],
+  "records": [
+    {
+      "id": "desktop-scaled-editor",
+      "result": "PASS",
+      "steps": "Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.",
+      "expected": "The body scrolls and publish remains reachable.",
+      "actual": {
+        "top": 0,
+        "height": 782,
+        "content": 974,
+        "after": 192
+      }
+    },
+    {
+      "id": "desktop-scaled-published",
+      "result": "PASS",
+      "steps": "Physically click publish and read the saved post from the API.",
+      "expected": "A real post is persisted and its detail is opened.",
+      "actual": "Publication succeeded; title and content were retained."
+    },
+    {
+      "id": "desktop-scaled-long-detail",
+      "result": "PASS",
+      "steps": "Open a 150-line post with 24 saved comments; wheel to the end.",
+      "expected": "The detail scrolls to its last loaded comment and pagination.",
+      "actual": {
+        "top": 0,
+        "height": 911,
+        "content": 9899,
+        "after": 8988
+      }
+    },
+    {
+      "id": "desktop-scaled-tag-panel",
+      "result": "PASS",
+      "steps": "Open the tag selector and inspect its two-column panel inside the phone.",
+      "expected": "All option buttons have suitable dimensions, fit text and stay in the frame.",
+      "actual": {
+        "contained": true,
+        "sizes": [
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "desktop-scaled-filters",
+      "result": "PASS",
+      "steps": "Select a tag and campus; reopen and dismiss with Escape.",
+      "expected": "Both URL filters update; dismissal restores focus.",
+      "actual": "Tag/campus selection and keyboard dismissal passed."
+    },
+    {
+      "id": "desktop-scaled-route-1",
+      "result": "PASS",
+      "steps": "Open /; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 931,
+        "after": 86
+      }
+    },
+    {
+      "id": "desktop-scaled-route-2",
+      "result": "PASS",
+      "steps": "Open /idle; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/idle",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3193,
+        "after": 2348
+      }
+    },
+    {
+      "id": "desktop-scaled-route-3",
+      "result": "PASS",
+      "steps": "Open /forum; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 2487,
+        "after": 1642
+      }
+    },
+    {
+      "id": "desktop-scaled-route-4",
+      "result": "PASS",
+      "steps": "Open /profile; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/profile",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 845,
+        "after": 0
+      }
+    },
+    {
+      "id": "desktop-scaled-route-5",
+      "result": "PASS",
+      "steps": "Open /product/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".detail-scroll-body",
+        "top": 0,
+        "height": 803,
+        "content": 1408,
+        "after": 605
+      }
+    },
+    {
+      "id": "desktop-scaled-route-6",
+      "result": "PASS",
+      "steps": "Open /forum/new; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/new",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 782,
+        "content": 974,
+        "after": 192
+      }
+    },
+    {
+      "id": "desktop-scaled-route-7",
+      "result": "PASS",
+      "steps": "Open /forum/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 782,
+        "content": 939,
+        "after": 157
+      }
+    },
+    {
+      "id": "desktop-scaled-route-8",
+      "result": "PASS",
+      "steps": "Open /forum/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 911,
+        "content": 9899,
+        "after": 8988
+      }
+    },
+    {
+      "id": "desktop-scaled-route-9",
+      "result": "PASS",
+      "steps": "Open /publish?post_type=WANTED; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/publish?post_type=WANTED",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 791,
+        "content": 1548,
+        "after": 757
+      }
+    },
+    {
+      "id": "desktop-scaled-route-10",
+      "result": "PASS",
+      "steps": "Open /product/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 791,
+        "content": 1492,
+        "after": 701
+      }
+    },
+    {
+      "id": "desktop-scaled-route-11",
+      "result": "PASS",
+      "steps": "Open /my-posts; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-posts",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3719,
+        "after": 2874
+      }
+    },
+    {
+      "id": "desktop-scaled-route-12",
+      "result": "PASS",
+      "steps": "Open /my-products; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-products",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3384,
+        "after": 2539
+      }
+    },
+    {
+      "id": "desktop-scaled-route-13",
+      "result": "PASS",
+      "steps": "Open /favorites; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/favorites",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3966,
+        "after": 3121
+      }
+    },
+    {
+      "id": "desktop-scaled-route-14",
+      "result": "PASS",
+      "steps": "Open /transactions; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/transactions",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 5186,
+        "after": 4341
+      }
+    },
+    {
+      "id": "desktop-scaled-route-15",
+      "result": "PASS",
+      "steps": "Open /settings; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/settings",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 1241,
+        "after": 396
+      }
+    },
+    {
+      "id": "desktop-scaled-route-16",
+      "result": "PASS",
+      "steps": "Open /notifications; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/notifications",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 4110,
+        "after": 3265
+      }
+    },
+    {
+      "id": "desktop-scaled-route-17",
+      "result": "PASS",
+      "steps": "Open /login; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/login",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".login-page",
+        "top": 0,
+        "height": 911,
+        "content": 911,
+        "after": 0
+      }
+    },
+    {
+      "id": "desktop-scaled-route-18",
+      "result": "PASS",
+      "steps": "Open /register; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/register",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".register-page",
+        "top": 0,
+        "height": 911,
+        "content": 911,
+        "after": 0
+      }
+    },
+    {
+      "id": "phone-editor",
+      "result": "PASS",
+      "steps": "Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.",
+      "expected": "The body scrolls and publish remains reachable.",
+      "actual": {
+        "top": 0,
+        "height": 670,
+        "content": 994,
+        "after": 324
+      }
+    },
+    {
+      "id": "phone-published",
+      "result": "PASS",
+      "steps": "Physically click publish and read the saved post from the API.",
+      "expected": "A real post is persisted and its detail is opened.",
+      "actual": "Publication succeeded; title and content were retained."
+    },
+    {
+      "id": "phone-long-detail",
+      "result": "PASS",
+      "steps": "Open a 150-line post with 24 saved comments; wheel to the end.",
+      "expected": "The detail scrolls to its last loaded comment and pagination.",
+      "actual": {
+        "top": 0,
+        "height": 799,
+        "content": 9899,
+        "after": 9100
+      }
+    },
+    {
+      "id": "phone-tag-panel",
+      "result": "PASS",
+      "steps": "Open the tag selector and inspect its two-column panel inside the phone.",
+      "expected": "All option buttons have suitable dimensions, fit text and stay in the frame.",
+      "actual": {
+        "contained": true,
+        "sizes": [
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "phone-filters",
+      "result": "PASS",
+      "steps": "Select a tag and campus; reopen and dismiss with Escape.",
+      "expected": "Both URL filters update; dismissal restores focus.",
+      "actual": "Tag/campus selection and keyboard dismissal passed."
+    },
+    {
+      "id": "phone-route-1",
+      "result": "PASS",
+      "steps": "Open /; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 948,
+        "after": 215
+      }
+    },
+    {
+      "id": "phone-route-2",
+      "result": "PASS",
+      "steps": "Open /idle; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/idle",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 2993,
+        "after": 2260
+      }
+    },
+    {
+      "id": "phone-route-3",
+      "result": "PASS",
+      "steps": "Open /forum; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 2487,
+        "after": 1754
+      }
+    },
+    {
+      "id": "phone-route-4",
+      "result": "PASS",
+      "steps": "Open /profile; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/profile",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 743,
+        "after": 10
+      }
+    },
+    {
+      "id": "phone-route-5",
+      "result": "PASS",
+      "steps": "Open /product/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".detail-scroll-body",
+        "top": 0,
+        "height": 691,
+        "content": 1443,
+        "after": 752
+      }
+    },
+    {
+      "id": "phone-route-6",
+      "result": "PASS",
+      "steps": "Open /forum/new; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/new",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 670,
+        "content": 994,
+        "after": 324
+      }
+    },
+    {
+      "id": "phone-route-7",
+      "result": "PASS",
+      "steps": "Open /forum/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 670,
+        "content": 939,
+        "after": 269
+      }
+    },
+    {
+      "id": "phone-route-8",
+      "result": "PASS",
+      "steps": "Open /forum/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 799,
+        "content": 9899,
+        "after": 9100
+      }
+    },
+    {
+      "id": "phone-route-9",
+      "result": "PASS",
+      "steps": "Open /publish?post_type=WANTED; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/publish?post_type=WANTED",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 679,
+        "content": 1550,
+        "after": 871
+      }
+    },
+    {
+      "id": "phone-route-10",
+      "result": "PASS",
+      "steps": "Open /product/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 679,
+        "content": 1494,
+        "after": 815
+      }
+    },
+    {
+      "id": "phone-route-11",
+      "result": "PASS",
+      "steps": "Open /my-posts; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-posts",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 3719,
+        "after": 2986
+      }
+    },
+    {
+      "id": "phone-route-12",
+      "result": "PASS",
+      "steps": "Open /my-products; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-products",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 3384,
+        "after": 2651
+      }
+    },
+    {
+      "id": "phone-route-13",
+      "result": "PASS",
+      "steps": "Open /favorites; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/favorites",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 3726,
+        "after": 2993
+      }
+    },
+    {
+      "id": "phone-route-14",
+      "result": "PASS",
+      "steps": "Open /transactions; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/transactions",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 5186,
+        "after": 4453
+      }
+    },
+    {
+      "id": "phone-route-15",
+      "result": "PASS",
+      "steps": "Open /settings; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/settings",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 1265,
+        "after": 532
+      }
+    },
+    {
+      "id": "phone-route-16",
+      "result": "PASS",
+      "steps": "Open /notifications; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/notifications",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 733,
+        "content": 4110,
+        "after": 3377
+      }
+    },
+    {
+      "id": "phone-route-17",
+      "result": "PASS",
+      "steps": "Open /login; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/login",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".login-page",
+        "top": 0,
+        "height": 799,
+        "content": 799,
+        "after": 0
+      }
+    },
+    {
+      "id": "phone-route-18",
+      "result": "PASS",
+      "steps": "Open /register; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/register",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".register-page",
+        "top": 0,
+        "height": 799,
+        "content": 850,
+        "after": 51
+      }
+    },
+    {
+      "id": "small-phone-editor",
+      "result": "PASS",
+      "steps": "Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.",
+      "expected": "The body scrolls and publish remains reachable.",
+      "actual": {
+        "top": 0,
+        "height": 394,
+        "content": 1101,
+        "after": 707
+      }
+    },
+    {
+      "id": "small-phone-published",
+      "result": "PASS",
+      "steps": "Physically click publish and read the saved post from the API.",
+      "expected": "A real post is persisted and its detail is opened.",
+      "actual": "Publication succeeded; title and content were retained."
+    },
+    {
+      "id": "small-phone-long-detail",
+      "result": "PASS",
+      "steps": "Open a 150-line post with 24 saved comments; wheel to the end.",
+      "expected": "The detail scrolls to its last loaded comment and pagination.",
+      "actual": {
+        "top": 0,
+        "height": 523,
+        "content": 14895,
+        "after": 14372
+      }
+    },
+    {
+      "id": "small-phone-tag-panel",
+      "result": "PASS",
+      "steps": "Open the tag selector and inspect its two-column panel inside the phone.",
+      "expected": "All option buttons have suitable dimensions, fit text and stay in the frame.",
+      "actual": {
+        "contained": true,
+        "sizes": [
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 128,
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "small-phone-filters",
+      "result": "PASS",
+      "steps": "Select a tag and campus; reopen and dismiss with Escape.",
+      "expected": "Both URL filters update; dismissal restores focus.",
+      "actual": "Tag/campus selection and keyboard dismissal passed."
+    },
+    {
+      "id": "small-phone-route-1",
+      "result": "PASS",
+      "steps": "Open /; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 948,
+        "after": 491
+      }
+    },
+    {
+      "id": "small-phone-route-2",
+      "result": "PASS",
+      "steps": "Open /idle; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/idle",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 2727,
+        "after": 2270
+      }
+    },
+    {
+      "id": "small-phone-route-3",
+      "result": "PASS",
+      "steps": "Open /forum; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 2539,
+        "after": 2082
+      }
+    },
+    {
+      "id": "small-phone-route-4",
+      "result": "PASS",
+      "steps": "Open /profile; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/profile",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 756,
+        "after": 299
+      }
+    },
+    {
+      "id": "small-phone-route-5",
+      "result": "PASS",
+      "steps": "Open /product/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".detail-scroll-body",
+        "top": 0,
+        "height": 415,
+        "content": 1695,
+        "after": 1280
+      }
+    },
+    {
+      "id": "small-phone-route-6",
+      "result": "PASS",
+      "steps": "Open /forum/new; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/new",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 394,
+        "content": 1101,
+        "after": 707
+      }
+    },
+    {
+      "id": "small-phone-route-7",
+      "result": "PASS",
+      "steps": "Open /forum/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 394,
+        "content": 1066,
+        "after": 672
+      }
+    },
+    {
+      "id": "small-phone-route-8",
+      "result": "PASS",
+      "steps": "Open /forum/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 523,
+        "content": 14895,
+        "after": 14372
+      }
+    },
+    {
+      "id": "small-phone-route-9",
+      "result": "PASS",
+      "steps": "Open /publish?post_type=WANTED; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/publish?post_type=WANTED",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 403,
+        "content": 1673,
+        "after": 1270
+      }
+    },
+    {
+      "id": "small-phone-route-10",
+      "result": "PASS",
+      "steps": "Open /product/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 403,
+        "content": 1617,
+        "after": 1214
+      }
+    },
+    {
+      "id": "small-phone-route-11",
+      "result": "PASS",
+      "steps": "Open /my-posts; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-posts",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 3771,
+        "after": 3314
+      }
+    },
+    {
+      "id": "small-phone-route-12",
+      "result": "PASS",
+      "steps": "Open /my-products; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-products",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 4424,
+        "after": 3967
+      }
+    },
+    {
+      "id": "small-phone-route-13",
+      "result": "PASS",
+      "steps": "Open /favorites; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/favorites",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 3390,
+        "after": 2933
+      }
+    },
+    {
+      "id": "small-phone-route-14",
+      "result": "PASS",
+      "steps": "Open /transactions; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/transactions",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 5186,
+        "after": 4729
+      }
+    },
+    {
+      "id": "small-phone-route-15",
+      "result": "PASS",
+      "steps": "Open /settings; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/settings",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 1325,
+        "after": 868
+      }
+    },
+    {
+      "id": "small-phone-route-16",
+      "result": "PASS",
+      "steps": "Open /notifications; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/notifications",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 457,
+        "content": 4610,
+        "after": 4153
+      }
+    },
+    {
+      "id": "small-phone-route-17",
+      "result": "PASS",
+      "steps": "Open /login; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/login",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".login-page",
+        "top": 0,
+        "height": 523,
+        "content": 724,
+        "after": 201
+      }
+    },
+    {
+      "id": "small-phone-route-18",
+      "result": "PASS",
+      "steps": "Open /register; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/register",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".register-page",
+        "top": 0,
+        "height": 523,
+        "content": 890,
+        "after": 367
+      }
+    },
+    {
+      "id": "landscape-editor",
+      "result": "PASS",
+      "steps": "Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.",
+      "expected": "The body scrolls and publish remains reachable.",
+      "actual": {
+        "top": 0,
+        "height": 782,
+        "content": 974,
+        "after": 192
+      }
+    },
+    {
+      "id": "landscape-published",
+      "result": "PASS",
+      "steps": "Physically click publish and read the saved post from the API.",
+      "expected": "A real post is persisted and its detail is opened.",
+      "actual": "Publication succeeded; title and content were retained."
+    },
+    {
+      "id": "landscape-long-detail",
+      "result": "PASS",
+      "steps": "Open a 150-line post with 24 saved comments; wheel to the end.",
+      "expected": "The detail scrolls to its last loaded comment and pagination.",
+      "actual": {
+        "top": 0,
+        "height": 911,
+        "content": 9899,
+        "after": 8988
+      }
+    },
+    {
+      "id": "landscape-tag-panel",
+      "result": "PASS",
+      "steps": "Open the tag selector and inspect its two-column panel inside the phone.",
+      "expected": "All option buttons have suitable dimensions, fit text and stay in the frame.",
+      "actual": {
+        "contained": true,
+        "sizes": [
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "landscape-filters",
+      "result": "PASS",
+      "steps": "Select a tag and campus; reopen and dismiss with Escape.",
+      "expected": "Both URL filters update; dismissal restores focus.",
+      "actual": "Tag/campus selection and keyboard dismissal passed."
+    },
+    {
+      "id": "landscape-route-1",
+      "result": "PASS",
+      "steps": "Open /; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 931,
+        "after": 86
+      }
+    },
+    {
+      "id": "landscape-route-2",
+      "result": "PASS",
+      "steps": "Open /idle; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/idle",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3193,
+        "after": 2348
+      }
+    },
+    {
+      "id": "landscape-route-3",
+      "result": "PASS",
+      "steps": "Open /forum; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 2487,
+        "after": 1642
+      }
+    },
+    {
+      "id": "landscape-route-4",
+      "result": "PASS",
+      "steps": "Open /profile; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/profile",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 845,
+        "after": 0
+      }
+    },
+    {
+      "id": "landscape-route-5",
+      "result": "PASS",
+      "steps": "Open /product/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".detail-scroll-body",
+        "top": 0,
+        "height": 803,
+        "content": 1408,
+        "after": 605
+      }
+    },
+    {
+      "id": "landscape-route-6",
+      "result": "PASS",
+      "steps": "Open /forum/new; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/new",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 782,
+        "content": 974,
+        "after": 192
+      }
+    },
+    {
+      "id": "landscape-route-7",
+      "result": "PASS",
+      "steps": "Open /forum/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 782,
+        "content": 939,
+        "after": 157
+      }
+    },
+    {
+      "id": "landscape-route-8",
+      "result": "PASS",
+      "steps": "Open /forum/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 911,
+        "content": 9899,
+        "after": 8988
+      }
+    },
+    {
+      "id": "landscape-route-9",
+      "result": "PASS",
+      "steps": "Open /publish?post_type=WANTED; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/publish?post_type=WANTED",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 791,
+        "content": 1548,
+        "after": 757
+      }
+    },
+    {
+      "id": "landscape-route-10",
+      "result": "PASS",
+      "steps": "Open /product/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 791,
+        "content": 1492,
+        "after": 701
+      }
+    },
+    {
+      "id": "landscape-route-11",
+      "result": "PASS",
+      "steps": "Open /my-posts; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-posts",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3719,
+        "after": 2874
+      }
+    },
+    {
+      "id": "landscape-route-12",
+      "result": "PASS",
+      "steps": "Open /my-products; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-products",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3384,
+        "after": 2539
+      }
+    },
+    {
+      "id": "landscape-route-13",
+      "result": "PASS",
+      "steps": "Open /favorites; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/favorites",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3966,
+        "after": 3121
+      }
+    },
+    {
+      "id": "landscape-route-14",
+      "result": "PASS",
+      "steps": "Open /transactions; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/transactions",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 5186,
+        "after": 4341
+      }
+    },
+    {
+      "id": "landscape-route-15",
+      "result": "PASS",
+      "steps": "Open /settings; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/settings",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 1241,
+        "after": 396
+      }
+    },
+    {
+      "id": "landscape-route-16",
+      "result": "PASS",
+      "steps": "Open /notifications; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/notifications",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 4110,
+        "after": 3265
+      }
+    },
+    {
+      "id": "landscape-route-17",
+      "result": "PASS",
+      "steps": "Open /login; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/login",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".login-page",
+        "top": 0,
+        "height": 911,
+        "content": 911,
+        "after": 0
+      }
+    },
+    {
+      "id": "landscape-route-18",
+      "result": "PASS",
+      "steps": "Open /register; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/register",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".register-page",
+        "top": 0,
+        "height": 911,
+        "content": 911,
+        "after": 0
+      }
+    },
+    {
+      "id": "standard-editor",
+      "result": "PASS",
+      "steps": "Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.",
+      "expected": "The body scrolls and publish remains reachable.",
+      "actual": {
+        "top": 0,
+        "height": 782,
+        "content": 974,
+        "after": 192
+      }
+    },
+    {
+      "id": "standard-published",
+      "result": "PASS",
+      "steps": "Physically click publish and read the saved post from the API.",
+      "expected": "A real post is persisted and its detail is opened.",
+      "actual": "Publication succeeded; title and content were retained."
+    },
+    {
+      "id": "standard-long-detail",
+      "result": "PASS",
+      "steps": "Open a 150-line post with 24 saved comments; wheel to the end.",
+      "expected": "The detail scrolls to its last loaded comment and pagination.",
+      "actual": {
+        "top": 0,
+        "height": 911,
+        "content": 9899,
+        "after": 8988
+      }
+    },
+    {
+      "id": "standard-tag-panel",
+      "result": "PASS",
+      "steps": "Open the tag selector and inspect its two-column panel inside the phone.",
+      "expected": "All option buttons have suitable dimensions, fit text and stay in the frame.",
+      "actual": {
+        "contained": true,
+        "sizes": [
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 188,
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "standard-filters",
+      "result": "PASS",
+      "steps": "Select a tag and campus; reopen and dismiss with Escape.",
+      "expected": "Both URL filters update; dismissal restores focus.",
+      "actual": "Tag/campus selection and keyboard dismissal passed."
+    },
+    {
+      "id": "standard-route-1",
+      "result": "PASS",
+      "steps": "Open /; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 931,
+        "after": 86
+      }
+    },
+    {
+      "id": "standard-route-2",
+      "result": "PASS",
+      "steps": "Open /idle; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/idle",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3193,
+        "after": 2348
+      }
+    },
+    {
+      "id": "standard-route-3",
+      "result": "PASS",
+      "steps": "Open /forum; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 2487,
+        "after": 1642
+      }
+    },
+    {
+      "id": "standard-route-4",
+      "result": "PASS",
+      "steps": "Open /profile; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/profile",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 845,
+        "after": 0
+      }
+    },
+    {
+      "id": "standard-route-5",
+      "result": "PASS",
+      "steps": "Open /product/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".detail-scroll-body",
+        "top": 0,
+        "height": 803,
+        "content": 1408,
+        "after": 605
+      }
+    },
+    {
+      "id": "standard-route-6",
+      "result": "PASS",
+      "steps": "Open /forum/new; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/new",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 782,
+        "content": 974,
+        "after": 192
+      }
+    },
+    {
+      "id": "standard-route-7",
+      "result": "PASS",
+      "steps": "Open /forum/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 782,
+        "content": 939,
+        "after": 157
+      }
+    },
+    {
+      "id": "standard-route-8",
+      "result": "PASS",
+      "steps": "Open /forum/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 911,
+        "content": 9899,
+        "after": 8988
+      }
+    },
+    {
+      "id": "standard-route-9",
+      "result": "PASS",
+      "steps": "Open /publish?post_type=WANTED; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/publish?post_type=WANTED",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 791,
+        "content": 1548,
+        "after": 757
+      }
+    },
+    {
+      "id": "standard-route-10",
+      "result": "PASS",
+      "steps": "Open /product/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 791,
+        "content": 1492,
+        "after": 701
+      }
+    },
+    {
+      "id": "standard-route-11",
+      "result": "PASS",
+      "steps": "Open /my-posts; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-posts",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3719,
+        "after": 2874
+      }
+    },
+    {
+      "id": "standard-route-12",
+      "result": "PASS",
+      "steps": "Open /my-products; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-products",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3384,
+        "after": 2539
+      }
+    },
+    {
+      "id": "standard-route-13",
+      "result": "PASS",
+      "steps": "Open /favorites; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/favorites",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 3966,
+        "after": 3121
+      }
+    },
+    {
+      "id": "standard-route-14",
+      "result": "PASS",
+      "steps": "Open /transactions; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/transactions",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 5186,
+        "after": 4341
+      }
+    },
+    {
+      "id": "standard-route-15",
+      "result": "PASS",
+      "steps": "Open /settings; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/settings",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 1241,
+        "after": 396
+      }
+    },
+    {
+      "id": "standard-route-16",
+      "result": "PASS",
+      "steps": "Open /notifications; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/notifications",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 845,
+        "content": 4110,
+        "after": 3265
+      }
+    },
+    {
+      "id": "standard-route-17",
+      "result": "PASS",
+      "steps": "Open /login; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/login",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".login-page",
+        "top": 0,
+        "height": 911,
+        "content": 911,
+        "after": 0
+      }
+    },
+    {
+      "id": "standard-route-18",
+      "result": "PASS",
+      "steps": "Open /register; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/register",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".register-page",
+        "top": 0,
+        "height": 911,
+        "content": 911,
+        "after": 0
+      }
+    },
+    {
+      "id": "short-height-editor",
+      "result": "PASS",
+      "steps": "Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.",
+      "expected": "The body scrolls and publish remains reachable.",
+      "actual": {
+        "top": 200,
+        "height": 246,
+        "content": 994,
+        "after": 748
+      }
+    },
+    {
+      "id": "short-height-published",
+      "result": "PASS",
+      "steps": "Physically click publish and read the saved post from the API.",
+      "expected": "A real post is persisted and its detail is opened.",
+      "actual": "Publication succeeded; title and content were retained."
+    },
+    {
+      "id": "short-height-long-detail",
+      "result": "PASS",
+      "steps": "Open a 150-line post with 24 saved comments; wheel to the end.",
+      "expected": "The detail scrolls to its last loaded comment and pagination.",
+      "actual": {
+        "top": 0,
+        "height": 375,
+        "content": 9899,
+        "after": 9524
+      }
+    },
+    {
+      "id": "short-height-tag-panel",
+      "result": "PASS",
+      "steps": "Open the tag selector and inspect its two-column panel inside the phone.",
+      "expected": "All option buttons have suitable dimensions, fit text and stay in the frame.",
+      "actual": {
+        "contained": true,
+        "sizes": [
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          },
+          {
+            "height": 44,
+            "width": 163,
+            "fits": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-height-panel-scroll",
+      "result": "PASS",
+      "steps": "Use a real wheel to reveal the final tag option on the short screen.",
+      "expected": "The options scroll inside the contained panel.",
+      "actual": "The final option is reachable without moving the panel out of frame."
+    },
+    {
+      "id": "short-height-filters",
+      "result": "PASS",
+      "steps": "Select a tag and campus; reopen and dismiss with Escape.",
+      "expected": "Both URL filters update; dismissal restores focus.",
+      "actual": "Tag/campus selection and keyboard dismissal passed."
+    },
+    {
+      "id": "short-height-route-1",
+      "result": "PASS",
+      "steps": "Open /; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 948,
+        "after": 639
+      }
+    },
+    {
+      "id": "short-height-route-2",
+      "result": "PASS",
+      "steps": "Open /idle; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/idle",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 2993,
+        "after": 2684
+      }
+    },
+    {
+      "id": "short-height-route-3",
+      "result": "PASS",
+      "steps": "Open /forum; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 2487,
+        "after": 2178
+      }
+    },
+    {
+      "id": "short-height-route-4",
+      "result": "PASS",
+      "steps": "Open /profile; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/profile",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 743,
+        "after": 434
+      }
+    },
+    {
+      "id": "short-height-route-5",
+      "result": "PASS",
+      "steps": "Open /product/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".detail-scroll-body",
+        "top": 0,
+        "height": 267,
+        "content": 1443,
+        "after": 1176
+      }
+    },
+    {
+      "id": "short-height-route-6",
+      "result": "PASS",
+      "steps": "Open /forum/new; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/new",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 246,
+        "content": 994,
+        "after": 748
+      }
+    },
+    {
+      "id": "short-height-route-7",
+      "result": "PASS",
+      "steps": "Open /forum/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".forum-editor-body",
+        "top": 0,
+        "height": 246,
+        "content": 939,
+        "after": 693
+      }
+    },
+    {
+      "id": "short-height-route-8",
+      "result": "PASS",
+      "steps": "Open /forum/1; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/forum/1",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 375,
+        "content": 9899,
+        "after": 9524
+      }
+    },
+    {
+      "id": "short-height-route-9",
+      "result": "PASS",
+      "steps": "Open /publish?post_type=WANTED; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/publish?post_type=WANTED",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 255,
+        "content": 1550,
+        "after": 1295
+      }
+    },
+    {
+      "id": "short-height-route-10",
+      "result": "PASS",
+      "steps": "Open /product/1/edit; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/product/1/edit",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".publish-body",
+        "top": 0,
+        "height": 255,
+        "content": 1494,
+        "after": 1239
+      }
+    },
+    {
+      "id": "short-height-route-11",
+      "result": "PASS",
+      "steps": "Open /my-posts; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-posts",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 3719,
+        "after": 3410
+      }
+    },
+    {
+      "id": "short-height-route-12",
+      "result": "PASS",
+      "steps": "Open /my-products; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/my-products",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 3384,
+        "after": 3075
+      }
+    },
+    {
+      "id": "short-height-route-13",
+      "result": "PASS",
+      "steps": "Open /favorites; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/favorites",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 3726,
+        "after": 3417
+      }
+    },
+    {
+      "id": "short-height-route-14",
+      "result": "PASS",
+      "steps": "Open /transactions; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/transactions",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 5186,
+        "after": 4877
+      }
+    },
+    {
+      "id": "short-height-route-15",
+      "result": "PASS",
+      "steps": "Open /settings; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/settings",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 1265,
+        "after": 956
+      }
+    },
+    {
+      "id": "short-height-route-16",
+      "result": "PASS",
+      "steps": "Open /notifications; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/notifications",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".app-scroll-viewport",
+        "top": 0,
+        "height": 309,
+        "content": 4110,
+        "after": 3801
+      }
+    },
+    {
+      "id": "short-height-route-17",
+      "result": "PASS",
+      "steps": "Open /login; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/login",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".login-page",
+        "top": 0,
+        "height": 375,
+        "content": 706,
+        "after": 331
+      }
+    },
+    {
+      "id": "short-height-route-18",
+      "result": "PASS",
+      "steps": "Open /register; inspect horizontal fit; physically wheel its scroll container.",
+      "expected": "The frame fits, no unintended horizontal overflow, and overflow content scrolls.",
+      "actual": {
+        "route": "/register",
+        "horizontalOverflow": false,
+        "frameInViewport": true,
+        "selector": ".register-page",
+        "top": 0,
+        "height": 375,
+        "content": 850,
+        "after": 475
+      }
+    },
+    {
+      "id": "edit-persistence",
+      "result": "PASS",
+      "steps": "Open the existing long guide, change its title and physically click Save.",
+      "expected": "Editing persists without losing its long content or tags.",
+      "actual": "The saved title changed and the long content remained."
+    },
+    {
+      "id": "draft-recovery",
+      "result": "PASS",
+      "steps": "Physically save a draft and reload the editor.",
+      "expected": "The draft and reachable footer survive reload.",
+      "actual": "Draft restored; the feedback banner did not displace the footer."
+    },
+    {
+      "id": "dialogs-320x568",
+      "result": "PASS",
+      "steps": "Open seller contact and reservation dialogs; scroll the dialog if necessary.",
+      "expected": "Both dialogs fit the viewport and the reservation action is reachable.",
+      "actual": "Dialog fit and bottom-action hit tests passed."
+    },
+    {
+      "id": "dialogs-390x420",
+      "result": "PASS",
+      "steps": "Open seller contact and reservation dialogs; scroll the dialog if necessary.",
+      "expected": "Both dialogs fit the viewport and the reservation action is reachable.",
+      "actual": "Dialog fit and bottom-action hit tests passed."
+    },
+    {
+      "id": "touch-editor",
+      "result": "PASS",
+      "steps": "Swipe upward on the editor with a Chromium touch gesture.",
+      "expected": "The form scrolls while its bottom action stays visible.",
+      "actual": "Touch scrolling advanced the form without moving its footer."
+    }
+  ]
+}

@@ -4,10 +4,10 @@
     <RequestState v-if="loading || error" :loading="loading" :error="error" @retry="load" />
     <template v-else-if="post">
       <article class="forum-panel">
-        <p class="forum-meta">{{ post.tag }} · {{ forumDate(post.created_at) }}</p><h1 class="forum-title">{{ post.title }}</h1>
+        <p class="forum-meta">{{ post.tag }}，{{ forumDate(post.created_at) }}</p><h1 class="forum-title">{{ post.title }}</h1>
         <div class="forum-author"><img :src="post.author.avatar" alt="" /><span>{{ post.author.name }}</span></div>
         <div v-if="isOwner" class="forum-actions"><RouterLink class="forum-button" :to="{ path: `/forum/${post.id}/edit`, query: detailContext(route.query) }">编辑帖子</RouterLink><button class="forum-button danger" @click="confirmDelete = { kind: 'post', id: post.id }">删除帖子</button></div>
-        <img v-if="post.image_url" :src="post.image_url" :alt="post.title" class="forum-cover" />
+        <ImageGallery v-if="postImages.length" :key="post.id" :images="postImages" :title="post.title" />
         <div class="forum-body">{{ post.content }}</div>
         <TagList :tags="post.tags" />
         <LikeButton :key="post.id" kind="post" :id="post.id" />
@@ -48,6 +48,7 @@ import LikeButton from '../components/common/LikeButton.vue';
 import TagList from '../components/common/TagList.vue';
 import RelatedContent from '../components/common/RelatedContent.vue';
 import ReportAction from '../components/common/ReportAction.vue';
+import ImageGallery from '../components/common/ImageGallery.vue';
 import { detailContext, detailReturn } from '../composables/detailNavigation';
 import '../styles/forum.css';
 const route = useRoute(), router = useRouter(), session = useUserStore();
@@ -60,6 +61,7 @@ const returnLabel = computed(() => {
   return '返回论坛';
 });
 const post = ref<ForumPost | null>(null), loading = ref(false), error = ref('');
+const postImages = computed(() => post.value?.image_urls?.length ? post.value.image_urls : post.value?.image_url ? [post.value.image_url] : []);
 const comments = ref<ForumComment[]>([]), commentPage = ref(1), totalComments = ref(0), commentsLoading = ref(false), commentsError = ref('');
 const commentText = ref(''), sending = ref(false), actionError = ref(''), message = ref('');
 const editingId = ref<number | null>(null), editingText = ref(''), commentBusy = ref(false);

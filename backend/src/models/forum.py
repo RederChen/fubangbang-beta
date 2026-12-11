@@ -21,6 +21,9 @@ class ForumPost(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     author: Mapped[User] = relationship()
+    images: Mapped[list["ForumPostImage"]] = relationship(
+        lazy="selectin", order_by="ForumPostImage.position", cascade="all, delete-orphan", passive_deletes=True,
+    )
     tags: Mapped[list[Tag]] = relationship(
         secondary="forum_post_tags", lazy="selectin", order_by="Tag.id", passive_deletes=True,
     )

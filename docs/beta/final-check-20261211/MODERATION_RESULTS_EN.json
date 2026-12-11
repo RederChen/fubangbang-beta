@@ -1,0 +1,282 @@
+{
+  "result": "PASS",
+  "passed": 39,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "S5-01-ordinary-access",
+      "result": "PASS",
+      "steps": "Open the admin route anonymously, then log in as an ordinary reporter.",
+      "expected": "Require login and deny admin data.",
+      "actual": "Login returned to the requested route, which denied the ordinary account."
+    },
+    {
+      "id": "S5-02-server-permission",
+      "result": "PASS",
+      "steps": "Inspect ordinary profile and directly request the admin API.",
+      "expected": "Hide the admin entry and return 403.",
+      "actual": "No admin menu appeared; the protected endpoint denied the request."
+    },
+    {
+      "id": "S5-03-admin-entry",
+      "result": "PASS",
+      "steps": "Sign in as the configured reviewer and open Profile > Report review.",
+      "expected": "Show the pending queue and Profile navigation state.",
+      "actual": "The reviewer saw four pending records and the correct bottom tab."
+    },
+    {
+      "id": "S5-04-filter",
+      "result": "PASS",
+      "steps": "Filter the pending queue to guides.",
+      "expected": "Show only the two guide reports.",
+      "actual": "Status and target filters returned the expected guide records."
+    },
+    {
+      "id": "S5-05-list-return",
+      "result": "PASS",
+      "steps": "Open a guide review detail and return.",
+      "expected": "Retain list filters.",
+      "actual": "The GUIDE filter survived the detail round trip."
+    },
+    {
+      "id": "S5-06-required-decision",
+      "result": "PASS",
+      "steps": "Attempt saving without choosing a decision.",
+      "expected": "Show validation and keep the report pending.",
+      "actual": "A required-decision message appeared without a saved review."
+    },
+    {
+      "id": "S5-07-required-explanation",
+      "result": "PASS",
+      "steps": "Choose upheld and hide but enter fewer than five characters.",
+      "expected": "Reject the short processing note.",
+      "actual": "The processing note was required before a review could be saved."
+    },
+    {
+      "id": "S5-08-uphold-hide",
+      "result": "PASS",
+      "steps": "Submit an upheld decision with hide through real inputs.",
+      "expected": "Save one decision, hide the target and show audit history.",
+      "actual": "The saved review, content state and single audit event agreed."
+    },
+    {
+      "id": "S5-09-reporter-result",
+      "result": "PASS",
+      "steps": "Open My Reports as the reporter after review.",
+      "expected": "Show the decision, processing explanation and unavailable original-content state.",
+      "actual": "Private history displayed the upheld result and retained the original report."
+    },
+    {
+      "id": "S5-10-result-notification",
+      "result": "PASS",
+      "steps": "Open the review notification.",
+      "expected": "Navigate to the reporter\u2019s own history.",
+      "actual": "The saved review notification opened My Reports."
+    },
+    {
+      "id": "S5-11-private-isolation",
+      "result": "PASS",
+      "steps": "Switch to the content owner and view report history.",
+      "expected": "Do not expose the reporter\u2019s records.",
+      "actual": "The owner\u2019s private report list was empty."
+    },
+    {
+      "id": "S5-12-hidden-surfaces",
+      "result": "PASS",
+      "steps": "Inspect market/search API and the matching guide\u2019s related products.",
+      "expected": "Exclude the hidden item on each surface.",
+      "actual": "List, keyword discovery and association all excluded the same hidden resource."
+    },
+    {
+      "id": "S5-13-hidden-direct-route",
+      "result": "PASS",
+      "steps": "Open the hidden item by its saved URL.",
+      "expected": "Show unavailable feedback, without an editable or reportable substitute.",
+      "actual": "The direct detail refused access and did not fall back to mock content."
+    },
+    {
+      "id": "S5-14-guide-hide",
+      "result": "PASS",
+      "steps": "Review a guide as upheld with hide.",
+      "expected": "Hide its public detail and related-guide entries.",
+      "actual": "The guide disappeared consistently while its report and audit remained."
+    },
+    {
+      "id": "S5-15-dismiss",
+      "result": "PASS",
+      "steps": "Dismiss a separate guide report with an explanation.",
+      "expected": "Retain the original guide and save the rejection result.",
+      "actual": "The guide remained public and the report was marked dismissed."
+    },
+    {
+      "id": "S5-16-reviewed-duplicate",
+      "result": "PASS",
+      "steps": "Repeat the already dismissed guide report.",
+      "expected": "Return its existing processed receipt and current status.",
+      "actual": "The duplicate receipt displayed the saved dismissed status instead of Pending."
+    },
+    {
+      "id": "S5-17-restore-validation",
+      "result": "PASS",
+      "steps": "Try restoring without a sufficient note.",
+      "expected": "Keep content hidden and require a restoration explanation.",
+      "actual": "The restore action required a meaningful explanation."
+    },
+    {
+      "id": "S5-18-restore",
+      "result": "PASS",
+      "steps": "Restore the hidden item with a corrective explanation.",
+      "expected": "Restore visibility without rewriting the original decision.",
+      "actual": "The item reappeared; the upheld decision and both audit events were retained."
+    },
+    {
+      "id": "S5-19-stale-admin",
+      "result": "PASS",
+      "steps": "Save from an old tab after another administrator has completed the review.",
+      "expected": "Reject the stale operation without overwriting the first decision.",
+      "actual": "A conflict message preserved the other administrator\u2019s single decision."
+    },
+    {
+      "id": "S5-20-lost-response",
+      "result": "PASS",
+      "steps": "Lose the first review response after it is saved, then retry the same form.",
+      "expected": "Recover the original decision with no second action.",
+      "actual": "The retained input recovered one saved review and one audit event."
+    },
+    {
+      "id": "S5-21-saving-lock",
+      "result": "PASS",
+      "steps": "Hold a review request in flight.",
+      "expected": "Disable repeat submission and changing the decision or note.",
+      "actual": "The real request locked inputs and the save button."
+    },
+    {
+      "id": "S5-22-list-retry",
+      "result": "PASS",
+      "steps": "Fail the queue load once and use the visible retry action.",
+      "expected": "Show failure without old data and recover the current queue.",
+      "actual": "The queue recovered after its retry button was pressed."
+    },
+    {
+      "id": "S5-23-pagination-return",
+      "result": "PASS",
+      "steps": "Visit page two, open a detail and return.",
+      "expected": "Preserve status/type/page together.",
+      "actual": "The filtered second-page queue was restored."
+    },
+    {
+      "id": "S5-24-out-of-range",
+      "result": "PASS",
+      "steps": "Open a queue page beyond its last result.",
+      "expected": "Clamp to the last populated page.",
+      "actual": "The queue recovered to its last valid page."
+    },
+    {
+      "id": "S5-25-review-mobile-320",
+      "result": "PASS",
+      "steps": "Use real scrolling to reach review fields and save control at mobile-320.",
+      "expected": "No clipping; the action remains reachable and at least 44 CSS px tall.",
+      "actual": "The review form was reachable at 320x568."
+    },
+    {
+      "id": "S5-26-restore-mobile-320",
+      "result": "PASS",
+      "steps": "Reach restoration controls on a processed guide at mobile-320.",
+      "expected": "Keep restoration and its explanation reachable.",
+      "actual": "The restoration control fit within the tested frame."
+    },
+    {
+      "id": "S5-25-review-mobile-390",
+      "result": "PASS",
+      "steps": "Use real scrolling to reach review fields and save control at mobile-390.",
+      "expected": "No clipping; the action remains reachable and at least 44 CSS px tall.",
+      "actual": "The review form was reachable at 390x844."
+    },
+    {
+      "id": "S5-26-restore-mobile-390",
+      "result": "PASS",
+      "steps": "Reach restoration controls on a processed guide at mobile-390.",
+      "expected": "Keep restoration and its explanation reachable.",
+      "actual": "The restoration control fit within the tested frame."
+    },
+    {
+      "id": "S5-25-review-mobile-440",
+      "result": "PASS",
+      "steps": "Use real scrolling to reach review fields and save control at mobile-440.",
+      "expected": "No clipping; the action remains reachable and at least 44 CSS px tall.",
+      "actual": "The review form was reachable at 440x956."
+    },
+    {
+      "id": "S5-26-restore-mobile-440",
+      "result": "PASS",
+      "steps": "Reach restoration controls on a processed guide at mobile-440.",
+      "expected": "Keep restoration and its explanation reachable.",
+      "actual": "The restoration control fit within the tested frame."
+    },
+    {
+      "id": "S5-25-review-short-height",
+      "result": "PASS",
+      "steps": "Use real scrolling to reach review fields and save control at short-height.",
+      "expected": "No clipping; the action remains reachable and at least 44 CSS px tall.",
+      "actual": "The review form was reachable at 390x420."
+    },
+    {
+      "id": "S5-26-restore-short-height",
+      "result": "PASS",
+      "steps": "Reach restoration controls on a processed guide at short-height.",
+      "expected": "Keep restoration and its explanation reachable.",
+      "actual": "The restoration control fit within the tested frame."
+    },
+    {
+      "id": "S5-25-review-desktop",
+      "result": "PASS",
+      "steps": "Use real scrolling to reach review fields and save control at desktop.",
+      "expected": "No clipping; the action remains reachable and at least 44 CSS px tall.",
+      "actual": "The review form was reachable at 1280x900."
+    },
+    {
+      "id": "S5-26-restore-desktop",
+      "result": "PASS",
+      "steps": "Reach restoration controls on a processed guide at desktop.",
+      "expected": "Keep restoration and its explanation reachable.",
+      "actual": "The restoration control fit within the tested frame."
+    },
+    {
+      "id": "S5-25-review-landscape",
+      "result": "PASS",
+      "steps": "Use real scrolling to reach review fields and save control at landscape.",
+      "expected": "No clipping; the action remains reachable and at least 44 CSS px tall.",
+      "actual": "The review form was reachable at 844x390."
+    },
+    {
+      "id": "S5-26-restore-landscape",
+      "result": "PASS",
+      "steps": "Reach restoration controls on a processed guide at landscape.",
+      "expected": "Keep restoration and its explanation reachable.",
+      "actual": "The restoration control fit within the tested frame."
+    },
+    {
+      "id": "S5-27-literal-note",
+      "result": "PASS",
+      "steps": "Save an explanation containing HTML-like characters.",
+      "expected": "Render it as literal text.",
+      "actual": "The explanation remained text and did not create an injected image."
+    },
+    {
+      "id": "S5-28-restart",
+      "result": "PASS",
+      "steps": "Restart the actual backend and reopen results with existing tokens.",
+      "expected": "Retain decisions, explanations, audit events and restored visibility.",
+      "actual": "The saved history and audit were byte-equivalent after one service restart."
+    },
+    {
+      "id": "S5-29-keyboard-review",
+      "result": "PASS",
+      "steps": "Select the decision with arrow keys, Tab to the explanation and submit with Enter.",
+      "expected": "Complete review without a mouse-only action.",
+      "actual": "Native radio selection, keyboard focus order and Enter submission saved the review."
+    }
+  ],
+  "runtime_errors": [],
+  "service_restarts": 1
+}

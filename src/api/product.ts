@@ -22,6 +22,7 @@ export function hasProductImage(product: Pick<Product, 'post_type' | 'image_url'
 }
 
 export interface ProductQueryParams {
+  sort?: 'latest' | 'price-asc';
   campus?: string;
   tag_id?: number;
   post_type?: ProductType;
@@ -60,8 +61,8 @@ export async function deleteProduct(id: number) {
   await request(`/products/${id}`, { method: 'DELETE' });
 }
 
-export async function getMyProducts() {
-  return (await request<Product[]>('/users/me/products')).data;
+export async function getMyProducts(page = 1, pageSize = 100) {
+  return (await request<Product[]>(`/users/me/products?page=${page}&page_size=${pageSize}`)).data;
 }
 
 export async function getSellerContact(id: number) {
