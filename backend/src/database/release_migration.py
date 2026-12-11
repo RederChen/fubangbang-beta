@@ -10,7 +10,7 @@ def backup_before_release(engine):
     info = inspect(engine)
     if engine.dialect.name != 'sqlite' or not info.has_table('users'):
         return None
-    if all(info.has_table(name) for name in ['product_images', 'user_security']):
+    if all(info.has_table(name) for name in ['product_images', 'user_security', 'forum_post_images']):
         return None
     filename = engine.url.database
     if not filename or filename == ':memory:':

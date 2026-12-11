@@ -1,5 +1,7 @@
 # Documentation and Evidence
 
+[Latest trial feedback improvement: forum multi-image sharing](beta/user-feedback/README.md)
+
 [Current final self-check and clean delivery](beta/final-check-20261211/README.md)
 
 [Latest release follow-up, new features and verification](beta/release/README.md)

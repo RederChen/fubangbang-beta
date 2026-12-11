@@ -6,6 +6,7 @@ from sqlalchemy.orm import selectinload
 from src.core.exceptions import AppError
 from src.dependencies.auth import CurrentUser, DatabaseSession
 from src.models.forum import ForumComment, ForumPost
+from src.models.release import ForumPostImage
 from src.schemas.common import ApiResponse, success
 from src.schemas.forum import CommentPage, CommentRead, CommentWrite, ForumCategory, PostPage, PostRead, PostWrite
 from src.schemas.product import ProductRead
@@ -33,8 +34,13 @@ def my_posts(db: DatabaseSession, user: CurrentUser, page: int = Query(1, ge=1),
 @router.post("/posts", response_model=ApiResponse[PostRead], status_code=201)
 def create_post(payload: PostWrite, db: DatabaseSession, user: CurrentUser):
     values = payload.model_dump()
+    images = values.pop('image_urls')
+    if images is not None:
+        values['image_url'] = images[0] if images else ''
     tags = resolve_tags(db, values.pop("tag_ids"))
     post = ForumPost(author_id=user.id, tags=tags, **values)
+    if images:
+        post.images = [ForumPostImage(position=i, url=url) for i, url in enumerate(images)]
     db.add(post)
     db.commit()
     return success(read_post(db, get_post(db, post.id)), code=201, message="帖子发布成功")
@@ -55,7 +61,15 @@ def post_related_products(post_id: int, db: DatabaseSession,
 def update_post(post_id: int, payload: PostWrite, db: DatabaseSession, user: CurrentUser):
     post = get_post(db, post_id, lock=True)
     ensure_owner(post.author_id, user.id)
-    values = payload.model_dump(exclude={"tag_ids"})
+    values = payload.model_dump(exclude={"tag_ids", "image_urls", "image_url"})
+    if 'image_urls' in payload.model_fields_set or ('image_url' in payload.model_fields_set and payload.image_url != post.image_url):
+        post.images.clear()
+        db.flush()
+        if payload.image_urls is not None:
+            post.images = [ForumPostImage(position=i, url=url) for i, url in enumerate(payload.image_urls)]
+            post.image_url = payload.image_urls[0] if payload.image_urls else ''
+        else:
+            post.image_url = payload.image_url
     if "tag_ids" in payload.model_fields_set:
         post.tags = resolve_tags(db, payload.tag_ids)
     for key, value in values.items():

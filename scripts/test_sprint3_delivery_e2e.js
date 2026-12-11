@@ -66,7 +66,7 @@ try {
   await go('/forum/new'); await click('[aria-label="帖子标题"]', '.forum-editor-body'); await page.keyboard.type('Fresh visible publish action');
   await click('[aria-label="帖子正文"]', '.forum-editor-body'); await page.keyboard.type('The editor must scroll and retain its publish button.');
   await click('.picker-options button:first-child', '.forum-editor-body');
-  await click('input[aria-label="帖子封面"]', '.forum-editor-body', false);
+  await click('input[aria-label="帖子图片"]', '.forum-editor-body', false);
   await record('ZIP-05-editor-scroll', 'Fill the post editor and physically wheel to the optional-cover field at 320px.', 'The form scrolls while the publish footer remains visible.', 'The bottom of the form and its fixed publish action were reachable.');
   await click('.forum-editor-footer button[type=submit]'); await page.waitForFunction(() => /^\/forum\/\d+$/.test(location.pathname));
   const publishedId = Number(new URL(page.url()).pathname.split('/').pop());

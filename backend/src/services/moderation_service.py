@@ -58,7 +58,7 @@ def admin_read(db, report):
         moderation_id=state.id if state else None, target_version=state.version if state else 0,
         owner_id=owner_id,
         current_content=dict(title=target.title, text=target.description if report.target_type == "PRODUCT" else target.content,
-                             image_url=target.image_url) if target else None,
+                             image_url=target.image_url, image_urls=[image.url for image in target.images] or ([target.image_url] if target.image_url else [])) if target else None,
         audit=[dict(id=a.id, report_id=a.report_id, moderation_id=a.moderation_id, actor_name=a.actor_name,
                     action=a.action, note=a.note, hidden_before=a.hidden_before, hidden_after=a.hidden_after,
                     version_before=a.version_before, version_after=a.version_after, created_at=a.created_at) for a in audit])

@@ -28,6 +28,7 @@ export interface Product {
 export type ForumTagType = 'blue' | 'green' | 'orange' | 'purple';
 
 export interface ForumPost {
+  image_urls?: string[];
   tags?: SharedTag[];
   id: number;
   title: string;
@@ -51,6 +52,7 @@ export interface ForumPost {
 
 export type ForumCategory = '备考' | '新生' | '宿舍' | '学习' | '生活';
 export interface ForumPostPayload {
+  image_urls?: string[];
   tag_ids?: number[];
   title: string;
   content: string;

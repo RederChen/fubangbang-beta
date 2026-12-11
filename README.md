@@ -1,6 +1,6 @@
 # 福帮帮 Beta
 
-校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-release-20261211`。
+校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-final-forum-20261211`。
 
 ## 运行
 
@@ -12,7 +12,7 @@
 
 - 商品与求购发布、搜索筛选、全局价格排序、收藏、联系和预订。
 - 最多6张商品图片、封面选择、编辑和草稿保留、详情图片切换。
-- 论坛、评论、主题标签，以及商品与攻略的关联推荐。
+- 论坛最多6张图片、封面调整、滑动浏览、草稿、评论和主题标签，以及商品与攻略的关联推荐。
 - 头像更换、资料编辑、修改密码和旧登录失效。
 - 举报、管理员审核、私密处理反馈、内容下架与恢复及操作历史。
 - 消息中心、我的发布、收藏和交易记录。

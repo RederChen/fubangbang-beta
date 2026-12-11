@@ -127,7 +127,7 @@ async function reviewed(status) { await page.waitForFunction(s=>document.querySe
   const denied=await fetch(base+'/api/moderation/reports',{headers:{Authorization:'Bearer '+owner.token}});assert.equal(denied.status,403);
   await record('ZIP5-08-permission','Open the admin page and API using the ordinary owner.','Deny access to reviewer data.','The fresh installation enforced page and server authorization.');
   await setSession(owner.token,'/forum/new');await page.waitForSelector('[aria-label="帖子标题"]');await fill('[aria-label="帖子标题"]','Fresh Sprint5 visible publish','.forum-editor-body');await fill('[aria-label="帖子正文"]','A fresh delivery publication with a reachable footer.','.forum-editor-body');
-  await reach('[aria-label="帖子封面"]','.forum-editor-body');
+  await reach('[aria-label="帖子图片"]','.forum-editor-body');
   await record('ZIP5-09-editor-scroll','Fill the post editor and scroll to its footer.','Reach the real publish action.','The publish action remained reachable in the fresh package.');
   await click('.forum-editor-footer button[type=submit]');await page.waitForFunction(()=>/^\/forum\/\d+$/.test(location.pathname));await page.waitForSelector('.forum-body');assert.match(await page.$eval('.forum-body',n=>n.textContent),/fresh delivery publication/);
   const published=Number(new URL(page.url()).pathname.split('/')[2]);

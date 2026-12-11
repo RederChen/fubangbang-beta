@@ -13,7 +13,7 @@
       </article>
       <article class="moderation-card">
         <h2>原内容核对</h2><p>{{ !detail.target_exists ? '原内容已删除，历史举报仍保留。' : detail.target_hidden ? '原内容已下架，当前不对外展示。' : '原内容当前正常展示。' }}</p>
-        <template v-if="detail.current_content"><h3>{{ detail.current_content.title }}</h3><img v-if="detail.current_content.image_url" :src="detail.current_content.image_url" alt="举报对象图片" /><p class="preserve">{{ detail.current_content.text || '未填写正文说明' }}</p></template>
+        <template v-if="detail.current_content"><h3>{{ detail.current_content.title }}</h3><img v-for="(image, index) in (detail.current_content.image_urls || (detail.current_content.image_url ? [detail.current_content.image_url] : []))" :key="image" :src="image" :alt="`举报对象图片${index + 1}`" /><p class="preserve">{{ detail.current_content.text || '未填写正文说明' }}</p></template>
       </article>
       <form v-if="detail.status === 'PENDING' && !conflictOfInterest" class="moderation-card" novalidate @submit.prevent="submitReview">
         <h2>填写审核决定</h2>

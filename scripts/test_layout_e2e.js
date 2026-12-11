@@ -101,7 +101,7 @@ try {
     await fill('[aria-label="帖子正文"]', 'Let us share our experience.');
     await point('.forum-editor-footer button[type=submit]');
     const metrics = await wheel('.forum-editor-body');
-    await point('[aria-label="帖子封面"]');
+    await point('[aria-label="帖子图片"]');
     await record(`${profile.name}-editor`, 'Fill title/body; use a real wheel to reach tags and optional cover; hit-test the fixed publish button.', 'The body scrolls and publish remains reachable.', metrics);
     await click('.forum-editor-footer button[type=submit]');
     await page.waitForFunction(() => /^\/forum\/\d+$/.test(location.pathname));

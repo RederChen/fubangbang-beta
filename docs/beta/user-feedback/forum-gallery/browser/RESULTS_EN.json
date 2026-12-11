@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "passed": 12,
+  "restarts": 1,
+  "errors": [],
+  "production_data_touched": false,
+  "records": [
+    {
+      "id": "FG01-multi-image-draft",
+      "actual": "Multiple uploaded images and chosen cover survive saved-draft restoration.",
+      "image": "images/FG01-multi-image-draft.png"
+    },
+    {
+      "id": "FG02-six-image-limit",
+      "actual": "Six images are accepted and a seventh is rejected without losing saved selection.",
+      "image": "images/FG02-six-image-limit.png"
+    },
+    {
+      "id": "FG03-published-gallery",
+      "actual": "Invalid content is rejected; six valid images are persisted with the correct cover.",
+      "image": "images/FG03-published-gallery.png"
+    },
+    {
+      "id": "FG04-gallery-buttons",
+      "actual": "Detail navigation displays the next persisted image.",
+      "image": "images/FG04-gallery-buttons.png"
+    },
+    {
+      "id": "FG05-touch-swipe",
+      "actual": "A real mobile touch swipe advances the image track.",
+      "image": "images/FG05-touch-swipe.png"
+    },
+    {
+      "id": "FG06-edit-and-retry",
+      "actual": "Existing images can be removed/reordered; a failed save retains inputs and retry persists them.",
+      "image": "images/FG06-edit-and-retry.png"
+    },
+    {
+      "id": "FG07-list-count",
+      "actual": "Forum list shows the selected cover and genuine image count.",
+      "image": "images/FG07-list-count.png"
+    },
+    {
+      "id": "FG08-legacy-single-cover",
+      "actual": "Legacy single-cover content remains readable without modifying its original record.",
+      "image": "images/FG08-legacy-single-cover.png"
+    },
+    {
+      "id": "FG09-admin-all-images",
+      "actual": "The reviewer sees every current image, not only the cover.",
+      "image": "images/FG09-admin-all-images.png"
+    },
+    {
+      "id": "FG10-restart",
+      "actual": "Images, ordering, report and moderator visibility survive an actual backend restart.",
+      "image": "images/FG10-restart.png"
+    },
+    {
+      "id": "FG11-layout-320",
+      "actual": "The multi-image editor fits and its fixed save action remains reachable.",
+      "image": "images/FG11-layout-320.png"
+    },
+    {
+      "id": "FG11-layout-844",
+      "actual": "The multi-image editor fits and its fixed save action remains reachable.",
+      "image": "images/FG11-layout-844.png"
+    }
+  ]
+}

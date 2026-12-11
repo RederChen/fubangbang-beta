@@ -9,9 +9,11 @@ interface ProductCoverOptions {
   fileInputRef: Ref<HTMLInputElement | null>;
   isSubmitting: Readonly<Ref<boolean>>;
   error: Ref<string>;
+  maxImagesMessage?: string;
+  getVersion?: () => number;
 }
 
-export function useProductCover({ fileInputRef, isSubmitting, error }: ProductCoverOptions) {
+export function useProductCover({ fileInputRef, isSubmitting, error, maxImagesMessage = '每件商品最多上传6张图片', getVersion }: ProductCoverOptions) {
   const photoList = ref<{ url: string }[]>([]);
   const uploading = ref(false);
 
@@ -44,17 +46,22 @@ export function useProductCover({ fileInputRef, isSubmitting, error }: ProductCo
     // Clear even a rejected selection so the same file can be selected again.
     input.value = '';
     if (isBusy()) return;
-    if (files.length + photoList.value.length > 6) { error.value = '每件商品最多上传6张图片'; return; }
+    if (files.length + photoList.value.length > 6) { error.value = maxImagesMessage; return; }
     if (files.some(file => !COVER_MIME_TYPES.includes(file.type) || !file.size || file.size > MAX_COVER_BYTES)) {
       error.value = '请选择 5 MB 以内的 JPEG、PNG 或 WebP 图片';
       return;
     }
     uploading.value = true;
     error.value = '';
+    const current = getVersion?.();
     try {
-      for (const file of files) photoList.value.push({ url: await uploadImage(file) });
+      for (const file of files) {
+        const url = await uploadImage(file);
+        if (current !== getVersion?.()) break;
+        photoList.value.push({ url });
+      }
     } catch (cause) {
-      error.value = errorMessage(cause);
+      if (current === getVersion?.()) error.value = errorMessage(cause);
     } finally {
       uploading.value = false;
     }
