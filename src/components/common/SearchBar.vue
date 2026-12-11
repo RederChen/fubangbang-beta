@@ -150,7 +150,7 @@ const handleSearch = () => {
   border: none;
   background: transparent;
   outline: none;
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: var(--color-text-main);
   padding: 0;
   cursor: inherit;

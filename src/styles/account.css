@@ -11,7 +11,7 @@
 .account-error { color: var(--color-price-sub); padding: var(--space-sm); overflow-wrap: anywhere; }
 .account-message { color: var(--color-primary-dark); padding: var(--space-sm); }
 .account-field { display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-base); }
-.account-field input, .account-field textarea, .account-field select { width: 100%; padding: var(--space-md); border: 1px solid var(--color-border-regular); border-radius: var(--radius-md); color: var(--color-text-main); background: var(--color-bg-card); font: inherit; }
+.account-field input, .account-field textarea, .account-field select { width: 100%; padding: var(--space-md); border: 1px solid var(--color-border-regular); border-radius: var(--radius-md); color: var(--color-text-main); background: var(--color-bg-card); font: inherit; min-height: var(--control-height); }
 .account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 button:disabled { cursor: not-allowed; opacity: 0.6; }
 button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }

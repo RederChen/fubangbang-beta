@@ -212,13 +212,13 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .user-name {
-  font-size: 18px;
+  font-size: var(--font-size-xl);
   font-weight: 800;
   color: #1E293B;
 }
 
 .user-meta {
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: #64748B;
 }
 
@@ -247,13 +247,13 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .stat-num {
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   font-weight: 800;
   color: #1E293B;
 }
 
 .stat-label {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #64748B;
 }
 
@@ -279,7 +279,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .group-title {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #94A3B8;
   padding: 8px 4px 4px 4px;
@@ -348,7 +348,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .menu-title {
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   color: #1E293B;
 }
@@ -360,7 +360,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .version-tag {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #94A3B8;
 }
 
@@ -374,7 +374,7 @@ onUnmounted(() => clearTimeout(timer));
   color: #FFFFFF;
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   z-index: 300;
   white-space: nowrap;

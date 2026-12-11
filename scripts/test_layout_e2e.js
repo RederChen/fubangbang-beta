@@ -38,7 +38,7 @@ async function click(selector) { const p = await point(selector); await page.mou
 async function reach(selector, scroller) {
   for (let i = 0; i < 20; i++) {
     try { return await point(selector); } catch {
-      const direction = await page.$eval(selector, el => el.getBoundingClientRect().top < document.querySelector('.forum-editor-body').getBoundingClientRect().top ? -1 : 1);
+      const direction = await page.$eval(selector, (el, container) => el.getBoundingClientRect().top < document.querySelector(container).getBoundingClientRect().top ? -1 : 1, scroller);
       await wheel(scroller, direction * 100);
     }
   }
@@ -143,7 +143,7 @@ try {
       const selector = await page.evaluate(() => ['.forum-editor-body', '.publish-body', '.detail-scroll-body', '.login-page', '.register-page', '.app-scroll-viewport'].find(s => document.querySelector(s)));
       const scrolled = await wheel(selector);
       if (route.startsWith('/publish') || route.endsWith('/edit') && route.startsWith('/product')) await point('.footer-submit-btn');
-      if (route === '/settings') await point('.account-submit');
+      if (route === '/settings') { await reach('.account-submit', '.app-scroll-viewport'); await reach('form:last-of-type .account-submit', '.app-scroll-viewport'); }
       if (route === '/login') await point('.login-footer');
       if (route === '/register') await point('.register-footer');
       await record(`${profile.name}-route-${routes.indexOf(route) + 1}`, `Open ${route}; inspect horizontal fit; physically wheel its scroll container.`, 'The frame fits, no unintended horizontal overflow, and overflow content scrolls.', { route, ...b, selector, ...scrolled }, false);

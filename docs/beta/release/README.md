@@ -1,5 +1,7 @@
 # Beta release follow-up
 
+For the current typography and clean delivery, see [the 2026-12-11 self-check](../final-check-20261211/README.md). The records below describe the original 2026-12-10 release follow-up.
+
 This is a release follow-up after the five sprints, not a sixth sprint. It implements the user's approved fixes and two extensions. No real user database was modified by automated verification.
 
 ## Implemented

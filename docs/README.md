@@ -1,5 +1,7 @@
 # Documentation and Evidence
 
+[Current final self-check and clean delivery](beta/final-check-20261211/README.md)
+
 [Latest release follow-up, new features and verification](beta/release/README.md)
 
 ## Beta sprints

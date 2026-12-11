@@ -166,7 +166,7 @@ onUnmounted(() => {
 }
 
 .preview-indicator {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #334155;
   padding: 0 6px 0 8px;
@@ -175,7 +175,7 @@ onUnmounted(() => {
 .switch-btn {
   padding: 5px 12px;
   border-radius: 14px;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #64748B;
   background-color: #F1F5F9;

@@ -33,6 +33,10 @@ def safe_path(root, name):
 
 def included(name):
     p = PurePosixPath(name)
+    if p.parts and p.parts[0] in {'docs', 'prototype', 'resource'}:
+        return False
+    if len(p.parts) == 1 and ((p.suffix.lower() == '.bat' and name not in {'START_BETA_RELEASE.bat', 'CONFIGURE_ADMIN.bat'}) or name in {'DELIVERY.md', '00_START_HERE_RELEASE_EN.txt'}):
+        return False
     if name in HISTORICAL_LAUNCHERS:
         return False
     if p.parts and p.parts[0] in HISTORICAL_UPLOADS:

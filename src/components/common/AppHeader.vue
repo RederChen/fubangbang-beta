@@ -129,7 +129,7 @@ withDefaults(defineProps<Props>(), {
 .brand-title {
   display: inline-flex;
   align-items: center;
-  font-size: 26px;
+  font-size: var(--font-size-display);
   font-weight: 800;
   color: var(--color-primary);
   letter-spacing: 0.5px;
@@ -137,7 +137,7 @@ withDefaults(defineProps<Props>(), {
 }
 
 .brand-subtitle {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   font-weight: 500;
   letter-spacing: 0.2px;
@@ -145,7 +145,7 @@ withDefaults(defineProps<Props>(), {
 
 .brand-slogan {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: var(--color-text-main);
   font-weight: 500;
   display: flex;

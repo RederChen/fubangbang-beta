@@ -92,7 +92,7 @@ const handleProductClick = (product: Product) => {
 }
 
 .section-title {
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: #1E293B;
   letter-spacing: -0.2px;
@@ -102,7 +102,7 @@ const handleProductClick = (product: Product) => {
   display: flex;
   align-items: center;
   gap: 2px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: #8E9BAE;
   cursor: pointer;
   transition: color 0.15s ease;

@@ -88,7 +88,7 @@ def test_old_launchers_do_not_enter_the_current_delivery(name):
 def test_sprint4_upload_wrappers_remain_outside_runtime_export():
     assert not delivery.included('Fubangbang_Beta_Sprint4_01_Test_Records_Chen_Junjie_Compact_20261209/testing-chen-junjie/TEST_REPORT_EN.md')
     assert not delivery.included('issue-fixes-chen-haoyang/source/src/views/MyReports.vue')
-    assert delivery.included('docs/beta/sprint5/README.md')
+    assert not delivery.included('docs/beta/sprint5/README.md')
 
 
 def test_release_rejects_changed_compiled_assets(exported):
@@ -113,3 +113,10 @@ def test_release_rejects_different_source_snapshot(exported):
     (folder / 'manifest.json').write_text(json.dumps({'source': wrong, 'files': {}}), encoding='utf-8')
     with pytest.raises(RuntimeError, match='Release source no longer matches'):
         delivery.verify_release(folder, root)
+
+
+def test_delivery_keeps_current_app_and_drops_historical_documents():
+    for path in ['docs/beta/release/browser/images/case.png', 'docs/archive/alpha/README.md', 'resource/old.pdf', 'prototype/index.html', 'DELIVERY.md', '00_START_HERE_RELEASE_EN.txt', 'start-public-demo.bat', '一键启动预览.bat']:
+        assert not delivery.included(path)
+    for path in ['README.md', '使用说明.txt', 'START_BETA_RELEASE.bat', 'CONFIGURE_ADMIN.bat', 'src/App.vue', 'backend/tests/test_release_features.py', 'scripts/start_delivery.js', 'deploy/README.md']:
+        assert delivery.included(path)

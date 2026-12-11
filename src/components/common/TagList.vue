@@ -9,5 +9,5 @@ defineProps<{ tags?: SharedTag[] }>();
 </script>
 <style scoped>
 .shared-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 9px; }
-.shared-tags span { font-size: 11px; line-height: 1.5; border-radius: 6px; padding: 3px 7px; color: #237e49; background: #f0f8f2; overflow-wrap: anywhere; }
+.shared-tags span { font-size: var(--font-size-sm); line-height: 1.5; border-radius: 6px; padding: 3px 7px; color: #237e49; background: #f0f8f2; overflow-wrap: anywhere; }
 </style>

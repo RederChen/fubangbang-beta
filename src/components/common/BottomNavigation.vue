@@ -148,7 +148,7 @@ const handleNavigate = (path: string) => {
 }
 
 .tab-label {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   letter-spacing: 0.2px;
   transition: color 0.2s ease;

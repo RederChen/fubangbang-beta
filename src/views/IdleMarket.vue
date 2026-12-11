@@ -163,7 +163,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 </script>
 
 <style scoped>
-.campus-switch { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #768578; }
+.campus-switch { display: flex; align-items: center; gap: 5px; font-size: var(--font-size-sm); color: #768578; }
 .campus-switch select { font: inherit; max-width: 130px; min-height: 34px; padding: 5px 8px; color: #237142; border: 1px solid #dfece1; border-radius: 17px; background: #f4faf5; }
 .post-type-tabs { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-base); }
 .post-type-tabs button { min-height: 44px; flex: 1; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); color: var(--color-text-regular); background: var(--color-bg-card); }
@@ -198,14 +198,14 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 }
 
 .page-main-title {
-  font-size: 20px;
+  font-size: var(--font-size-xl);
   font-weight: 800;
   color: #1E293B;
   letter-spacing: -0.3px;
 }
 
 .sub-location {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #64748B;
   background-color: #F8FAFC;
   padding: 3px 8px;
@@ -227,7 +227,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   border-radius: 18px;
   background-color: #F8FAFC;
   color: #64748B;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   white-space: nowrap;
   transition: all 0.2s ease;
@@ -241,14 +241,14 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   font-weight: 600;
 }
 .cat-tab-pill:focus-visible { outline: 2px solid #168642; outline-offset: 2px; }
-.campus-scope { margin: -4px 0 10px; font-size: 11px; line-height: 1.6; color: #64748b; }
+.campus-scope { margin: -4px 0 10px; font-size: var(--font-size-sm); line-height: 1.6; color: #64748b; }
 
 .filter-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-top: 10px;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #94A3B8;
 }
 
@@ -260,7 +260,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 
 .sort-btn {
   color: #94A3B8;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   transition: color 0.15s ease;
 }
 
@@ -271,7 +271,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
 
 .sort-divider {
   color: #E2E8F0;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .products-grid-container {
@@ -288,7 +288,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   text-align: center;
   padding: 60px 20px;
   color: #94A3B8;
-  font-size: 13px;
+  font-size: var(--font-size-md);
 }
 
 .empty-icon {
@@ -302,7 +302,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   background-color: var(--color-primary);
   color: #FFFFFF;
   border-radius: 16px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
 }
 
@@ -319,7 +319,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   padding: 10px 18px;
   border-radius: 24px;
   box-shadow: 0 4px 16px rgba(16, 185, 88, 0.35);
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   z-index: 40;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -344,7 +344,7 @@ function handlePublish() { void router.push({ path: '/publish', query: { from: r
   color: #FFFFFF;
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   z-index: 300;
   white-space: nowrap;

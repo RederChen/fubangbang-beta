@@ -235,8 +235,8 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 </script>
 
 <style scoped>
-.gallery-actions{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;color:#fff;background:#1c2933}.gallery-actions button{min-height:44px;padding:8px 12px;color:#fff}.gallery-actions span{font-size:13px}
-.text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: 12px; font-weight: 600; }
+.gallery-actions{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;color:#fff;background:#1c2933}.gallery-actions button{min-height:44px;padding:8px 12px;color:#fff}.gallery-actions span{font-size: var(--font-size-md)}
+.text-post-category { margin: 0 0 var(--space-sm); color: var(--color-primary-dark); font-size: var(--font-size-sm); font-weight: 600; }
 .product-detail-page {
   width: 100%;
   height: 100%;
@@ -290,7 +290,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .header-title {
-  font-size: 15px;
+  font-size: var(--font-size-xl);
   font-weight: 700;
   color: #1E293B;
 }
@@ -320,7 +320,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   left: 12px;
   background-color: rgba(15, 23, 42, 0.7);
   color: #FFFFFF;
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   padding: 3px 10px;
   border-radius: 12px;
   backdrop-filter: blur(4px);
@@ -349,18 +349,18 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .currency {
-  font-size: 15px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
 }
 
 .price-val {
-  font-size: 26px;
+  font-size: var(--font-size-display);
   font-weight: 800;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-family-base);
 }
 
 .status-pill {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: var(--color-primary);
   background-color: var(--color-primary-light);
   padding: 3px 10px;
@@ -369,7 +369,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .item-title {
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
   color: #1E293B;
   line-height: 1.4;
@@ -377,7 +377,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .item-desc {
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: #475569;
   line-height: 1.6;
   margin-bottom: 14px;
@@ -395,7 +395,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   color: #64748B;
 }
 
@@ -438,13 +438,13 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .seller-name {
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: #1E293B;
 }
 
 .fzu-verify-badge {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   color: var(--color-primary);
   background-color: var(--color-primary-light);
   padding: 1px 6px;
@@ -453,7 +453,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .seller-tip {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #94A3B8;
 }
 
@@ -469,7 +469,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #334155;
   margin-bottom: 4px;
@@ -482,7 +482,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .tip-content {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #64748B;
   line-height: 1.5;
 }
@@ -504,13 +504,13 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
 }
 
 .guarantee-title {
-  font-size: 13px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   color: #1E293B;
 }
 
 .guarantee-tag {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #16A34A;
   background-color: #EAF9EC;
   padding: 2px 8px;
@@ -528,7 +528,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #475569;
   line-height: 1.45;
 }
@@ -563,7 +563,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   align-items: center;
   justify-content: center;
   color: #475569;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   gap: 2px;
   padding: 0 8px;
 }
@@ -579,7 +579,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   background: var(--color-primary-gradient);
   color: #FFFFFF;
   border-radius: 22px;
-  font-size: 14.5px;
+  font-size: var(--font-size-md);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -602,7 +602,7 @@ onUnmounted(() => { sequence++; clearTimeout(timer); });
   color: #FFFFFF;
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   z-index: 300;
   white-space: nowrap;

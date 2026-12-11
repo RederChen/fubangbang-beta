@@ -62,27 +62,29 @@
             class="photo-slot filled"
             :style="{ background: 'var(--color-bg-subtle)' }"
           >
-            <img v-if="photo.url" :src="photo.url" class="photo-img" alt="商品预览" />
-            <div v-else class="photo-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="slot-image-icon">
-                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" stroke-width="2"/>
-                <circle cx="9" cy="9" r="2" stroke-width="2"/>
-                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke-width="2"/>
-              </svg>
+            <div class="photo-preview">
+              <img v-if="photo.url" :src="photo.url" class="photo-img" alt="商品预览" />
+              <div v-else class="photo-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="slot-image-icon">
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" stroke-width="2"/>
+                  <circle cx="9" cy="9" r="2" stroke-width="2"/>
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" stroke-width="2"/>
+                </svg>
+              </div>
+              <button
+                type="button"
+                class="remove-photo-btn"
+                aria-label="删除图片"
+                @click="removePhoto(index)"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="x-icon">
+                  <path d="M18 6 6 18" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="m6 6 12 12" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </button>
             </div>
-            <span class="slot-label">{{ index === 0 ? '封面图' : `商品图 ${index + 1}` }}</span>
             <button v-if="index > 0" type="button" class="set-cover-btn" :disabled="uploading || isSubmitting" @click="movePhoto(index, -index)">设为封面</button>
-            <button
-              type="button"
-              class="remove-photo-btn"
-              aria-label="删除图片"
-              @click="removePhoto(index)"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="x-icon">
-                <path d="M18 6 6 18" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="m6 6 12 12" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </button>
+            <span v-else class="current-cover">当前封面</span>
           </div>
 
           <!-- 尚未选择封面时显示 -->
@@ -432,11 +434,11 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 
 <style scoped>
-.set-cover-btn{position:absolute;left:4px;bottom:4px;min-height:32px;padding:4px 8px;background:#fff;color:var(--color-primary-dark);border-radius:8px;font-size:11px;z-index:2}
+.photo-preview{position:relative;width:100%;aspect-ratio:1;overflow:hidden}.set-cover-btn,.current-cover{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px;background:#fff;color:var(--color-primary-dark);font-size:var(--font-size-sm);line-height:1.5}.current-cover{background:var(--color-primary-light)}
 .publish-type-choice { display: flex; gap: var(--space-sm); }
 .publish-type-choice button { flex: 1; min-height: 44px; border: 1px solid var(--color-border-regular); border-radius: var(--radius-pill); background: var(--color-bg-card); color: var(--color-text-main); }
 .publish-type-choice button[aria-pressed="true"] { background: var(--color-primary-light); border-color: var(--color-primary); color: var(--color-primary-dark); }
-.wanted-help { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.6; }
+.wanted-help { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-md); line-height: 1.6; }
 .wanted-help a { color: var(--color-primary-dark); text-decoration: underline; }
 .publish-page {
   width: 100%;
@@ -483,14 +485,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .header-title {
-  font-size: 16.5px;
+  font-size: var(--font-size-xl);
   font-weight: 600;
   color: #141A13;
   margin: 0;
 }
 
 .draft-btn {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   color: #6E7A6B;
   padding: 6px 12px;
   border-radius: 999px;
@@ -533,7 +535,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .audit-text {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #5C8A5F;
   line-height: 1.4;
 }
@@ -559,14 +561,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .success-title {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   color: #2E7B3E;
   margin: 0;
 }
 
 .success-desc {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #6F9370;
   margin-top: 3px;
   line-height: 1.4;
@@ -594,14 +596,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .section-title {
-  font-size: 14.5px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: #1B231A;
   margin: 0;
 }
 
 .tag-pill {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #67A96B;
   background: #F1F8EC;
@@ -610,7 +612,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .photo-counter {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #9AA595;
 }
 
@@ -620,7 +622,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .head-tip {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #B3BCAE;
 }
 
@@ -667,14 +669,15 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .empty-text {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .photo-slot.filled {
   border: 1px solid #E2EADF;
+  aspect-ratio: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  align-items: stretch;
 }
 
 .photo-img {
@@ -695,24 +698,13 @@ onUnmounted(() => clearTimeout(timer));
   height: 24px;
 }
 
-.slot-label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.4);
-  color: #FFFFFF;
-  font-size: 9.5px;
-  padding: 2px 6px;
-  text-align: center;
-}
-
 .remove-photo-btn {
+  z-index: 3;
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 20px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.5);
   color: #FFFFFF;
@@ -774,7 +766,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .multi-text {
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .hidden-file-input {
@@ -782,7 +774,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .section-hint {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #A6AFA2;
   margin-top: 10px;
 }
@@ -799,13 +791,13 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .field-label {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #6E776C;
 }
 
 .char-count {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #B3BCAE;
 }
 
@@ -832,7 +824,7 @@ onUnmounted(() => clearTimeout(timer));
   border: none;
   background: transparent;
   outline: none;
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   color: #1A2119;
 }
 
@@ -849,7 +841,7 @@ onUnmounted(() => clearTimeout(timer));
   padding: 10px 14px;
   margin-top: 6px;
   outline: none;
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   line-height: 1.5;
   color: #1A2119;
   resize: none;
@@ -883,7 +875,7 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .currency-symbol {
-  font-size: 15px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: #E4574C;
 }
@@ -894,7 +886,7 @@ onUnmounted(() => clearTimeout(timer));
   border: none;
   background: transparent;
   outline: none;
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   color: #E4574C;
 }
@@ -905,12 +897,12 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .currency-unit {
-  font-size: 11.5px;
+  font-size: var(--font-size-sm);
   color: #A6AFA2;
 }
 
 .field-hint {
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   color: #A6AFA2;
   margin-top: 6px;
 }
@@ -930,7 +922,7 @@ onUnmounted(() => clearTimeout(timer));
   background: #FFFFFF;
   border: 1px solid #E3EBDE;
   color: #5E6A5B;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -972,7 +964,7 @@ onUnmounted(() => clearTimeout(timer));
   background: #FFFFFF;
   border: 1px solid #E3EBDE;
   color: #5E6A5B;
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -1000,14 +992,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .switch-title {
-  font-size: 12.5px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   color: #3B473A;
   margin: 0;
 }
 
 .switch-desc {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #A0A99C;
   margin-top: 2px;
 }
@@ -1036,8 +1028,8 @@ onUnmounted(() => clearTimeout(timer));
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 20px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   background: #FFFFFF;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -1054,14 +1046,14 @@ onUnmounted(() => clearTimeout(timer));
 }
 
 .compliance-text {
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
   color: #B3BCAE;
   line-height: 1.5;
 }
 
 .error-text {
   color: #D8543F;
-  font-size: 11px;
+  font-size: var(--font-size-sm);
   margin-top: 6px;
 }
 
@@ -1087,7 +1079,7 @@ onUnmounted(() => clearTimeout(timer));
   background: #FFFFFF;
   border: 1px solid #DDE7D7;
   color: #6E7A6B;
-  font-size: 14px;
+  font-size: var(--font-size-md);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -1105,7 +1097,7 @@ onUnmounted(() => clearTimeout(timer));
   border-radius: 999px;
   background: linear-gradient(135deg, #18C762 0%, #05A843 100%);
   color: #FFFFFF;
-  font-size: 15.5px;
+  font-size: var(--font-size-lg);
   font-weight: 600;
   box-shadow: 0 10px 22px -12px rgba(63, 194, 90, 0.95);
   cursor: pointer;
@@ -1136,7 +1128,7 @@ onUnmounted(() => clearTimeout(timer));
   color: #FFFFFF;
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   z-index: 9999;
   pointer-events: none;

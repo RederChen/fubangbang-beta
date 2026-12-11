@@ -1,39 +1,38 @@
-# Fubangbang — Beta
+# 福帮帮 Beta
 
-A campus platform for second-hand sales, wanted items and shared guides.
+校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-release-20261211`。
 
-**Latest candidate: [Beta Release follow-up](https://github.com/RederChen/fubangbang-beta/tree/beta-release).** This branch follows the five sprints and adds avatar replacement, product galleries and password changing. The `main` branch retains the Sprint 1 implementation; integration and public deployment are pending. Select `beta-release` for the latest application.
+## 运行
 
-[Release changes, verification and manual acceptance](docs/beta/release/README.md).
+完整解压后双击 `START_BETA_RELEASE.bat`，打开窗口打印的网址，保留启动窗口。首次使用需要 Node.js 24+、Python 3.11+ 和网络。默认端口为8086，被占用时会选择其他端口。
 
-## Start here
+[使用说明](使用说明.txt) 包含旧数据迁移、审核账号配置和人工验收步骤。升级前先停止旧版，保留旧目录；在新版第一次启动前复制旧版 `backend/data` 和 `backend/.env`。不要将私密配置或数据提交到 GitHub。
 
-| What to review | Link |
+## 功能
+
+- 商品与求购发布、搜索筛选、全局价格排序、收藏、联系和预订。
+- 最多6张商品图片、封面选择、编辑和草稿保留、详情图片切换。
+- 论坛、评论、主题标签，以及商品与攻略的关联推荐。
+- 头像更换、资料编辑、修改密码和旧登录失效。
+- 举报、管理员审核、私密处理反馈、内容下架与恢复及操作历史。
+- 消息中心、我的发布、收藏和交易记录。
+
+## 目录
+
+| 目录或文件 | 内容 |
 | --- | --- |
-| Latest source and operating instructions | [Release branch](https://github.com/RederChen/fubangbang-beta/tree/beta-release) / [Release guide](docs/beta/release/README.md) |
-| Test steps, outcomes and screenshots | [Sprint 5 test report](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/beta/sprint5/TEST_REPORT_EN.md) |
-| Fresh Windows delivery verification | [Startup, version, port fallback and restart](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/beta/sprint5/delivery/FINAL_DELIVERY_CHECK_EN.json) |
-| Member submissions and original Commits | [Contribution index](https://github.com/RederChen/fubangbang-beta/blob/beta-sprint5/docs/contributions/README.md) |
-| All sprint evidence and earlier materials | [Documentation index](docs/README.md) |
-| Integration reviews | [Sprint 5 PR #21](https://github.com/RederChen/fubangbang-beta/pull/21) / [Sprint 4 PR #17](https://github.com/RederChen/fubangbang-beta/pull/17) / [Sprint 2 PR #8](https://github.com/RederChen/fubangbang-beta/pull/8) / [Sprint 3 PR #13](https://github.com/RederChen/fubangbang-beta/pull/13) |
+| `src/`、`public/` | 前端源码和公开素材 |
+| `backend/src/`、`backend/tools/` | 后端源码与管理工具 |
+| `backend/tests/`、`scripts/` | 自动检查、启动、构建与打包工具 |
+| `deploy/`、`render.yaml` | 公网部署配置和说明 |
+| `.releases/` | 编译完成的当前网页，只随运行包提供 |
+| `SOURCE-MANIFEST.json` | 运行包文件和编译版本校验，只随运行包提供 |
+| `START_BETA_RELEASE.bat` | 当前版本运行入口 |
+| `CONFIGURE_ADMIN.bat` | 本机审核账号配置 |
 
-## Sprint 5 baseline
+运行包保留可修改的完整应用源码与必要工具。历史冲刺材料和设计稿保留在仓库中，不重复进入运行包；旧启动方式保留在对应冲刺分支及历史提交中。
 
-- Selling and wanted publication, filtering, contact, reservations and owner management.
-- Shared tags, transaction-campus filters and compact search.
-- Related products/wanted items and guides linked in both directions.
-- Nine visible market categories, retained return context and university-shared guides.
-- Authenticated reports for selling/wanted resources and guides; duplicate-safe receipts and private My Reports history.
-- Administrator-only review, upheld/dismissed feedback, reversible content hiding/restoration and immutable audit.
-- Database-backed profile counters, including publications above the 100-item list limit.
-
-Sprint 5 technical records: **298 backend passes** (3 PostgreSQL-only skips; 42 new moderation/configuration/count cases), **19 source/export integrity passes**, **39 moderation browser checks**, **39 reporting regression checks**, **33 association checks**, **23 earlier-feature checks**, **12 navigation checks**, and **144 layout checks**. Suites overlap. The additive upgrade preserves 13 legacy tables and reports. Fresh extracted-delivery checks are recorded separately. Core team manual acceptance is complete with ten original screenshots. Both Sprint 5 member uploads are verified (95 test files and 22 corrective-review files). The independent user survey, integration into main and public/PostgreSQL release acceptance remain separate work. The 29-row SRS audit retains two optional-profile field mappings.
-
-To review reports, register a separate reviewer account, stop the backend, run `CONFIGURE_ADMIN.bat`, enter that username and restart. The administrator entry appears in Profile. There is no default administrator password.
-
-## Run the latest source
-
-Use Node.js 24+ and Python 3.11+. First-time dependency setup needs Internet access.
+## 源码开发
 
 ```text
 git clone --branch beta-release https://github.com/RederChen/fubangbang-beta.git
@@ -43,17 +42,15 @@ npm run setup:backend
 npm start
 ```
 
-Open the exact address printed by the launcher. For the separately supplied compiled Beta Release ZIP, extract the whole archive and run `START_BETA_RELEASE.bat`; use its printed versioned address. Private settings, dependencies, databases, user uploads and generated deliveries stay outside Git.
+源码检查：`npm run typecheck`；编译：`npm run build:release`；打包：使用已安装后端依赖的 Python 执行 `scripts/package_delivery.py`。编译与源码必须匹配，打包会校验两者的一致性。
 
-## Repository layout
+## 验收和项目材料
 
-| Directory | Contents |
-| --- | --- |
-| `src/`, `public/` | Frontend and application assets |
-| `backend/` | API, data models and backend tests |
-| `scripts/`, `deploy/` | Development, verification and delivery tools |
-| `docs/beta/` | Canonical sprint reports, screenshots and patches |
-| `docs/contributions/` | Member Commit links and upload provenance |
-| `docs/archive/alpha/`, `prototype/`, `resource/` | Earlier design and requirement references |
+- [发布自检及最新记录](https://github.com/RederChen/fubangbang-beta/tree/beta-release/docs/beta)
+- [五次冲刺、博客与历史证据](https://github.com/RederChen/fubangbang-beta/blob/beta-release/docs/README.md)
+- [成员提交与原始 Commit](https://github.com/RederChen/fubangbang-beta/blob/beta-release/docs/contributions/README.md)
+- [发布整合审查](https://github.com/RederChen/fubangbang-beta/pull/22)
 
-Team-reported responsibilities: **Chen Jiayuan** — main feature development and integration; **Chen Haoyang** — issue remediation; **Chen Junjie** — testing and test documentation. Commit authors and timestamps retain their actual Git identities. Automated execution and evidence preparation used Codex assistance.
+`main` 的整合、真实公网部署、PostgreSQL验收和独立用户试用仍需完成。当前本机技术自检不替代这些工作。
+
+主要职责：Chen Jiayuan负责功能与集成，Chen Junjie负责测试，Chen Haoyang负责问题修复。提交作者和时间保留实际Git身份，自动检查与材料整理使用了Codex辅助。

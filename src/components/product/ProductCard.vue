@@ -86,8 +86,8 @@ const formatPrice = (price: number) => {
 </script>
 
 <style scoped>
-.text-post-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; color: var(--color-primary-dark); font-size: 11px; margin-bottom: var(--space-sm); }
-.wanted-summary { color: var(--color-text-secondary); font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 var(--space-sm); }
+.text-post-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: space-between; color: var(--color-primary-dark); font-size: var(--font-size-sm); margin-bottom: var(--space-sm); }
+.wanted-summary { color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 var(--space-sm); }
 .product-card {
   background-color: var(--color-bg-card);
   border-radius: 14px;
@@ -144,7 +144,7 @@ const formatPrice = (price: number) => {
   position: absolute;
   top: 6px;
   left: 6px;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   padding: 2px 6px;
   border-radius: 4px;
   font-weight: 500;
@@ -178,7 +178,7 @@ const formatPrice = (price: number) => {
 }
 
 .product-title {
-  font-size: 13.5px;
+  font-size: var(--font-size-md);
   font-weight: 600;
   color: #1E293B;
   line-height: 1.35;
@@ -198,14 +198,14 @@ const formatPrice = (price: number) => {
 }
 
 .currency-symbol {
-  font-size: 12px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
 .price-value {
-  font-size: 16px;
+  font-size: var(--font-size-lg);
   font-weight: 700;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-family-base);
   letter-spacing: -0.3px;
 }
 
@@ -214,7 +214,7 @@ const formatPrice = (price: number) => {
   align-items: center;
   justify-content: space-between;
   gap: 2px;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
 }
 
 .seller-user {
@@ -236,12 +236,12 @@ const formatPrice = (price: number) => {
 .seller-name {
   color: #64748B;
   font-weight: 400;
-  font-size: 10.5px;
+  font-size: var(--font-size-sm);
 }
 
 .time-ago {
   color: #94A3B8;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   flex-shrink: 0;
   letter-spacing: -0.2px;
 }

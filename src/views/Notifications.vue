@@ -73,7 +73,7 @@ onUnmounted(() => { version++; });
 </script>
 <style scoped>
 .inbox-page { padding-bottom: 76px; }
-.inbox-page h1 { font-size: var(--font-size-lg); }
+.inbox-page h1 { font-size: var(--font-size-xl); }
 .notification-card { border-left: 3px solid var(--color-border-regular); }
 .notification-card.unread { border-left-color: var(--color-primary); }
 .message-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); color: var(--color-text-secondary); font-size: var(--font-size-sm); }

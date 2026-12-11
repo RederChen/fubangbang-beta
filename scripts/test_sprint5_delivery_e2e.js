@@ -107,7 +107,7 @@ async function reviewed(status) { await page.waitForFunction(s=>document.querySe
   const {owner,reporter,admin,item,guide:post}=fixture;
   browser=await puppeteer.launch({executablePath:process.env.EDGE_PATH||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',headless:true,args:['--no-first-run'],userDataDir:path.join(isolated,'edge')});
   page=await browser.newPage();page.setDefaultTimeout(15000);await page.setViewport({width:390,height:844});page.on('pageerror',e=>runtimeErrors.push(e.message));
-  const version=await fetch(base+'/version.json').then(r=>r.json());assert.equal(version.version,'beta-sprint5-20261210');
+  const version=await fetch(base+'/version.json').then(r=>r.json());assert.equal(version.version,process.env.DELIVERY_EXPECTED_VERSION||'beta-sprint5-20261210');
   await setSession(reporter.token,'/product/'+item.id);await page.waitForSelector('.report-open');
   await record('ZIP5-01-version','Open the compiled extracted package with the reporter account.','Serve the exact Sprint 5 identity and a reportable wanted detail.','The extracted compiled build exposed the current reporting flow.');
   await click('.report-open','.detail-scroll-body');await modalReady();await choose('SPAM');await fill('.report-description textarea','全新解压版本举报测试说明。','dialog[open]');await sendReport();await receiptReady();

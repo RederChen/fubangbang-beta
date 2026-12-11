@@ -51,18 +51,18 @@ onUnmounted(() => { sequence++; controller?.abort(); });
 <style scoped>
 .related-content { flex-shrink: 0; margin: 0 16px 16px; padding: 16px; border: 1px solid #e6eee7; border-radius: 16px; background: #fff; color: #1e293b; min-width: 0; overflow-wrap: anywhere; }
 .related-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-.related-heading h2 { margin: 0; font-size: 17px; line-height: 1.5; }
-.related-heading > span { font-size: 11px; color: #237142; background: #edf9ef; border-radius: 8px; padding: 3px 7px; }
-.related-hint, .related-state { font-size: 12px; color: #64748b; line-height: 1.7; margin: 8px 0 0; }
+.related-heading h2 { margin: 0; font-size: var(--font-size-lg); line-height: 1.5; }
+.related-heading > span { font-size: var(--font-size-sm); color: #237142; background: #edf9ef; border-radius: 8px; padding: 3px 7px; }
+.related-hint, .related-state { font-size: var(--font-size-sm); color: #64748b; line-height: 1.7; margin: 8px 0 0; }
 .related-state { padding: 12px; border-radius: 10px; background: #f7faf8; }
 .related-state button { min-height: 44px; padding: 6px 12px; color: #168642; }
 .related-items { display: grid; gap: 10px; margin-top: 12px; }
 .related-card { display: flex; align-items: flex-start; gap: 10px; min-width: 0; min-height: 44px; padding: 12px; border: 1px solid #e6eee7; border-radius: 12px; color: inherit; text-decoration: none; background: #fbfdfb; }
 .related-card > img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
 .related-card-body { min-width: 0; flex: 1; }
-.related-card h3 { font-size: 14px; line-height: 1.5; margin: 0 0 4px; }
-.related-summary { margin: 0; font-size: 12px; color: #64748b; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.related-meta { font-size: 12px; margin: 6px 0 0; color: #237142; line-height: 1.6; }
+.related-card h3 { font-size: var(--font-size-md); line-height: 1.5; margin: 0 0 4px; }
+.related-summary { margin: 0; font-size: var(--font-size-sm); color: #64748b; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.related-meta { font-size: var(--font-size-sm); margin: 6px 0 0; color: #237142; line-height: 1.6; }
 .related-meta span { float: right; }
 .related-card:focus-visible, .related-state button:focus-visible { outline: 2px solid #168642; outline-offset: 2px; }
 </style>

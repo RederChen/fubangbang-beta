@@ -105,6 +105,6 @@ onUnmounted(() => version++);
 .forum-editor-footer { flex-shrink: 0; display: flex; gap: 12px; padding: 10px 16px max(10px, env(safe-area-inset-bottom)); border-top: 1px solid #e6ece6; background: #fff; }
 .forum-editor-footer button { min-height: 44px; }
 .forum-editor-footer .primary { flex: 1; }
-.forum-editor-feedback { flex-shrink: 0; max-height: 88px; overflow-y: auto; padding: 8px 16px; font-size: 13px; }
+.forum-editor-feedback { flex-shrink: 0; max-height: 88px; overflow-y: auto; padding: 8px 16px; font-size: var(--font-size-md); }
 fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
 </style>
