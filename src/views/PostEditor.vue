@@ -11,13 +11,18 @@
         <p class="forum-count">{{ form.content.length }} / 10000</p>
         <TagPicker v-model="selectedTags" :disabled="saving || uploading" />
         <label class="forum-field">帖子图片（选填，{{ photoList.length }}/6）<input ref="fileInputRef" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="帖子图片" @change="onFilesSelected" /></label>
-        <p class="forum-subtitle">最多6张，第一张作为封面。支持JPEG、PNG或WebP，每张不超过5 MB。正文以纯文本保存。</p>
-        <div class="post-photo-grid">
+        <p class="forum-subtitle">最多6张，支持JPEG、PNG或WebP，每张不超过5 MB。正文以纯文本保存。</p>
+        <p v-if="photoList.length" id="post-photo-order-help" class="forum-subtitle post-photo-order-help">按编号从左到右、从上到下浏览。点击“前移”或“后移”调整顺序，第一张自动作为封面。</p>
+        <div class="post-photo-grid" :aria-describedby="photoList.length ? 'post-photo-order-help' : undefined">
           <figure v-for="(photo, index) in photoList" :key="photo.url" class="post-photo">
             <img :src="photo.url" :alt="`帖子图片${index + 1}`" class="forum-cover post-photo-img" />
-            <figcaption>{{ index === 0 ? '当前封面' : `图片${index + 1}` }}</figcaption>
-            <button v-if="index > 0" type="button" class="forum-button post-set-cover" @click="movePhoto(index, -index)">设为封面</button>
-            <button type="button" class="forum-button danger post-remove-image" :aria-label="`删除帖子图片${index + 1}`" @click="removePhoto(index)">删除</button>
+            <figcaption>{{ index === 0 ? '第1张（封面）' : `第${index + 1}张` }}</figcaption>
+            <div class="post-photo-actions">
+              <button type="button" class="forum-button post-move-prev" :disabled="index === 0" :aria-label="`前移帖子图片${index + 1}`" @click="reorderPhoto(index, -1)">前移</button>
+              <button type="button" class="forum-button post-move-next" :disabled="index === photoList.length - 1" :aria-label="`后移帖子图片${index + 1}`" @click="reorderPhoto(index, 1)">后移</button>
+              <button type="button" class="forum-button post-set-cover" :disabled="index === 0" :aria-label="`将帖子图片${index + 1}设为封面`" @click="reorderPhoto(index, -index)">{{ index === 0 ? '当前封面' : '设为封面' }}</button>
+              <button type="button" class="forum-button danger post-remove-image" :aria-label="`删除帖子图片${index + 1}`" @click="removePhoto(index)">删除</button>
+            </div>
           </figure>
         </div>
       </fieldset>
@@ -55,6 +60,11 @@ let version = 0;
 const fileInputRef = ref<HTMLInputElement | null>(null);
 const { photoList, uploading, setImages, movePhoto, removePhoto, onFilesSelected } = useProductCover({ fileInputRef, isSubmitting: saving, error, maxImagesMessage: '每篇帖子最多上传6张图片', getVersion: () => version });
 function imagePayload() { return { image_url: photoList.value[0]?.url || '', image_urls: photoList.value.map(photo => photo.url) }; }
+function reorderPhoto(index: number, delta: number) {
+  if (saving.value || uploading.value) return;
+  movePhoto(index, delta);
+  message.value = id.value ? '图片顺序已调整，点击“保存修改”后生效' : '图片顺序已调整，请存草稿或发布帖子';
+}
 async function load() {
   const current = ++version; loadError.value = ''; error.value = ''; message.value = ''; loading.value = true;
   Object.assign(form, { title: '', content: '', category: '生活', image_url: '' });
@@ -101,11 +111,14 @@ watch(id, () => void load(), { immediate: true });
 onUnmounted(() => version++);
 </script>
 <style scoped>
-.post-photo-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.post-photo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.post-photo-order-help { line-height:1.7; }
 .post-photo { min-width:0; border:1px solid var(--color-border-regular); border-radius:var(--radius-md); overflow:hidden; }
 .post-photo-img { display:block; width:100%; aspect-ratio:1; height:auto; max-height:none; object-fit:cover; margin:0; border-radius:0; }
 .post-photo figcaption { text-align:center; font-size:var(--font-size-sm); padding:4px; color:var(--color-primary-dark); }
 .post-photo button { width:100%; padding:4px; font-size:var(--font-size-sm); border-radius:0; }
+.post-photo-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--color-border-light); }
+.post-photo button:disabled { opacity:.45; cursor:default; }
 .forum-editor-page { height: 100%; min-height: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
 .forum-editor-page > .forum-heading { flex-shrink: 0; margin: 0; padding: 10px 16px; min-height: 56px; }
 .forum-editor-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 12px 16px; overscroll-behavior: contain; }
