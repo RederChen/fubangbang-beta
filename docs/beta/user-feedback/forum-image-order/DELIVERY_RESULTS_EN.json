@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "archive": "Fubangbang_Final_Forum_Order_20261211.zip",
+  "sha256": "d3c117a87889be6b98e321b13365a7a788ee7b47ed9a89509e217c83d3f3366c",
+  "files": 321,
+  "bytes": 2375501,
+  "source_commit": "222daeb8c6d70fcc7bc779fd7fed00db33c8cdff",
+  "source_dirty": false,
+  "version": "beta-final-forum-order-20261211",
+  "source_and_compiled_export_verified": true,
+  "browser_checks": 14,
+  "real_backend_restarts": 1,
+  "user_data_touched": false,
+  "new_dependency_installer_run": false
+}

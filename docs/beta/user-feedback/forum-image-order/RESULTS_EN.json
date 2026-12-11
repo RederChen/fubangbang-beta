@@ -1,0 +1,70 @@
+{
+  "result": "PASS",
+  "passed": 14,
+  "restarts": 1,
+  "errors": [],
+  "production_data_touched": false,
+  "records": [
+    {
+      "id": "FG00-adjacent-order",
+      "actual": "Moving first, middle and last images changes the visible order and numbered cover; boundary moves are disabled.",
+      "image": "images/FG00-adjacent-order.png"
+    },
+    {
+      "id": "FG01-multi-image-draft",
+      "actual": "Multiple uploaded images and chosen cover survive saved-draft restoration."
+    },
+    {
+      "id": "FG02-six-image-limit",
+      "actual": "Six images are accepted and a seventh is rejected without losing saved selection."
+    },
+    {
+      "id": "FG03-published-gallery",
+      "actual": "Invalid content is rejected; six valid images are persisted with the correct cover."
+    },
+    {
+      "id": "FG04-gallery-buttons",
+      "actual": "Detail navigation displays the next persisted image."
+    },
+    {
+      "id": "FG05-touch-swipe",
+      "actual": "A real mobile touch swipe advances the image track."
+    },
+    {
+      "id": "FG06-edit-and-retry",
+      "actual": "Existing images can be removed/reordered; a failed save retains inputs and retry persists them."
+    },
+    {
+      "id": "FG07-list-count",
+      "actual": "Forum list shows the selected cover and genuine image count."
+    },
+    {
+      "id": "FG08-legacy-single-cover",
+      "actual": "Legacy single-cover content remains readable without modifying its original record."
+    },
+    {
+      "id": "FG09-admin-all-images",
+      "actual": "The reviewer sees every current image, not only the cover."
+    },
+    {
+      "id": "FG10-restart",
+      "actual": "Images, ordering, report and moderator visibility survive an actual backend restart."
+    },
+    {
+      "id": "FG11-layout-320",
+      "actual": "The multi-image editor fits and its fixed save action remains reachable.",
+      "image": "images/FG11-layout-320.png"
+    },
+    {
+      "id": "FG11-layout-844",
+      "actual": "The multi-image editor fits and its fixed save action remains reachable."
+    },
+    {
+      "id": "FG12-single-image-boundaries",
+      "actual": "A single image is the cover and both adjacent move controls are disabled."
+    }
+  ],
+  "tested_package": "Fubangbang_Final_Forum_Order_20261211.zip",
+  "source_commit": "222daeb8c6d70fcc7bc779fd7fed00db33c8cdff",
+  "screenshots_retained": "Ordering and narrow-screen editor; all fourteen checks retained as results."
+}
