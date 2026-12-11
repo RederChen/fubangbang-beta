@@ -25,7 +25,13 @@ if not exist "backend\.venv\Scripts\python.exe" (
 )
 if not defined CAMPUSLINK_RELEASE_PORT set CAMPUSLINK_RELEASE_PORT=8086
 set CAMPUSLINK_AUTO_PORT=1
-set CAMPUSLINK_EXPECTED_VERSION=beta-final-forum-20261211
+set "CAMPUSLINK_EXPECTED_VERSION="
+for /f "delims=" %%V in ('node -p "require('./public/version.json').version"') do set "CAMPUSLINK_EXPECTED_VERSION=%%V"
+if not defined CAMPUSLINK_EXPECTED_VERSION (
+  echo Cannot read the release version. Extract the complete package and try again.
+  pause
+  exit /b 1
+)
 echo Starting Beta Release. Use the exact URL printed when the service is ready.
 echo Keep this window open. Press Ctrl+C to stop the application.
 node scripts\start_delivery.js
