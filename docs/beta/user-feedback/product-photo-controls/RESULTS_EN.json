@@ -50,5 +50,7 @@
       "id": "PC08-wanted-entry",
       "actual": "Wanted publication uses the same single add control and still permits no reference image."
     }
-  ]
+  ],
+  "tested_package": "Fubangbang_Final_Upload_20261212.zip",
+  "source_commit": "5a65c5826656e9124cd8be9008b4a920ada39576"
 }
