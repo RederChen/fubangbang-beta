@@ -1,5 +1,9 @@
 # Documentation and Evidence
 
+[Final Beta Summary: English CSDN source](beta/final-summary/README_EN.md) / [Chinese version](beta/final-summary/TRANSLATION_ZH.md)
+
+[Final burn-up charts: 8/8 original packages and 8/8 feedback fixes](beta/final-charts/BURNUP_CHARTS_EN.html)
+
 [User Usage Survey Report: English CSDN source](beta/user-survey/README_EN.md) / [Chinese version](beta/user-survey/TRANSLATION_ZH.md)
 
 The survey report records eight feedback items, four actual trial photographs and the user-operated public moderation acceptance. Publication to CSDN is separate from preparation of these files.

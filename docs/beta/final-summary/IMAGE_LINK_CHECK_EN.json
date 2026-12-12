@@ -1,0 +1,79 @@
+{
+  "result": "PASS",
+  "checked_at_utc": "2026-12-12T06:21:48.084161+00:00",
+  "image_urls": 18,
+  "checks": [
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/final-charts/01_final_beta_burnup_EN.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/final-charts/02_feedback_fixes_burnup_EN.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/public-home-01-top.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/sprint2-team-screenshots/04-market-tag-filter.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/public-wanted-detail.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/release/browser/images/R05-multiple-images-editor.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/sprint3-team-screenshots/01-guide-related-resources.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/public-forum-list.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-feedback/forum-gallery/browser/images/FG03-published-gallery.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-feedback/forum-image-order/images/FG00-adjacent-order.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/release/browser/images/R02-avatar-save.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/release/browser/images/R16-wrong-current-password.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/public-admin-03-upheld-history.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/public-admin-05-dismissed-result.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/public-admin-06-notifications.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/user-survey/images/trial-03.jpg",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/final-charts/01_final_beta_burnup_ZH.png",
+      "status": 200
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/c3bd1a5921329dc294519f281545b8d43d280147/docs/beta/final-charts/02_feedback_fixes_burnup_ZH.png",
+      "status": 200
+    }
+  ]
+}

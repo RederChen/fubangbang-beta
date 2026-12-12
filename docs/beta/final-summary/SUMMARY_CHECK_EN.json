@@ -1,0 +1,21 @@
+{
+  "report_date": "2026-12-12",
+  "asset_commit": "c3bd1a5921329dc294519f281545b8d43d280147",
+  "version": "beta-final-home-20261212",
+  "final_original_work_packages": "8/8",
+  "feedback_fixes": "8/8",
+  "member_count": 14,
+  "reflection_rows": 14,
+  "inline_images_per_language": 16,
+  "required_summary_sections": [
+    "Planned tasks",
+    "Improvement plans",
+    "Runnable project and access",
+    "Feature demonstrations",
+    "Individual reflections",
+    "Member contributions"
+  ],
+  "hours_or_contribution_percentages_invented": false,
+  "scope_exceptions_retained": true,
+  "csdn_status": "Prepared, not published"
+}
