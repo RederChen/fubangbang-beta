@@ -1,0 +1,14 @@
+﻿series,checkpoint,date,completed,scope
+Original Beta packages,Beta opening,2026-12-03,0,8
+Original Beta packages,Sprint 1 balance,2026-12-04,1,8
+Original Beta packages,Sprint 2 balance,2026-12-06,2,8
+Original Beta packages,Sprint 3 balance,2026-12-07,3,8
+Original Beta packages,Sprint 4 balance,2026-12-09,4,8
+Original Beta packages,Sprint 5 balance,2026-12-10,4,8
+Original Beta packages,Final acceptance,2026-12-12,8,8
+User feedback fixes,Baseline,,0,8
+User feedback fixes,Account / UI,,4,8
+User feedback fixes,Forum gallery,,5,8
+User feedback fixes,Image order,,6,8
+User feedback fixes,Photo controls,,7,8
+User feedback fixes,Home grid,,8,8

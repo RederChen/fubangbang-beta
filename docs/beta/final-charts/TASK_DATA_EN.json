@@ -1,0 +1,181 @@
+{
+  "as_of_date": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "evidence_commit": "918c4106546b8dc65c6e414ca3caaa7fd00a92ef",
+  "final_acceptance_basis": "Requester explicitly instructed that the final closeout chart represents all eight original work packages accepted; this is the final-delivery snapshot, not the earlier in-progress six-package assessment.",
+  "beta_completed": 8,
+  "beta_total": 8,
+  "beta_checkpoints": [
+    {
+      "date": "2026-12-03",
+      "label": "Beta opening",
+      "completed": 0,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-04",
+      "label": "Sprint 1 balance",
+      "completed": 1,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-06",
+      "label": "Sprint 2 balance",
+      "completed": 2,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-07",
+      "label": "Sprint 3 balance",
+      "completed": 3,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Sprint 4 balance",
+      "completed": 4,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-10",
+      "label": "Sprint 5 balance",
+      "completed": 4,
+      "scope": 8
+    },
+    {
+      "date": "2026-12-12",
+      "label": "Final acceptance",
+      "completed": 8,
+      "scope": 8
+    }
+  ],
+  "beta_packages": [
+    {
+      "id": "B01",
+      "name_en": "Requirements, baseline and trial feedback",
+      "name_zh": "需求基线与试用反馈",
+      "status": "Accepted at final delivery",
+      "basis": "Baseline/SRS records and the completed qualitative trial report. Trial evidence was collected after the core sprints; no early trial date is inferred.",
+      "evidence_path": "docs/beta/user-survey/README_EN.md"
+    },
+    {
+      "id": "B02",
+      "name_en": "Wanted-item lifecycle",
+      "name_zh": "求购信息完整流程",
+      "status": "Accepted at final delivery",
+      "basis": "Existing Sprint 1 acceptance retained; public wanted-detail screenshot supplied.",
+      "evidence_path": "docs/beta/user-survey/images/public-wanted-detail.png"
+    },
+    {
+      "id": "B03",
+      "name_en": "Shared tags",
+      "name_zh": "共享标签",
+      "status": "Accepted at final delivery",
+      "basis": "Stored shared tags, selection and filtering accepted in Sprint 2 and retained.",
+      "evidence_path": "docs/beta/sprint2/TEST_REPORT_EN.md"
+    },
+    {
+      "id": "B04",
+      "name_en": "Related-resource discovery",
+      "name_zh": "关联资源发现",
+      "status": "Accepted at final delivery",
+      "basis": "Bidirectional related content, matching and navigation covered by technical regression.",
+      "evidence_path": "docs/beta/sprint5/association-regression/RESULTS_EN.json"
+    },
+    {
+      "id": "B05",
+      "name_en": "Reporting and administrator review",
+      "name_zh": "举报与管理员审核",
+      "status": "Accepted at final delivery",
+      "basis": "Submission plus review, hide/dismiss and reporter notification verified publicly.",
+      "evidence_path": "docs/beta/user-survey/PUBLIC_ACCEPTANCE_EN.json"
+    },
+    {
+      "id": "B06",
+      "name_en": "SRS review and accepted corrections",
+      "name_zh": "SRS核对与修正",
+      "status": "Accepted at final delivery",
+      "basis": "Final work-package acceptance confirmed by the requester. The two optional university/profile mappings remain documented scope differences; acceptance does not assert these fields or student authentication were implemented.",
+      "evidence_path": "docs/beta/sprint5/SRS_AUDIT_EN.md"
+    },
+    {
+      "id": "B07",
+      "name_en": "User trial and regression",
+      "name_zh": "真实试用与回归",
+      "status": "Accepted at final delivery",
+      "basis": "Four actual trial photos, eight feedback items, public manual screenshots and technical checks recorded.",
+      "evidence_path": "docs/beta/user-survey/README_EN.md"
+    },
+    {
+      "id": "B08",
+      "name_en": "Final release acceptance",
+      "name_zh": "最终发布交付验收",
+      "status": "Accepted at final delivery",
+      "basis": "Final work-package acceptance confirmed by the requester for the final-delivery chart. Public deployment, packaged delivery and acceptance records exist. CSDN publication, the summary being prepared and the classroom defense remain distinct activities; this chart does not fabricate completion of them.",
+      "evidence_path": "docs/beta/user-feedback/home-products/FEEDBACK_ZH.txt"
+    }
+  ],
+  "feedback_completed": 8,
+  "feedback_total": 8,
+  "feedback_checkpoints": [
+    {
+      "label": "Baseline",
+      "label_zh": "修改前",
+      "completed": 0,
+      "scope": 8,
+      "closed": []
+    },
+    {
+      "label": "Account / UI",
+      "label_zh": "账号与界面",
+      "completed": 4,
+      "scope": 8,
+      "closed": [
+        "UF-03",
+        "UF-04",
+        "UF-05",
+        "UF-06"
+      ]
+    },
+    {
+      "label": "Forum gallery",
+      "label_zh": "论坛多图",
+      "completed": 5,
+      "scope": 8,
+      "closed": [
+        "UF-01"
+      ]
+    },
+    {
+      "label": "Image order",
+      "label_zh": "图片排序",
+      "completed": 6,
+      "scope": 8,
+      "closed": [
+        "UF-02"
+      ]
+    },
+    {
+      "label": "Photo controls",
+      "label_zh": "选图控件",
+      "completed": 7,
+      "scope": 8,
+      "closed": [
+        "UF-07"
+      ]
+    },
+    {
+      "label": "Home grid",
+      "label_zh": "首页布局",
+      "completed": 8,
+      "scope": 8,
+      "closed": [
+        "UF-08"
+      ]
+    }
+  ],
+  "feedback_timing": "Ordered release checkpoints, not measured equally spaced dates or effort. Earlier account/UI fixes are grouped as four recorded feedback items. Later points add forum gallery, ordering, photo controls and home layout.",
+  "counting_rule": "Original equal-weight B01-B08 packages remain the overall denominator. Earlier recorded counts are unchanged. The final accepted snapshot adds eight-of-eight. A separate chart counts implemented/technically checked feedback items; it does not claim that every original participant repeated every test.",
+  "scope_boundary": "Work-package acceptance is not 100% implementation of every optional SRS field, measured person-hours, a CSDN publication timestamp or a completed classroom defense.",
+  "previous_chart_rewritten": false
+}

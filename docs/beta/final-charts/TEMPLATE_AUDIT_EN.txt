@@ -1,0 +1,5 @@
+Mode: paired charts for two distinct closure measures.
+Candidates: L3 Barcode Lollipop needs dense daily readings absent here; L11 Trend Lineage describes individual lifecycles, not cumulative accepted counts; F12 Dumbbell Queue discards the intermediate checkpoint history.
+Selected: F2 Hairline Line, templates/basics-gallery.html, card Thirty days of sign-ups, script B2 hairline line. Uses the previously approved paired burn-up adaptation with the same canvas, offline Inter, linear positions, calendar floor, hairline paths and observed circles. The user wants the same chart type across the pair; these encode original work packages and feedback fixes separately.
+Color: Mono for a single cumulative completion measure; no added categorical color dimension.
+User instruction overrides the skill subtitle separator: no middle-dot separators in visible chart text.
