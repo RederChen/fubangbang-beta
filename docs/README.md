@@ -1,5 +1,9 @@
 # Documentation and Evidence
 
+[User Usage Survey Report: English CSDN source](beta/user-survey/README_EN.md) / [Chinese version](beta/user-survey/TRANSLATION_ZH.md)
+
+The survey report records eight feedback items, four actual trial photographs and the user-operated public moderation acceptance. Publication to CSDN is separate from preparation of these files.
+
 [Latest trial feedback improvement: forum multi-image sharing](beta/user-feedback/README.md)
 
 [Current final self-check and clean delivery](beta/final-check-20261211/README.md)

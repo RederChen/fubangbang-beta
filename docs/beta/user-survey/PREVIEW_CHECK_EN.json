@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "language": "EN",
+      "images": 16,
+      "broken": [],
+      "sections": 7,
+      "pageOverflow": false
+    },
+    {
+      "language": "ZH",
+      "images": 16,
+      "broken": [],
+      "sections": 7,
+      "pageOverflow": false
+    }
+  ]
+}

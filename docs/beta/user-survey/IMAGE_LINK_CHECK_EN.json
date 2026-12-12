@@ -1,0 +1,87 @@
+{
+  "checked_at_utc": "2026-12-12T05:49:08.030632+00:00",
+  "result": "PASS",
+  "images": 16,
+  "checks": [
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/trial-01.jpg",
+      "status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/trial-02.jpg",
+      "status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/trial-03.jpg",
+      "status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/trial-04.jpg",
+      "status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/sprint5/layout/images/phone-editor.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-feedback/forum-gallery/browser/images/FG03-published-gallery.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-feedback/forum-image-order/images/FG00-adjacent-order.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-feedback/product-photo-controls/images/before-reported.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-feedback/product-photo-controls/images/PC02-one-photo.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-feedback/home-products/images/before-reported.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/public-home-01-top.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/public-forum-list.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/public-wanted-detail.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/public-admin-03-upheld-history.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/public-admin-05-dismissed-result.png",
+      "status": 200,
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/RederChen/fubangbang-beta/4dfd604b12afdc8dd7360366900968849550b98b/docs/beta/user-survey/images/public-admin-06-notifications.png",
+      "status": 200,
+      "content_type": "image/png"
+    }
+  ]
+}
