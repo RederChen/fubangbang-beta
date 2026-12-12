@@ -15,7 +15,7 @@ UF-08 首页最新闲置的横向浏览问题
 images/before-reported.png为提交者原图。
 images/before-six-horizontal.png为旧编译版本配合本地演示数据的技术复现；after-six-grid.png为相同测试方式下的新版本。两者不是同学现场试用照片。
 RESULTS_EN.json记录技术检查结果；BASELINE_EN.json记录旧布局卡片坐标。
-修复后的同学人工复验结果尚未收到，不能将上述自动检查算作人工复验通过。
+提交者随后提供公网首页首屏和下半屏截图，显示两列商品及下方校园分享正常排列，可继续向下浏览。2026-12-12补充的现场照片也记录了同学使用新版首页的场景，材料见../../user-survey/images/public-home-01-top.png、public-home-02-lower.png及trial-03.jpg、trial-04.jpg。本项已有人工公网页面复查材料，不据此推定其他反馈均由原试用者逐项复验。
 
 当前版本：beta-final-home-20261212
 
