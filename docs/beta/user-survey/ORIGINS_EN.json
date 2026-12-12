@@ -1,0 +1,93 @@
+{
+  "recorded_date": "2026-12-12",
+  "source": "User supplied attachments in this chat",
+  "images": [
+    {
+      "file": "images/trial-01.jpg",
+      "original_path": "C:\\Users\\hp\\Documents\\xwechat_files\\wxid_ehi7o3le0oi112_368a\\temp\\RWTemp\\2026-12\\9e20f478899dc29eb19741386f9343c8\\ae28773f6a77f7914e9da643e1dc0ee5.jpg",
+      "sha256": "7d5866f921b530444718f0804b7ee8d3cba6bdf253e119cc79285baf8061a3bb",
+      "meaning": "User supplied actual peer trial photo; desktop browser use"
+    },
+    {
+      "file": "images/trial-02.jpg",
+      "original_path": "C:\\Users\\hp\\Documents\\xwechat_files\\wxid_ehi7o3le0oi112_368a\\temp\\RWTemp\\2026-12\\9e20f478899dc29eb19741386f9343c8\\61f385da0bcab3254cfa0b0b0f37dba2.jpg",
+      "sha256": "eb8400b2b4231dd64983826ffc3cde895b10dfc587642512bd96b5e29a7bd967",
+      "meaning": "User supplied actual peer trial photo; wanted detail visible"
+    },
+    {
+      "file": "images/trial-03.jpg",
+      "original_path": "C:\\Users\\hp\\Documents\\xwechat_files\\wxid_ehi7o3le0oi112_368a\\temp\\RWTemp\\2026-12\\9e20f478899dc29eb19741386f9343c8\\69bd5bb750d39326aa117d57d610d7bf.jpg",
+      "sha256": "415ce065a2232962950b749cf7ca6ff39689fe7a9b32bf89562e056967145c0e",
+      "meaning": "User supplied actual peer trial photo; two-column home visible"
+    },
+    {
+      "file": "images/trial-04.jpg",
+      "original_path": "C:\\Users\\hp\\Documents\\xwechat_files\\wxid_ehi7o3le0oi112_368a\\temp\\RWTemp\\2026-12\\9e20f478899dc29eb19741386f9343c8\\c609165f6714f3d0fcaa0a81510f3261.jpg",
+      "sha256": "5a45bbb1240abb895bab6b664853040085339b79feb6c680976ca307a96b1d1b",
+      "meaning": "User supplied actual peer trial photo; home browse visible"
+    },
+    {
+      "file": "images/public-admin-01-queue.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-f9100042-0cf3-4002-9f9e-10fe18852aa4.png",
+      "sha256": "7ed3a88e79ab3c16baa3da5812408efe2edb317a2dc30bad30b6683aac4e38ca",
+      "meaning": "User supplied public admin queue, two pending reports"
+    },
+    {
+      "file": "images/public-admin-02-uphold-form.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-70652661-c9f7-405b-8056-415f49644539.png",
+      "sha256": "f7e734b8b32e23e10cbb79795b8d3d83d550a8e65a386192ab1cfc622ab70d7d",
+      "meaning": "User supplied public admin uphold form before saving"
+    },
+    {
+      "file": "images/public-admin-03-upheld-history.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-0306dd14-b1ab-4036-ab9a-ca9e4dd0670c.png",
+      "sha256": "9fea1f0578f6ac4179be7a81be799c7d13f97c8a8f2104549daaeed9bf46745b",
+      "meaning": "User supplied public saved uphold and hide audit; restore form has not been submitted"
+    },
+    {
+      "file": "images/public-admin-04-dismiss-form.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-3343adf4-841c-4f70-aaad-8023943f164f.png",
+      "sha256": "32e976a9030b4c7b4f88ce6b3a75db08d5ed6014df641fe6b1c9b14dfe451c25",
+      "meaning": "User supplied public dismiss form before saving"
+    },
+    {
+      "file": "images/public-admin-05-dismissed-result.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-650b6592-dc89-4f2f-a3a3-3a8e0c5dd545.png",
+      "sha256": "3d090984c87db9b9016dedd7b5abf72ab2794c6bfc32a0583e8bd6cfbbe1e028",
+      "meaning": "User supplied public saved dismissal; original post normal"
+    },
+    {
+      "file": "images/public-admin-06-notifications.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-c912ce68-084a-42a7-a9d7-29bed017efda.png",
+      "sha256": "1b6507c9c91e1bba8203b963348b07deb57d24b70b6fb6451533252f1219bda9",
+      "meaning": "User supplied public reporter notifications for both decisions"
+    },
+    {
+      "file": "images/public-home-01-top.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-39a807ca-8eae-454f-a974-8d1d2823c5cd.png",
+      "sha256": "eccbab0b6fc37ecd536538d1d1a16d63120f253e858049a91f8a7a09016ebbc6",
+      "meaning": "User supplied public two-column home after repair"
+    },
+    {
+      "file": "images/public-home-02-lower.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-89d6e2e0-73be-42c8-8c94-1ba0c13371a3.png",
+      "sha256": "3b73508bd523d5a48f71c1f6b0304fe27c6c3bf21545f8963dcd614c4aef31d7",
+      "meaning": "User supplied public home lower rows and campus shares"
+    },
+    {
+      "file": "images/public-wanted-detail.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-3321fa7e-13df-48ff-b1d3-552385d9520f.png",
+      "sha256": "215e93b6e1f53348d0e2a3ce7d277da7e3edddfc204635c4d0eda71fa1f82677",
+      "meaning": "User supplied public wanted detail"
+    },
+    {
+      "file": "images/public-forum-list.png",
+      "original_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\codex-clipboard-ddaa7536-483b-4fb8-ba1b-fb1f4afa3879.png",
+      "sha256": "93fd26e2e14a07c16fabcebedb1f06e581ca78aa8388b800245d700dc49e8db9",
+      "meaning": "User supplied public forum list"
+    }
+  ],
+  "photo_count_is_not_participant_count": true,
+  "public_environment_confirmed_by_user": true,
+  "individual_names_and_survey_scores_not_supplied": true
+}

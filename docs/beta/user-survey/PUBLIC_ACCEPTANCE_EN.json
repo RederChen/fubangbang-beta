@@ -1,0 +1,52 @@
+{
+  "recorded_date": "2026-12-12",
+  "public_url": "https://campuslink-yf90.onrender.com/",
+  "method": "User-operated public website screenshots",
+  "checks": [
+    {
+      "id": "PA01",
+      "result": "PASS",
+      "description": "Administrator loads two pending reports",
+      "evidence": [
+        "images/public-admin-01-queue.png"
+      ]
+    },
+    {
+      "id": "PA02",
+      "result": "PASS",
+      "description": "Product report upheld and content hidden; reviewer, time, note and transition recorded",
+      "evidence": [
+        "images/public-admin-02-uphold-form.png",
+        "images/public-admin-03-upheld-history.png"
+      ]
+    },
+    {
+      "id": "PA03",
+      "result": "PASS",
+      "description": "Forum report dismissed; saved result and original content normal",
+      "evidence": [
+        "images/public-admin-04-dismiss-form.png",
+        "images/public-admin-05-dismissed-result.png"
+      ]
+    },
+    {
+      "id": "PA04",
+      "result": "PASS",
+      "description": "Reporter receives notifications matching both saved decisions",
+      "evidence": [
+        "images/public-admin-06-notifications.png"
+      ]
+    }
+  ],
+  "not_repeated_in_this_round": [
+    "Content restoration",
+    "Non-administrator permission regression"
+  ],
+  "not_established_by_these_screenshots": [
+    "Independent normal-user verification that hidden product is absent from every public entry",
+    "Controlled Render restart persistence test",
+    "Password change success in the public environment",
+    "Peer-by-peer retest of all eight feedback items"
+  ],
+  "photos": "Four actual trial photos are archived separately; no unique participant count is inferred."
+}
