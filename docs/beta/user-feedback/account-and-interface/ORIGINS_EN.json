@@ -1,0 +1,85 @@
+{
+  "recorded_date": "2026-12-12",
+  "feedback_origin": "Submitter confirmed these four findings came from classmates using the application.",
+  "original_trial_date": null,
+  "participant_count": null,
+  "images": [
+    {
+      "file": "images/03-scan-unimplemented.png",
+      "original_file": "work/fubangbang-beta-git/docs/beta/release-review-20261210/03-scan-unimplemented.png",
+      "sha256": "c31f0e4c041b896b8602b9fb2aceca1f5479d711f8ffe5e0c5e3ba4025fc3b2b",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    },
+    {
+      "file": "images/R01-search-no-scan.png",
+      "original_file": "work/fubangbang-beta-git/docs/beta/release/browser/images/R01-search-no-scan.png",
+      "sha256": "9a4b0c3fbd3cafe65e61bb50598d96e8e0e2f2dcd1605aeaaf0df03104110e1c",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    },
+    {
+      "file": "images/01-profile-avatar.png",
+      "original_file": "work/fubangbang-beta-git/docs/beta/release-review-20261210/01-profile-avatar.png",
+      "sha256": "97e5ab3cdde0835189089191d72a845c21b24f3e55a98df34d349edd976fc767",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    },
+    {
+      "file": "images/390-profile.png",
+      "original_file": "outputs/Fubangbang_Final_Check_Typography_20261211/images/390-profile.png",
+      "sha256": "f38de95845642c2b6c744580ec73baf45900fda13757992df0f3ca46fa12856e",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    },
+    {
+      "file": "images/02-settings-no-avatar-input.png",
+      "original_file": "work/fubangbang-beta-git/docs/beta/release-review-20261210/02-settings-no-avatar-input.png",
+      "sha256": "43e5e363dd236bd77dc6857377f7871aee290556d2f656049621d9957a01b001",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    },
+    {
+      "file": "images/R02-avatar-save.png",
+      "original_file": "work/fubangbang-beta-git/docs/beta/release/browser/images/R02-avatar-save.png",
+      "sha256": "913509374f4a754831f86d5de33760d4ce24bb808d7bd2e7f6060b9904a75b21",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    },
+    {
+      "file": "images/R16-wrong-current-password.png",
+      "original_file": "work/fubangbang-beta-git/docs/beta/release/browser/images/R16-wrong-current-password.png",
+      "sha256": "45066c2ca1f0f06057a0c15e4dc7065d4475790a5e0b7b53e5cb378e49f45a20",
+      "size": [
+        390,
+        844
+      ],
+      "evidence_kind": "Retained historical technical browser-test screenshot",
+      "human_trial_photo": false
+    }
+  ]
+}
