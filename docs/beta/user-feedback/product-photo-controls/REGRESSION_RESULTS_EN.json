@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "passed": 21,
+  "restarts": 2,
+  "runtime_errors": [],
+  "production_data_touched": false,
+  "records": [
+    {
+      "id": "R01-search-no-scan",
+      "outcome": "Home retains keyword search with no unsupported scan control."
+    },
+    {
+      "id": "R02-avatar-save",
+      "outcome": "A real uploaded avatar was previewed and saved."
+    },
+    {
+      "id": "R03-avatar-refresh",
+      "outcome": "Saved avatar survives full reload."
+    },
+    {
+      "id": "R04-avatar-corrupt-rejected",
+      "outcome": "Invalid image is rejected without replacing the saved avatar."
+    },
+    {
+      "id": "R05-multiple-images-editor",
+      "outcome": "Three real images uploaded; cover changed and a picture removed."
+    },
+    {
+      "id": "R06-gallery-next",
+      "outcome": "Two persisted images display with usable next/previous controls."
+    },
+    {
+      "id": "R07-gallery-edit",
+      "outcome": "Editing retains existing pictures, adds a new one and persists the new cover order."
+    },
+    {
+      "id": "R08-wanted-no-image",
+      "outcome": "Wanted publication still permits no image and an unspecified budget."
+    },
+    {
+      "id": "R09-offline-owner-access",
+      "outcome": "Anonymous/other users cannot open a manually downlisted item; its owner can still manage it."
+    },
+    {
+      "id": "R10-reopen",
+      "outcome": "Owner can edit while offline and reopen the item."
+    },
+    {
+      "id": "R11-owner-pagination",
+      "outcome": "The actual management page loads all 106 owner publications beyond the old limit."
+    },
+    {
+      "id": "R12-global-price-order",
+      "outcome": "Price sorting occurs on the server before pagination and survives in the route."
+    },
+    {
+      "id": "R13-settings-320x568",
+      "outcome": "Avatar and password actions remain reachable without horizontal page overflow."
+    },
+    {
+      "id": "R13-settings-390x600",
+      "outcome": "Avatar and password actions remain reachable without horizontal page overflow."
+    },
+    {
+      "id": "R13-settings-440x956",
+      "outcome": "Avatar and password actions remain reachable without horizontal page overflow."
+    },
+    {
+      "id": "R14-copy-cleanup",
+      "outcome": "Profile and product detail fixed labels contain no middle-dot separators."
+    },
+    {
+      "id": "R15-restart-persistence",
+      "outcome": "Gallery, cover and avatar survive an actual backend restart."
+    },
+    {
+      "id": "R16-wrong-current-password",
+      "outcome": "Wrong current password leaves the session and saved password unchanged."
+    },
+    {
+      "id": "R17-password-relogin",
+      "outcome": "Password change logs out the current browser, invalidates the old owner token and retains the other account."
+    },
+    {
+      "id": "R18-new-password-login",
+      "outcome": "New password works through the login form; old password no longer logs in."
+    },
+    {
+      "id": "R19-password-restart",
+      "outcome": "New login and password revision survive a second backend restart."
+    }
+  ]
+}

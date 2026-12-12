@@ -1,6 +1,6 @@
 # 福帮帮 Beta
 
-校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-final-forum-order-20261211`。
+校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-final-upload-20261212`。
 
 ## 运行
 

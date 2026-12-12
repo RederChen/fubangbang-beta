@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "passed": 11,
+  "errors": [],
+  "production_data_touched": false,
+  "records": [
+    {
+      "id": "PC01-one-entry-empty",
+      "actual": "An empty editor offers exactly one keyboard-accessible add-images button."
+    },
+    {
+      "id": "PC02-one-photo",
+      "actual": "The real chooser accepts one image; a small delete indicator replaces the large disk.",
+      "image": "images/PC02-one-photo.png"
+    },
+    {
+      "id": "PC03-upload-lock",
+      "actual": "Uploading disables image addition and deletion, and normal controls return after completion."
+    },
+    {
+      "id": "PC04-six-photo-limit",
+      "actual": "The same button supports keyboard activation and multiple selection; it disappears at six images."
+    },
+    {
+      "id": "PC05-delete-and-refill",
+      "actual": "Deleting the cover promotes the next image and restores the one add button; a replacement returns the count to six."
+    },
+    {
+      "id": "PC06-draft-cover",
+      "actual": "Draft restoration retains all six images and the selected cover."
+    },
+    {
+      "id": "PC07-layout-320",
+      "actual": "Equal-width cards fit without horizontal overflow; delete hit areas and the fixed submit action remain usable.",
+      "image": "images/PC07-layout-320.png"
+    },
+    {
+      "id": "PC07-layout-390",
+      "actual": "Equal-width cards fit without horizontal overflow; delete hit areas and the fixed submit action remain usable."
+    },
+    {
+      "id": "PC07-layout-440",
+      "actual": "Equal-width cards fit without horizontal overflow; delete hit areas and the fixed submit action remain usable."
+    },
+    {
+      "id": "PC07-layout-844",
+      "actual": "Equal-width cards fit without horizontal overflow; delete hit areas and the fixed submit action remain usable."
+    },
+    {
+      "id": "PC08-wanted-entry",
+      "actual": "Wanted publication uses the same single add control and still permits no reference image."
+    }
+  ]
+}

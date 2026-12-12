@@ -58,7 +58,7 @@
           <!-- 已上传图片槽 -->
           <div
             v-for="(photo, index) in photoList"
-            :key="index"
+            :key="photo.url"
             class="photo-slot filled"
             :style="{ background: 'var(--color-bg-subtle)' }"
           >
@@ -75,6 +75,7 @@
                 type="button"
                 class="remove-photo-btn"
                 aria-label="删除图片"
+                :disabled="uploading || isSubmitting"
                 @click="removePhoto(index)"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="x-icon">
@@ -87,38 +88,18 @@
             <span v-else class="current-cover">当前封面</span>
           </div>
 
-          <!-- 尚未选择封面时显示 -->
-          <div
-            v-if="photoList.length < 6"
-            class="photo-slot empty"
-            @click="triggerFileInput"
-          >
-            <div class="empty-content">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="plus-icon">
-                <line x1="12" y1="5" x2="12" y2="19" stroke-width="2" stroke-linecap="round"/>
-                <line x1="5" y1="12" x2="19" y2="12" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-              <span class="empty-text">添加</span>
-            </div>
-          </div>
-
-          <!-- 单张封面选择快捷卡片 -->
           <button
+            v-if="photoList.length < 6"
             type="button"
             class="multi-add-btn"
-            :class="{ disabled: photoList.length >= 6 }"
-            :disabled="photoList.length >= 6 || uploading || isSubmitting"
+            :aria-label="isWanted ? '添加参考图片' : '添加商品图片'"
+            :disabled="uploading || isSubmitting"
             @click="triggerFileInput"
           >
-            <div class="multi-icon-circle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="multi-icon">
-                <path d="M18 22H4a2 2 0 0 1-2-2V6" stroke-width="2" stroke-linecap="round"/>
-                <rect width="16" height="16" x="6" y="2" rx="2" stroke-width="2"/>
-                <circle cx="12" cy="8" r="2" stroke-width="2"/>
-                <path d="m22 14-3.5-3.5a2 2 0 0 0-2.8 0L6 20" stroke-width="2"/>
-              </svg>
-            </div>
-            <span class="multi-text">{{ photoList.length >= 6 ? '已选6张' : '选择图片' }}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" class="plus-icon" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="multi-text">添加图片</span>
           </button>
         </div>
 
@@ -630,46 +611,22 @@ onUnmounted(() => clearTimeout(timer));
 .photo-grid {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   gap: 10px;
 }
 
 .photo-slot {
   position: relative;
+  min-width: 0;
   aspect-ratio: 1 / 1;
   border-radius: 12px;
   overflow: hidden;
 }
 
-.photo-slot.empty {
-  border: 1px dashed #CFDCC7;
-  background: #F8FBF5;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.15s ease;
-}
-
-.photo-slot.empty:active {
-  background: #EFF7E9;
-}
-
-.empty-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  color: #A9B5A2;
-}
-
 .plus-icon {
   width: 18px;
   height: 18px;
-}
-
-.empty-text {
-  font-size: var(--font-size-sm);
 }
 
 .photo-slot.filled {
@@ -701,34 +658,60 @@ onUnmounted(() => clearTimeout(timer));
 .remove-photo-btn {
   z-index: 3;
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: 0;
+  right: 0;
   width: 44px;
   height: 44px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.5);
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.15s ease;
 }
 
-.remove-photo-btn:active {
-  transform: scale(0.9);
+.remove-photo-btn::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(30, 41, 59, 0.75);
+}
+
+.remove-photo-btn:active::before {
+  background: #1E293B;
+}
+
+.remove-photo-btn:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: -2px;
+}
+
+.remove-photo-btn:disabled {
+  opacity: 0.45;
 }
 
 .x-icon {
-  width: 11px;
-  height: 11px;
+  position: absolute;
+  z-index: 1;
+  top: 9px;
+  right: 9px;
+  width: 12px;
+  height: 12px;
 }
 
 .multi-add-btn {
+  min-width: 0;
+  width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 12px;
-  background: #F1FAEA;
-  border: 1px solid #CDE6C1;
+  background: #F8FBF5;
+  border: 1px dashed #CFDCC7;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -743,26 +726,9 @@ onUnmounted(() => clearTimeout(timer));
   transform: scale(0.97);
 }
 
-.multi-add-btn.disabled {
+.multi-add-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-
-.multi-icon-circle {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: #FFFFFF;
-  color: #3FC25A;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px -6px rgba(60, 150, 80, 0.6);
-}
-
-.multi-icon {
-  width: 16px;
-  height: 16px;
 }
 
 .multi-text {
