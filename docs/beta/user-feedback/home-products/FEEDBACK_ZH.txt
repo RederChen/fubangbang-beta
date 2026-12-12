@@ -18,3 +18,10 @@ RESULTS_EN.json记录技术检查结果；BASELINE_EN.json记录旧布局卡片�
 修复后的同学人工复验结果尚未收到，不能将上述自动检查算作人工复验通过。
 
 当前版本：beta-final-home-20261212
+
+交付与公网
+最终运行包：Fubangbang_Final_Home_20261212.zip，共323个文件，2,383,259字节。
+SHA-256：738077c6166da516e561ac03a1963173d3de771c12f3adeb31b8b2c95860514f
+包内源码提交：aee4df2828b8bca2d435407980fa2edb28f6cba5
+编译与源码清单校验通过；从最终ZIP重新解压后，以上10项检查再次通过，结果见DELIVERY_RESULTS_EN.json。复用现有后端测试依赖，没有重复计为首次依赖安装或完整管理员交付验收。
+公网https://campuslink-yf90.onrender.com已更新到本版本，数据库健康检查通过，实际返回的首页编译样式已确认使用两列布局并移除旧横向容器，见PUBLIC_EN.json。公网检查均为只读。

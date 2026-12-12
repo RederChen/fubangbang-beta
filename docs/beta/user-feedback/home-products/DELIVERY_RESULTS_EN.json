@@ -1,0 +1,406 @@
+{
+  "result": "PASS",
+  "passed": 10,
+  "errors": [],
+  "production_data_touched": false,
+  "data": "Eight products in isolated SQLite; real API, compiled frontend, Edge browser",
+  "records": [
+    {
+      "id": "HP01-empty",
+      "status": "PASS",
+      "actual": "An empty database shows the existing empty state."
+    },
+    {
+      "id": "HP02-one",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "173.5px 173.5px",
+        "bounds": {
+          "left": 0,
+          "right": 390
+        },
+        "cards": [
+          {
+            "left": 16,
+            "right": 189.5,
+            "top": 361.703125,
+            "bottom": 592.5625,
+            "width": 173.5,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "HP03-three",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "173.5px 173.5px",
+        "bounds": {
+          "left": 0,
+          "right": 390
+        },
+        "cards": [
+          {
+            "left": 16,
+            "right": 189.5,
+            "top": 361.703125,
+            "bottom": 592.5625,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 200.5,
+            "right": 374,
+            "top": 361.703125,
+            "bottom": 592.5625,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 189.5,
+            "top": 603.5625,
+            "bottom": 834.421875,
+            "width": 173.5,
+            "overflow": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "HP04-grid-320",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "138.5px 138.5px",
+        "bounds": {
+          "left": 0,
+          "right": 320
+        },
+        "cards": [
+          {
+            "left": 16,
+            "right": 154.5,
+            "top": 361.703125,
+            "bottom": 564.5625,
+            "width": 138.5,
+            "overflow": false
+          },
+          {
+            "left": 165.5,
+            "right": 304,
+            "top": 361.703125,
+            "bottom": 564.5625,
+            "width": 138.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 154.5,
+            "top": 575.5625,
+            "bottom": 778.421875,
+            "width": 138.5,
+            "overflow": false
+          },
+          {
+            "left": 165.5,
+            "right": 304,
+            "top": 575.5625,
+            "bottom": 778.421875,
+            "width": 138.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 154.5,
+            "top": 789.421875,
+            "bottom": 992.28125,
+            "width": 138.5,
+            "overflow": false
+          },
+          {
+            "left": 165.5,
+            "right": 304,
+            "top": 789.421875,
+            "bottom": 992.28125,
+            "width": 138.5,
+            "overflow": false
+          }
+        ],
+        "lastCardReachableWithVerticalWheel": true
+      }
+    },
+    {
+      "id": "HP04-grid-390",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "173.5px 173.5px",
+        "bounds": {
+          "left": 0,
+          "right": 390
+        },
+        "cards": [
+          {
+            "left": 16,
+            "right": 189.5,
+            "top": 361.703125,
+            "bottom": 592.5625,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 200.5,
+            "right": 374,
+            "top": 361.703125,
+            "bottom": 592.5625,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 189.5,
+            "top": 603.5625,
+            "bottom": 834.421875,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 200.5,
+            "right": 374,
+            "top": 603.5625,
+            "bottom": 834.421875,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 189.5,
+            "top": 845.421875,
+            "bottom": 1076.28125,
+            "width": 173.5,
+            "overflow": false
+          },
+          {
+            "left": 200.5,
+            "right": 374,
+            "top": 845.421875,
+            "bottom": 1076.28125,
+            "width": 173.5,
+            "overflow": false
+          }
+        ],
+        "lastCardReachableWithVerticalWheel": true
+      }
+    },
+    {
+      "id": "HP04-grid-440",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "198.5px 198.5px",
+        "bounds": {
+          "left": 0,
+          "right": 440
+        },
+        "cards": [
+          {
+            "left": 16,
+            "right": 214.5,
+            "top": 345.3125,
+            "bottom": 596.171875,
+            "width": 198.5,
+            "overflow": false
+          },
+          {
+            "left": 225.5,
+            "right": 424,
+            "top": 345.3125,
+            "bottom": 596.171875,
+            "width": 198.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 214.5,
+            "top": 607.171875,
+            "bottom": 858.03125,
+            "width": 198.5,
+            "overflow": false
+          },
+          {
+            "left": 225.5,
+            "right": 424,
+            "top": 607.171875,
+            "bottom": 858.03125,
+            "width": 198.5,
+            "overflow": false
+          },
+          {
+            "left": 16,
+            "right": 214.5,
+            "top": 869.03125,
+            "bottom": 1119.890625,
+            "width": 198.5,
+            "overflow": false
+          },
+          {
+            "left": 225.5,
+            "right": 424,
+            "top": 869.03125,
+            "bottom": 1119.890625,
+            "width": 198.5,
+            "overflow": false
+          }
+        ],
+        "lastCardReachableWithVerticalWheel": true
+      }
+    },
+    {
+      "id": "HP04-grid-844",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "198.5px 198.5px",
+        "bounds": {
+          "left": 345,
+          "right": 499
+        },
+        "cards": [
+          {
+            "left": 350.6000061035156,
+            "right": 420.07501220703125,
+            "top": 148.55938720703125,
+            "bottom": 236.36016845703125,
+            "width": 69.47500610351562,
+            "overflow": false
+          },
+          {
+            "left": 423.92498779296875,
+            "right": 493.3999938964844,
+            "top": 148.55938720703125,
+            "bottom": 236.36016845703125,
+            "width": 69.47500610351562,
+            "overflow": false
+          },
+          {
+            "left": 350.6000061035156,
+            "right": 420.07501220703125,
+            "top": 240.2101593017578,
+            "bottom": 328.0109558105469,
+            "width": 69.47500610351562,
+            "overflow": false
+          },
+          {
+            "left": 423.92498779296875,
+            "right": 493.3999938964844,
+            "top": 240.2101593017578,
+            "bottom": 328.0109558105469,
+            "width": 69.47500610351562,
+            "overflow": false
+          },
+          {
+            "left": 350.6000061035156,
+            "right": 420.07501220703125,
+            "top": 331.8609313964844,
+            "bottom": 419.6617126464844,
+            "width": 69.47500610351562,
+            "overflow": false
+          },
+          {
+            "left": 423.92498779296875,
+            "right": 493.3999938964844,
+            "top": 331.8609313964844,
+            "bottom": 419.6617126464844,
+            "width": 69.47500610351562,
+            "overflow": false
+          }
+        ],
+        "lastCardReachableWithVerticalWheel": true
+      }
+    },
+    {
+      "id": "HP04-grid-1366",
+      "status": "PASS",
+      "actual": {
+        "mainOverflow": false,
+        "listOverflow": false,
+        "columns": "198.5px 198.5px",
+        "bounds": {
+          "left": 529.276123046875,
+          "right": 836.723876953125
+        },
+        "cards": [
+          {
+            "left": 540.4560546875,
+            "right": 679.1569213867188,
+            "top": 291.2853088378906,
+            "bottom": 466.5719909667969,
+            "width": 138.70086669921875,
+            "overflow": false
+          },
+          {
+            "left": 686.8430786132812,
+            "right": 825.5439453125,
+            "top": 291.2853088378906,
+            "bottom": 466.5719909667969,
+            "width": 138.70086669921875,
+            "overflow": false
+          },
+          {
+            "left": 540.4560546875,
+            "right": 679.1569213867188,
+            "top": 474.2581787109375,
+            "bottom": 649.5448608398438,
+            "width": 138.70086669921875,
+            "overflow": false
+          },
+          {
+            "left": 686.8430786132812,
+            "right": 825.5439453125,
+            "top": 474.2581787109375,
+            "bottom": 649.5448608398438,
+            "width": 138.70086669921875,
+            "overflow": false
+          },
+          {
+            "left": 540.4560546875,
+            "right": 679.1569213867188,
+            "top": 657.2310180664062,
+            "bottom": 832.5177001953125,
+            "width": 138.70086669921875,
+            "overflow": false
+          },
+          {
+            "left": 686.8430786132812,
+            "right": 825.5439453125,
+            "top": 657.2310180664062,
+            "bottom": 832.5177001953125,
+            "width": 138.70086669921875,
+            "overflow": false
+          }
+        ],
+        "lastCardReachableWithVerticalWheel": true
+      }
+    },
+    {
+      "id": "HP05-more",
+      "status": "PASS",
+      "actual": "Keyboard activation of View more opens the full list of eight products."
+    },
+    {
+      "id": "HP06-detail",
+      "status": "PASS",
+      "actual": "The last preview card opens the correct saved product detail."
+    }
+  ]
+}
