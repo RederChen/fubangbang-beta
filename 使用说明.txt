@@ -50,4 +50,3 @@ README.md及各项目配置：源码开发和构建入口。
 仓库与材料
 https://github.com/RederChen/fubangbang-beta/tree/beta-release
 公网地址：https://campuslink-yf90.onrender.com 。服务已连接PostgreSQL，首页与数据库健康检查通过；完整公网业务和独立用户试用结果仍需分别记录。
-

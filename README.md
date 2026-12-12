@@ -54,4 +54,3 @@ npm start
 公网演示地址：https://campuslink-yf90.onrender.com 。服务已连接PostgreSQL；首页和数据库健康检查已通过。`main`整合、完整公网业务验收和独立用户试用结果仍需分别确认。
 
 主要职责：Chen Jiayuan负责功能与集成，Chen Junjie负责测试，Chen Haoyang负责问题修复。提交作者和时间保留实际Git身份，自动检查与材料整理使用了Codex辅助。
-
