@@ -1,0 +1,62 @@
+{
+  "source": "Previous compiled release, real local API with eight isolated test products",
+  "metrics": {
+    "mainOverflow": false,
+    "listOverflow": false,
+    "columns": "none",
+    "bounds": {
+      "left": 0,
+      "right": 1011
+    },
+    "cards": [
+      {
+        "left": 16,
+        "right": 170,
+        "top": 343.703125,
+        "bottom": 535.4375,
+        "width": 154,
+        "overflow": false
+      },
+      {
+        "left": 181,
+        "right": 335,
+        "top": 343.703125,
+        "bottom": 535.4375,
+        "width": 154,
+        "overflow": false
+      },
+      {
+        "left": 346,
+        "right": 500,
+        "top": 343.703125,
+        "bottom": 535.4375,
+        "width": 154,
+        "overflow": false
+      },
+      {
+        "left": 511,
+        "right": 665,
+        "top": 343.703125,
+        "bottom": 535.4375,
+        "width": 154,
+        "overflow": false
+      },
+      {
+        "left": 676,
+        "right": 830,
+        "top": 343.703125,
+        "bottom": 535.4375,
+        "width": 154,
+        "overflow": false
+      },
+      {
+        "left": 841,
+        "right": 995,
+        "top": 343.703125,
+        "bottom": 535.4375,
+        "width": 154,
+        "overflow": false
+      }
+    ]
+  }
+}

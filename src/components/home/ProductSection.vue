@@ -6,31 +6,28 @@
         <span class="indicator-bar"></span>
         <h3 class="section-title">{{ title }}</h3>
       </div>
-      <div class="header-right" @click="handleMoreClick">
+      <RouterLink class="header-right" :to="moreRoute" @click="emit('more-click')">
         <span class="more-text">查看更多</span>
         <svg class="more-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor">
           <path d="M6 3.5L10.5 8L6 12.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </div>
+      </RouterLink>
     </div>
 
-    <!-- 横向商品滚动容器 -->
-    <div class="products-scroll-container">
-      <div class="products-list">
-        <ProductCard
-          v-for="item in products"
-          :key="item.id"
-          :product="item"
-          layout-mode="horizontal"
-          @click="handleProductClick"
-        />
-      </div>
+    <div class="products-list">
+      <ProductCard
+        v-for="item in products"
+        :key="item.id"
+        :product="item"
+        layout-mode="grid"
+        @click="handleProductClick"
+      />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { useRouter } from 'vue-router';
+import { RouterLink } from 'vue-router';
 import ProductCard from '../product/ProductCard.vue';
 import type { Product } from '../../types';
 
@@ -40,7 +37,7 @@ interface Props {
   moreRoute?: string;
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   title: '最新闲置',
   moreRoute: '/idle'
 });
@@ -50,15 +47,6 @@ const emit = defineEmits<{
   (e: 'more-click'): void;
 }>();
 
-const router = useRouter();
-
-const handleMoreClick = () => {
-  emit('more-click');
-  if (props.moreRoute) {
-    router.push(props.moreRoute);
-  }
-};
-
 const handleProductClick = (product: Product) => {
   emit('product-click', product);
 };
@@ -67,6 +55,7 @@ const handleProductClick = (product: Product) => {
 <style scoped>
 .product-section {
   width: 100%;
+  min-width: 0;
   margin-top: 14px;
 }
 
@@ -107,6 +96,14 @@ const handleProductClick = (product: Product) => {
   cursor: pointer;
   transition: color 0.15s ease;
   user-select: none;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.header-right:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .header-right:active {
@@ -123,25 +120,16 @@ const handleProductClick = (product: Product) => {
   color: #8E9BAE;
 }
 
-/* 横向水平滚动容器 */
-.products-scroll-container {
-  width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
-  padding: 2px 0 6px 0;
-  scrollbar-width: none; /* Firefox */
-}
-
-.products-scroll-container::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
-}
-
 .products-list {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 11px;
   padding: 0 16px;
-  width: max-content;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.products-list :deep(.product-card) {
+  min-width: 0;
 }
 </style>

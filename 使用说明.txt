@@ -1,5 +1,5 @@
 福帮帮完整代码与运行包
-版本：beta-final-upload-20261212
+版本：beta-final-home-20261212
 
 启动
 1. 完整解压，不要只打开压缩包中的启动文件。
@@ -49,4 +49,5 @@ README.md及各项目配置：源码开发和构建入口。
 
 仓库与材料
 https://github.com/RederChen/fubangbang-beta/tree/beta-release
-代码已经过本机技术自检；真实公网、PostgreSQL环境和独立用户试用仍需单独验收。
+公网地址：https://campuslink-yf90.onrender.com 。服务已连接PostgreSQL，首页与数据库健康检查通过；完整公网业务和独立用户试用结果仍需分别记录。
+

@@ -1,6 +1,6 @@
 # 福帮帮 Beta
 
-校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-final-upload-20261212`。
+校园闲置交易、求购和经验分享平台。当前代码在 [beta-release](https://github.com/RederChen/fubangbang-beta/tree/beta-release)，本包版本为 `beta-final-home-20261212`。
 
 ## 运行
 
@@ -51,6 +51,7 @@ npm start
 - [成员提交与原始 Commit](https://github.com/RederChen/fubangbang-beta/blob/beta-release/docs/contributions/README.md)
 - [发布整合审查](https://github.com/RederChen/fubangbang-beta/pull/22)
 
-`main` 的整合、真实公网部署、PostgreSQL验收和独立用户试用仍需完成。当前本机技术自检不替代这些工作。
+公网演示地址：https://campuslink-yf90.onrender.com 。服务已连接PostgreSQL；首页和数据库健康检查已通过。`main`整合、完整公网业务验收和独立用户试用结果仍需分别确认。
 
 主要职责：Chen Jiayuan负责功能与集成，Chen Junjie负责测试，Chen Haoyang负责问题修复。提交作者和时间保留实际Git身份，自动检查与材料整理使用了Codex辅助。
+
